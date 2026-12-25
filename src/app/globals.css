@@ -1,0 +1,946 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ tokens */
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #fff;
+
+  /* sampled from the reference artboard */
+  --color-wall: #aac6dc;
+  --color-mist: #c5dce4;
+  --color-haze: #adc8d3;
+  --color-slate: #87a8b9;
+  --color-dusk: #3b667b;
+  --color-glow: #ddf5fd;
+  --color-paper: #f1f9fc;
+  --color-cobalt: #0063eb;
+  --color-azure: #0074d9;
+  --color-sky: #0195d3;
+  --color-peach: #f8d5c4;
+
+  /* text: same hue family, stepped so each role passes AA on its surface */
+  --color-ink: #17384a;
+  --color-ink-2: #224659;
+  --color-ink-3: #3a5b6d;
+  --color-alert: #9a3b26;
+
+  --font-sans: var(--font-vazirmatn), Tahoma, 'Segoe UI', system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.7;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.8;
+  --text-base: 1rem;
+  --text-base--line-height: 1.85;
+  --text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lg--line-height: 1.85;
+  --text-xl: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  --text-xl--line-height: 1.55;
+  --text-2xl: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --text-2xl--line-height: 1.45;
+  --text-title: clamp(2.125rem, 1.4rem + 2.35vw, 3.875rem);
+  --text-title--line-height: 1.24;
+  --text-display: clamp(2.625rem, 1.5rem + 2.9vw, 4.75rem);
+  --text-display--line-height: 1.22;
+
+  --radius-control: 1.25rem;
+  --radius-inner: 1.75rem;
+  --radius-card: 2.5rem;
+  --radius-stage: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-soft: 0 18px 40px -18px rgb(38 82 104 / 0.35);
+  --shadow-chip: 0 6px 16px -6px rgb(38 82 104 / 0.35);
+}
+
+:root {
+  --gutter: clamp(0.5rem, 1.25vw, 1.25rem);
+  --pad: clamp(1.25rem, 3.4vw, 3.75rem);
+  --indent: clamp(2.25rem, 3.6vw, 4rem);
+  --section: clamp(5rem, 9.5vw, 9.5rem);
+  --header: 5.5rem;
+}
+
+/* -------------------------------------------------------------------- base */
+
+@layer base {
+  html {
+    background: var(--color-wall);
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  button,
+  summary,
+  [role='button'],
+  label:has(input) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #fff;
+  }
+
+  ::selection {
+    background: rgb(0 116 217 / 0.22);
+  }
+}
+
+/* --------------------------------------------------------------- materials */
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 112rem;
+    margin-inline: auto;
+    padding-inline: calc(var(--gutter) + var(--pad));
+  }
+
+  /* The rounded artboard of the reference: pale sky, lit from below, corners in shade. */
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 116rem;
+    margin-inline: auto;
+    border-radius: var(--radius-stage);
+    background-color: var(--color-haze);
+    background-image: var(--stage-shade, none),
+      radial-gradient(
+        72% 86% at 50% 112%,
+        rgb(221 245 253 / 0.96) 0%,
+        rgb(219 243 252 / 0.9) 18%,
+        rgb(214 239 249 / 0.7) 38%,
+        rgb(206 230 240 / 0.4) 58%,
+        rgb(198 222 232 / 0.14) 78%,
+        rgb(196 219 227 / 0) 100%
+      ),
+      linear-gradient(
+        180deg,
+        #c5dce4 0%,
+        #c4dbe3 34%,
+        #b7d0db 46%,
+        #a6c2cf 58%,
+        #90b0bf 72%,
+        #7a9dae 86%,
+        #6a8fa2 100%
+      );
+  }
+
+  /* The lower corners fall into shade and leave the light in the middle, as in the reference. */
+  .stage-shade {
+    --corner: rgb(84 126 146 / 0.6) 0%, rgb(92 134 153 / 0.36) 42%, rgb(106 143 162 / 0.12) 76%, rgb(116 154 171 / 0) 100%;
+    --stage-shade: radial-gradient(34% 62% at 100% 100%, var(--corner)), radial-gradient(34% 62% at 0% 100%, var(--corner));
+  }
+
+  /* On narrow stages the type runs edge to edge, so the shade rises from below instead of from a corner.
+     --shade-from and --shade-to say where, per section. */
+  @media (max-width: 63.99rem) {
+    .stage-shade {
+      --stage-shade: linear-gradient(
+        180deg,
+        rgb(66 113 134 / 0) var(--shade-from, 34%),
+        rgb(66 113 134 / 0.96) var(--shade-to, 58%),
+        rgb(66 113 134 / 0.96) calc(100% - 3rem),
+        rgb(74 120 141 / 0.95) 100%
+      );
+    }
+  }
+
+  /* Extra shade tied to a block of white type, so it keeps up however tall the block or wide the screen.
+     An ellipse out of the corner: the first line is short, the lines below it reach further. */
+  @media (min-width: 64rem) {
+    .copy-shade {
+      position: relative;
+      width: fit-content;
+    }
+
+    .copy-shade::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: -10rem calc(-1 * var(--pad)) calc(-1 * var(--copy-below, var(--pad))) -23rem;
+      background: rgb(72 113 132 / 0.95);
+      --fall: #000 64%, rgb(0 0 0 / 0.94) 69%, rgb(0 0 0 / 0.72) 77%, rgb(0 0 0 / 0.42) 85%, rgb(0 0 0 / 0.16) 93%, transparent 100%;
+      -webkit-mask-image: radial-gradient(100% 100% at 100% 100%, var(--fall));
+      mask-image: radial-gradient(100% 100% at 100% 100%, var(--fall));
+      pointer-events: none;
+    }
+  }
+
+  .glass {
+    border: 1px solid rgb(255 255 255 / 0.55);
+    border-radius: var(--radius-card);
+    background: linear-gradient(155deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05) 62%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
+  }
+
+  /* Same glass, smoked, wherever it carries white type. */
+  .glass-smoke {
+    --smoke: 0.7;
+    border-color: rgb(255 255 255 / 0.5);
+    background: linear-gradient(155deg, rgb(62 106 128 / var(--smoke)), rgb(42 86 109 / calc(var(--smoke) + 0.02)));
+    color: #fff;
+  }
+
+  /* On photographs the picture behind can be near white, so the smoke is denser. */
+  .glass-label {
+    --smoke: 0.9;
+  }
+
+  .glass-smoke .tag:not(.tag-sample) {
+    background: rgb(23 56 74 / 0.16);
+  }
+
+  /* The bar that appears behind the header once the page scrolls. Browsers let a backdrop blur
+     thin out towards its edges, so the blur reaches past the bar and is cut back to its shape. */
+  .frost {
+    border-radius: 999px;
+    pointer-events: none;
+    transition: box-shadow 300ms var(--ease-settle);
+  }
+
+  .frost::before {
+    content: '';
+    position: absolute;
+    inset: -3rem;
+    clip-path: inset(3rem round 999px);
+    background: rgb(255 255 255 / 0.84);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-settle);
+  }
+
+  [data-scrolled] > * > .frost {
+    box-shadow: var(--shadow-soft);
+  }
+
+  [data-scrolled] > * > .frost::before {
+    opacity: 1;
+  }
+
+  .paper {
+    border-radius: var(--radius-card);
+    background: linear-gradient(180deg, #fff 0%, #f6fcfe 45%, #edf8fc 100%);
+  }
+
+  /* The folder card. The outline is a mask, so it also works on photographs.
+     It scales with its container: --tab is the flat width of the tab, --rise its height. */
+  .folder-box {
+    container-type: inline-size;
+    filter: drop-shadow(0 16px 24px rgb(38 82 104 / 0.18));
+  }
+
+  .folder {
+    --tab: clamp(4.25rem, 32cqi, 6.75rem);
+    --rise: clamp(3.5rem, 28cqi, 5.5rem);
+    --curve: clamp(3.75rem, 29cqi, 5.75rem);
+    --r: clamp(1.75rem, 13cqi, 2.5rem);
+    --curve-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 88' preserveAspectRatio='none'%3E%3Cpath d='M90 0C66 0 50 13 45 35L41 53C36 75 22 88 0 88H90Z'/%3E%3C/svg%3E");
+    /* Straight layers run past the box on purpose: the box draws the edge, so no layer can round to its own pixel. */
+    --folder-mask:
+      linear-gradient(#000 0 0) right -4px top -4px / calc(var(--tab) + 5px) calc(var(--rise) + 5px) no-repeat,
+      var(--curve-shape) right var(--tab) top 0 / var(--curve) calc(var(--rise) + 0.5px) no-repeat,
+      radial-gradient(circle at 100% 100%, #000 calc(var(--r) - 0.5px), transparent calc(var(--r) + 0.5px)) left 0
+        top var(--rise) / var(--r) var(--r) no-repeat,
+      linear-gradient(#000 0 0) right -4px top var(--rise) / calc(100% - var(--r) + 5px) calc(var(--r) + 1px) no-repeat,
+      linear-gradient(#000 0 0) left -4px bottom -4px / calc(100% + 8px) calc(100% - var(--rise) - var(--r) + 4.5px) no-repeat;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--r);
+    -webkit-mask: var(--folder-mask);
+    mask: var(--folder-mask);
+  }
+
+  .folder-paper {
+    background: linear-gradient(180deg, #fff 0%, #f6fcfe 52%, #e9f6fb 100%);
+  }
+
+  /* Giant display word. Artwork is an SVG used as a mask, filled with fading light. */
+  .word {
+    display: block;
+    aspect-ratio: var(--word-ratio);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.62) 0%, rgb(255 255 255 / 0.4) 44%, rgb(255 255 255 / 0) 96%);
+    -webkit-mask: var(--word) center / contain no-repeat;
+    mask: var(--word) center / contain no-repeat;
+  }
+
+  /* Opening stage of every inner page: word, subject, headline in the shaded corner, cards opposite. */
+  .page-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 2.5rem;
+    padding: calc(var(--header) + 1rem) var(--pad) var(--pad);
+  }
+
+  .page-trail {
+    margin-bottom: -1.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    /* Out of the shade and under the logo, where dark type reads. */
+    .page-trail {
+      position: absolute;
+      top: calc(var(--header) - 0.25rem);
+      inset-inline-start: var(--pad);
+      margin: 0;
+    }
+  }
+
+  .page-word {
+    position: absolute;
+    z-index: -2;
+    top: calc(var(--header) + 0.5rem);
+    left: 50%;
+    width: min(92%, 34rem);
+    translate: -50% 0;
+  }
+
+  .page-subject {
+    position: relative;
+    z-index: -1;
+    display: grid;
+    grid-template: 100% / 100%;
+    justify-items: center;
+    height: clamp(15rem, 62vw, 26rem);
+  }
+
+  .page-subject img {
+    width: auto;
+    height: 100%;
+    max-width: none;
+  }
+
+  .page-animal {
+    height: clamp(16.5rem, 82vw, 34rem);
+    margin-bottom: clamp(-9rem, -20vw, -5rem);
+    -webkit-mask-image: linear-gradient(#000 60%, transparent 97%);
+    mask-image: linear-gradient(#000 60%, transparent 97%);
+  }
+
+  @media (min-width: 64rem) {
+    .page-stage {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      min-height: clamp(36rem, calc(86svh - var(--gutter)), 54rem);
+    }
+
+    .page-word {
+      top: 15%;
+      width: min(82%, 78rem);
+    }
+
+    .page-subject {
+      position: absolute;
+      inset: 13% 0 auto;
+      height: 67%;
+    }
+
+    .page-animal {
+      inset: auto 0 0;
+      height: 92%;
+      margin: 0;
+      -webkit-mask-image: linear-gradient(#000 78%, transparent 104%);
+      mask-image: linear-gradient(#000 78%, transparent 104%);
+    }
+  }
+
+  .page-photo {
+    aspect-ratio: 4 / 3.6;
+  }
+
+  @media (min-width: 40rem) {
+    .page-photo {
+      aspect-ratio: 4 / 3.3;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .page-photo {
+      grid-area: 1 / 2;
+      align-self: stretch;
+      aspect-ratio: auto;
+      min-height: 30rem;
+    }
+  }
+
+  /* Booking form: a folder whose raised tab slides to the current step. */
+  .booking {
+    --r: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+    --tab-h: 4.25rem;
+    /* Labels of the steps you are not on; they sit on the stage, not on the paper. */
+    --tab-ink: #fff;
+    position: relative;
+    color: var(--color-ink);
+    filter: drop-shadow(0 20px 32px rgb(38 82 104 / 0.2));
+  }
+
+  @media (min-width: 64rem) {
+    .booking {
+      --tab-ink: var(--color-ink-2);
+    }
+  }
+
+  .booking-tabs {
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: var(--tab-h);
+    padding-inline: var(--r);
+  }
+
+  .booking-tab {
+    --cell: calc((100cqi - 2 * var(--r)) / 3);
+    --shoulder: clamp(1.25rem, 6.2cqi, 3.25rem);
+    --shoulder-start: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 88' preserveAspectRatio='none'%3E%3Cpath d='M0 0C24 0 40 13 45 35L49 53C54 75 68 88 90 88H0Z'/%3E%3C/svg%3E");
+    --shoulder-end: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 88' preserveAspectRatio='none'%3E%3Cpath d='M90 0C66 0 50 13 45 35L41 53C36 75 22 88 0 88H90Z'/%3E%3C/svg%3E");
+    --tab-mask:
+      var(--shoulder-start) right 0 top 0 / var(--shoulder) 100% no-repeat,
+      linear-gradient(#000 0 0) center / calc(100% - 2 * var(--shoulder) + 2px) 100% no-repeat,
+      var(--shoulder-end) left 0 top 0 / var(--shoulder) 100% no-repeat;
+    position: absolute;
+    inset-block: 0 -1px;
+    inset-inline-start: calc(var(--r) - 0.375rem);
+    width: calc(var(--cell) + 0.75rem);
+    background: #fff;
+    -webkit-mask: var(--tab-mask);
+    mask: var(--tab-mask);
+    transform: translateX(calc(var(--step) * -1 * var(--cell)));
+    transition: transform 560ms var(--ease-settle);
+  }
+
+  .booking-paper {
+    position: relative;
+    overflow: clip;
+    border-radius: var(--r);
+    background: linear-gradient(180deg, #fff 0%, #fff 55%, #f1f9fc 100%);
+  }
+
+  /* Large thin figure of the stat card. */
+  .numeral {
+    font-size: clamp(4.75rem, 6.7vw, 7.75rem);
+    font-weight: 200;
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+
+  /* Native dialogs: the menu and the photo viewer. */
+  .sheet {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    transition:
+      opacity 260ms var(--ease-settle),
+      transform 360ms var(--ease-settle),
+      display 360ms allow-discrete,
+      overlay 360ms allow-discrete;
+  }
+
+  .sheet[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .sheet[open] {
+      opacity: 0;
+      transform: translateY(-0.75rem);
+    }
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* ---------------------------------------------------------------- controls */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 3.75rem;
+    padding-inline: 1.625rem;
+    border-radius: 999px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition:
+      background-color 240ms var(--ease-settle),
+      background-position 420ms var(--ease-settle),
+      color 240ms var(--ease-settle),
+      box-shadow 240ms var(--ease-settle),
+      transform 160ms var(--ease-settle);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    color: #fff;
+    padding-inline-end: 0.5rem;
+    background: linear-gradient(270deg, #0063eb 0%, #006fdd 46%, #0083da 74%, #0195d3 100%) right center / 135% 100%;
+  }
+
+  .btn-primary:hover {
+    background-position: left center;
+  }
+
+  .btn-primary .btn-knob {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    color: #0074d9;
+    background: #fff;
+  }
+
+  .btn-knob svg {
+    transition: transform 320ms var(--ease-settle);
+  }
+
+  .btn-primary:hover .btn-knob svg {
+    transform: translateX(-3px);
+  }
+
+  .btn-white {
+    color: var(--color-ink-2);
+    background: #fff;
+  }
+
+  .btn-white:hover {
+    color: var(--color-ink);
+    background: var(--color-glow);
+  }
+
+  .btn-line {
+    color: inherit;
+    border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  }
+
+  .btn-line:hover {
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
+
+  .btn-sm {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.16);
+    transition:
+      background-color 240ms var(--ease-settle),
+      color 240ms var(--ease-settle);
+  }
+
+  .arrow svg {
+    transition: transform 320ms var(--ease-settle);
+  }
+
+  .arrow-white {
+    color: var(--color-ink-2);
+    background: #fff;
+    box-shadow: var(--shadow-chip);
+  }
+
+  :is(a, button):hover .arrow,
+  :is(a, button):focus-visible .arrow {
+    color: #fff;
+    background: var(--color-azure);
+  }
+
+  :is(a, button):hover .arrow svg,
+  :is(a, button):focus-visible .arrow svg {
+    transform: translate(-2px, -2px);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.2);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  /* Marks every value the clinic still has to replace. */
+  .tag-sample {
+    min-height: 1.375rem;
+    padding-inline: 0.5rem;
+    border: 0;
+    color: #6b3422;
+    background: var(--color-peach);
+    font-size: 0.75rem;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.75rem 1.125rem;
+    border: 1px solid rgb(23 56 74 / 0.42);
+    border-radius: var(--radius-control);
+    color: var(--color-ink);
+    background: #fff;
+    transition: border-color 160ms var(--ease-settle), box-shadow 160ms var(--ease-settle);
+  }
+
+  .field::placeholder {
+    color: #5a7584;
+    opacity: 1;
+  }
+
+  .field:hover {
+    border-color: rgb(23 56 74 / 0.7);
+  }
+
+  .field:focus-visible {
+    border-color: var(--color-azure);
+    outline: 2px solid var(--color-azure);
+    outline-offset: 0;
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: var(--color-alert);
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 60;
+    top: 1rem;
+    inset-inline-start: 1rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    color: var(--color-ink);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+    opacity: 0;
+    transform: translateY(-6rem);
+    transition: transform 240ms var(--ease-settle);
+  }
+
+  .skip-link:focus {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Text links in running copy. */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 200ms var(--ease-settle);
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .hairline {
+    border-color: rgb(23 56 74 / 0.16);
+  }
+
+  /* Questions open smoothly where the browser can animate to auto height, and instantly elsewhere. */
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item summary {
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height 420ms var(--ease-settle),
+      opacity 320ms var(--ease-settle),
+      content-visibility 420ms allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+
+  .faq-item .faq-mark {
+    transition: transform 420ms var(--ease-settle);
+  }
+
+  .faq-item[open] .faq-mark {
+    transform: rotate(45deg);
+  }
+
+  .prose-fa section + section {
+    margin-top: 3rem;
+  }
+
+  .prose-fa section > * + * {
+    margin-top: 1.25em;
+  }
+
+  .prose-fa h2 {
+    font-size: var(--text-2xl);
+    line-height: 1.45;
+  }
+
+  .prose-fa ul {
+    display: grid;
+    gap: 0.75em;
+  }
+
+  .prose-fa ul li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+  }
+
+  .prose-fa ul li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.125rem;
+    top: 0.78em;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 999px;
+    background: var(--color-sky);
+  }
+}
+
+/* ------------------------------------------------------------------ motion */
+
+/* One load sequence, in the order the reference uses: bar drops, headline comes in
+   from its side, cards rise with their text resolving, the word sharpens last. */
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-1.25rem);
+  }
+}
+
+@keyframes from-side {
+  from {
+    opacity: 0;
+    transform: translateX(3.5rem);
+  }
+}
+
+@keyframes from-far-side {
+  from {
+    opacity: 0;
+    transform: translateX(-2.5rem);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4.5rem);
+  }
+}
+
+@keyframes resolve {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+}
+
+@keyframes sharpen {
+  from {
+    opacity: 0;
+    filter: blur(22px);
+    transform: scale(1.03);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(2.25rem) scale(1.025);
+  }
+}
+
+@keyframes beat {
+  0%,
+  46%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.22);
+  }
+  28% {
+    transform: scale(0.96);
+  }
+}
+
+@layer utilities {
+  .in-drop {
+    animation: drop 700ms var(--ease-settle) var(--at, 0ms) backwards;
+  }
+  .in-side {
+    animation: from-side 900ms var(--ease-settle) var(--at, 0ms) backwards;
+  }
+  .in-far {
+    animation: from-far-side 900ms var(--ease-settle) var(--at, 0ms) backwards;
+  }
+  .in-rise {
+    animation: rise 1000ms var(--ease-settle) var(--at, 0ms) backwards;
+  }
+  .in-resolve {
+    animation: resolve 800ms var(--ease-settle) var(--at, 0ms) backwards;
+  }
+  .in-sharpen {
+    animation: sharpen 1300ms var(--ease-settle) var(--at, 0ms) backwards;
+  }
+  .in-settle {
+    animation: settle 1300ms var(--ease-settle) var(--at, 0ms) backwards;
+  }
+
+  /* Below the fold nothing animates on its own, except display words that come
+     into focus as they are scrolled to. Browsers without view timelines show them sharp. */
+  @supports (animation-timeline: view()) {
+    .on-view-sharpen {
+      animation: sharpen linear both;
+      animation-timeline: view();
+      animation-range: var(--in-view, entry 10% cover 42%);
+    }
+  }
+
+  /* On phones a row of cards becomes a strip you swipe, with the next card peeking in. */
+  @media (max-width: 39.99rem) {
+    .rail {
+      display: flex;
+      gap: 0.875rem;
+      margin-inline: calc(-1 * (var(--gutter) + var(--pad)));
+      margin-block: -2.5rem;
+      padding-inline: calc(var(--gutter) + var(--pad));
+      padding-block: 2.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: calc(var(--gutter) + var(--pad));
+      scrollbar-width: none;
+    }
+
+    .rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rail > * {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+    }
+
+    /* The strip clips what leaves it, so shadows stay within its padding. */
+    .rail .folder-box {
+      filter: drop-shadow(0 10px 14px rgb(38 82 104 / 0.16));
+    }
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A glass object travels from a list into the page it opens. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.object) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root) {
+  animation-duration: 160ms;
+}
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+@media print {
+  .site-header {
+    display: none !important;
+  }
+}

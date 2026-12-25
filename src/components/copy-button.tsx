@@ -1,0 +1,27 @@
+'use client';
+
+import { useState } from 'react';
+import { Icon } from '@/components/ui/icon';
+import { cx } from '@/lib/cx';
+
+/** Copies text and says so in place. If the browser refuses, it says that too. */
+export function CopyButton({ text, label, className }: { text: string; label: string; className?: string }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setState('copied');
+    } catch {
+      setState('failed');
+    }
+    setTimeout(() => setState('idle'), 2600);
+  };
+
+  return (
+    <button type="button" onClick={copy} className={cx('btn btn-line btn-sm', className)}>
+      <Icon name={state === 'copied' ? 'check' : 'copy'} size={18} />
+      <span aria-live="polite">{state === 'idle' ? label : state === 'copied' ? 'کپی شد' : 'کپی نشد؛ متن را انتخاب کنید'}</span>
+    </button>
+  );
+}

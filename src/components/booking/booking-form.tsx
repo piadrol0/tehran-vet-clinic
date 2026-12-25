@@ -1,0 +1,309 @@
+'use client';
+
+import Image from 'next/image';
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type CSSProperties, type FormEvent } from 'react';
+import { requestAppointment } from '@/app/actions';
+import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
+import catFace from '@/assets/animals/avatar-cat.webp';
+import dogFace from '@/assets/animals/avatar-dog.webp';
+import birdFace from '@/assets/animals/avatar-bird.webp';
+import paw from '@/assets/glass/paw.webp';
+import {
+  bookingText,
+  DAYS_AHEAD,
+  emptyBooking,
+  openWindows,
+  pets,
+  steps,
+  validateBooking,
+  windows,
+  type BookingFields,
+  type FieldErrors,
+} from '@/lib/booking';
+import { dayLabel, todayInTehran, upcomingDays } from '@/lib/calendar';
+import { cx } from '@/lib/cx';
+import { toFa } from '@/lib/fa';
+import { BookingResult, type FinalStatus } from './booking-result';
+import { FieldError, RadioTile, TextField } from './fields';
+
+const faces = { cat: catFace, dog: dogFace, bird: birdFace, small: paw };
+const stepNames = ['حیوان', 'زمان', 'شما'];
+
+export type BookingFormProps = {
+  services: { slug: string; name: string }[];
+  /** Preselected from a link such as /appointment?pet=dog&service=dentistry. */
+  initial?: Partial<Pick<BookingFields, 'pet' | 'service'>>;
+};
+
+/** Days depend on the visitor's clock, so they are only known in the browser. */
+const useToday = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => todayInTehran(),
+    () => null,
+  );
+
+export function BookingForm({ services, initial }: BookingFormProps) {
+  const [fields, setFields] = useState<BookingFields>({ ...emptyBooking, ...initial });
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [step, setStep] = useState(0);
+  const [result, setResult] = useState<FinalStatus | null>(null);
+  const [pending, startTransition] = useTransition();
+  const form = useRef<HTMLFormElement>(null);
+  const focusNext = useRef<string | null>(null);
+  const today = useToday();
+
+  const days = today ? upcomingDays(DAYS_AHEAD) : [];
+  const chosenDay = days.find((day) => day.iso === fields.day);
+  const available = chosenDay ? openWindows(chosenDay) : null;
+  const slugs = services.map((service) => service.slug);
+  const serviceTitle = services.find((service) => service.slug === fields.service)?.name ?? '';
+
+  // The title of a newly opened step, or the first field with a problem.
+  useEffect(() => {
+    const target = focusNext.current && form.current?.querySelector<HTMLElement>(focusNext.current);
+    focusNext.current = null;
+    if (!target) return;
+    target.focus();
+    target.closest('fieldset, div')?.scrollIntoView({ block: 'nearest' });
+  });
+
+  const set = (name: keyof BookingFields, value: string) => {
+    setFields((previous) => {
+      const next = { ...previous, [name]: value };
+      if (name === 'day') {
+        const day = days.find((item) => item.iso === value);
+        if (day && !openWindows(day).some((id) => id === next.window)) next.window = '';
+      }
+      return next;
+    });
+    setErrors(({ [name]: _cleared, ...rest }) => rest);
+  };
+
+  const bind = (name: keyof BookingFields) => ({
+    name,
+    value: fields[name],
+    error: errors[name],
+    onChange: (event: { target: { value: string } }) => set(name, event.target.value),
+  });
+
+  /** Opens the first step that has a problem, with the cursor on it. */
+  const reveal = (found: FieldErrors) => {
+    const target = steps.findIndex((names) => names.some((name) => found[name]));
+    focusNext.current = `[name="${steps[target]?.find((name) => found[name])}"]:not(:disabled)`;
+    setErrors(found);
+    setStep(Math.max(target, 0));
+  };
+
+  /** Problems in the steps before `target`. */
+  const problemsBefore = (target: number) => {
+    const all = validateBooking(fields, slugs);
+    return Object.fromEntries(steps.slice(0, target).flatMap((names) => names.flatMap((name) => (all[name] ? [[name, all[name]]] : [])))) as FieldErrors;
+  };
+
+  const go = (target: number) => {
+    const found = problemsBefore(target);
+    if (target > step && Object.keys(found).length) return reveal(found);
+    focusNext.current = `[data-step="${target}"] [data-step-title]`;
+    setErrors({});
+    setStep(target);
+  };
+
+  const send = (website: string) =>
+    startTransition(async () => {
+      try {
+        const outcome = await requestAppointment({ ...fields, website });
+        if (outcome.status === 'invalid') reveal(outcome.errors);
+        else setResult(outcome.status);
+      } catch {
+        // No connection to our own server: keep what was typed and offer the other ways to send it.
+        setResult('failed');
+      }
+    });
+
+  /** The main button and the Enter key both land here: on to the next step, or off to the clinic. */
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (step < steps.length - 1) return go(step + 1);
+    const found = problemsBefore(steps.length);
+    if (Object.keys(found).length) return reveal(found);
+    send(String(new FormData(event.currentTarget).get('website') ?? ''));
+  };
+
+  if (result) {
+    return (
+      <div className="booking">
+        <div className="booking-paper">
+          <BookingResult
+            status={result}
+            text={bookingText(fields, serviceTitle)}
+            onBack={() => {
+              setResult(null);
+              if (result === 'sent') {
+                setFields(emptyBooking);
+                setStep(0);
+              }
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // Before the page is interactive, the plain form opens the appointment page with the first choices filled in.
+  return (
+    <form ref={form} action="/appointment" onSubmit={onSubmit} noValidate className="booking">
+      <ol className="booking-tabs" style={{ '--step': step } as CSSProperties}>
+        <li aria-hidden="true" className="booking-tab" />
+        {stepNames.map((name, index) => (
+          <li key={name} className="relative">
+            <button
+              type="button"
+              onClick={() => go(index)}
+              aria-current={index === step ? 'step' : undefined}
+              className={cx(
+                'flex h-full w-full flex-col items-center justify-center leading-snug transition-colors duration-300 sm:flex-row sm:gap-2 sm:text-lg',
+                index === step ? 'font-medium text-ink' : 'text-(--tab-ink)',
+              )}
+            >
+              <span className="text-xs leading-tight sm:text-sm">{toFa(index + 1)}</span>
+              {name}
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div className="booking-paper p-[clamp(1.25rem,3.2vw,2.75rem)]">
+        <div data-step="0" hidden={step !== 0} className="space-y-8">
+          <fieldset aria-describedby={errors.pet ? 'booking-pet-error' : undefined}>
+            <legend data-step-title tabIndex={-1} className="mb-4 text-xl outline-none">
+              برای کدام حیوان؟
+            </legend>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {(Object.keys(pets) as (keyof typeof pets)[]).map((id) => (
+                <RadioTile
+                  key={id}
+                  name="pet"
+                  value={id}
+                  checked={fields.pet === id}
+                  onChange={() => set('pet', id)}
+                  className="flex items-center gap-3 rounded-full p-1.5 pe-3 sm:flex-col sm:rounded-inner sm:p-4 sm:text-center"
+                >
+                  <Image src={faces[id]} alt="" sizes="72px" className="size-12 flex-none rounded-full bg-mist object-cover sm:size-[4.5rem]" />
+                  <span className="text-sm leading-6 sm:text-base">{pets[id]}</span>
+                </RadioTile>
+              ))}
+            </div>
+            <FieldError id="booking-pet-error">{errors.pet}</FieldError>
+          </fieldset>
+
+          <TextField label="اسمش چیست؟ (اختیاری)" autoComplete="off" maxLength={40} className="sm:max-w-[20rem]" {...bind('petName')} />
+
+          <fieldset aria-describedby={errors.service ? 'booking-service-error' : undefined}>
+            <legend className="mb-4 text-xl">دلیل مراجعه</legend>
+            <div className="flex flex-wrap gap-2.5">
+              {services.map(({ slug, name }) => (
+                <RadioTile
+                  key={slug}
+                  name="service"
+                  value={slug}
+                  checked={fields.service === slug}
+                  onChange={() => set('service', slug)}
+                  className="flex min-h-11 items-center rounded-full px-5 text-sm sm:text-base"
+                >
+                  {name}
+                </RadioTile>
+              ))}
+            </div>
+            <FieldError id="booking-service-error">{errors.service}</FieldError>
+          </fieldset>
+        </div>
+
+        <div data-step="1" hidden={step !== 1} className="space-y-8">
+          <fieldset aria-describedby={errors.day ? 'booking-day-error' : undefined} className="min-w-0">
+            <legend data-step-title tabIndex={-1} className="mb-4 text-xl outline-none">
+              کدام روز؟
+            </legend>
+            <div className="no-scrollbar -mx-[clamp(1.25rem,3.2vw,2.75rem)] flex snap-x gap-2.5 overflow-x-auto px-[clamp(1.25rem,3.2vw,2.75rem)] py-1">
+              {days.map((day) => {
+                const closed = !openWindows(day).length;
+                return (
+                  <RadioTile
+                    key={day.iso}
+                    name="day"
+                    value={day.iso}
+                    checked={fields.day === day.iso}
+                    disabled={closed}
+                    onChange={() => set('day', day.iso)}
+                    className="flex w-[5.25rem] flex-none snap-start flex-col items-center rounded-inner py-4 text-center"
+                  >
+                    <span className="text-xs">{day.weekday}</span>
+                    <span className="my-1 text-[2rem] leading-tight font-light">{day.day}</span>
+                    <span className="text-xs">{closed ? 'تعطیل' : day.month}</span>
+                  </RadioTile>
+                );
+              })}
+            </div>
+            <FieldError id="booking-day-error">{errors.day}</FieldError>
+          </fieldset>
+
+          <fieldset aria-describedby={errors.window ? 'booking-window-error' : undefined}>
+            <legend className="mb-4 text-xl">چه ساعتی؟</legend>
+            <div className="grid grid-cols-3 gap-2.5">
+              {windows.map((item) => (
+                <RadioTile
+                  key={item.id}
+                  name="window"
+                  value={item.id}
+                  checked={fields.window === item.id}
+                  disabled={available ? !available.includes(item.id) : false}
+                  onChange={() => set('window', item.id)}
+                  className="flex flex-col items-center rounded-inner px-2 py-4 text-center"
+                >
+                  <span className="text-lg">{item.name}</span>
+                  <span className="text-xs">{item.time}</span>
+                </RadioTile>
+              ))}
+            </div>
+            <FieldError id="booking-window-error">{errors.window}</FieldError>
+          </fieldset>
+        </div>
+
+        <div data-step="2" hidden={step !== 2} className="space-y-6">
+          {step === 2 && chosenDay && (
+            <p data-step-title tabIndex={-1} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-inner bg-paper px-5 py-4 text-ink-2 outline-none">
+              <Icon name="calendar" className="flex-none" />
+              {serviceTitle} برای {fields.petName.trim() || pets[fields.pet as keyof typeof pets]}، {dayLabel(fields.day)}، {windows.find((item) => item.id === fields.window)?.name}
+            </p>
+          )}
+          <div className="grid gap-6 sm:grid-cols-2">
+            <TextField label="نام شما" autoComplete="name" maxLength={60} {...bind('owner')} />
+            <TextField label="شمارهٔ موبایل" type="tel" inputMode="tel" autoComplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" dir="ltr" className="text-right" {...bind('phone')} />
+          </div>
+          <TextField label="چیزی هست که بهتر است بدانیم؟ (اختیاری)" multiline maxLength={600} {...bind('note')} />
+          <div aria-hidden="true" className="absolute -left-[999rem]">
+            <label>
+              وب‌سایت
+              <input name="website" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
+        </div>
+
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <Button type="submit" disabled={pending}>
+            {step < steps.length - 1 ? 'ادامه' : pending ? 'در حال ارسال' : 'ارسال درخواست'}
+          </Button>
+          {step > 0 && (
+            <Button look="line" onClick={() => go(step - 1)}>
+              قبلی
+            </Button>
+          )}
+          <p className="basis-full pt-1 text-sm text-ink-3 sm:basis-auto sm:ps-3 sm:pt-0">
+            {step === 2 ? 'از شماره فقط برای هماهنگی همین نوبت استفاده می‌شود.' : 'ساعت دقیق را با تماس قطعی می‌کنیم.'}
+          </p>
+        </div>
+      </div>
+    </form>
+  );
+}
