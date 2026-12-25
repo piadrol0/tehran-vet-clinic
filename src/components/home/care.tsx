@@ -1,33 +1,40 @@
+import type { CSSProperties } from 'react';
 import { ArticleCard } from '@/components/article-card';
 import { Vitals } from '@/components/care/vitals';
-import { PairHeading } from '@/components/ui/pair-heading';
-import { TextLink } from '@/components/ui/text-link';
+import { MoreLink } from '@/components/ui/more-link';
 import { articleBySlug } from '@/content/articles';
 
-const featured = ['first-year-vaccines', 'toxic-foods', 'polluted-days'].map((slug) => articleBySlug(slug)!);
+const picks = ['toxic-foods', 'first-year-vaccines', 'when-to-rush'].map((slug) => articleBySlug(slug)!);
 
-export function Care() {
-  return (
-    <section aria-labelledby="care-title" className="wrap pb-(--section)">
-      <div className="mb-12 grid items-end gap-6 lg:grid-cols-2">
-        <PairHeading id="care-title" pair={['عددهای سالم', 'عادت‌های خوب']} />
-        <p className="max-w-[34rem] text-lg text-ink-2 lg:justify-self-end">
-          این سه عدد را وقتی حالش خوب است اندازه بگیرید و جایی بنویسید. روزی که حالش بد شود، اولین سؤال ما همین‌هاست.
-        </p>
+export const Care = () => (
+  <>
+    <section aria-labelledby="care-title" className="wrap">
+      <div className="block-card bg-mist">
+        <Vitals>
+          <h2 id="care-title" className="title">
+            از کجا بفهمم حالش خوبه؟
+          </h2>
+          <p className="lead mt-2 max-w-[36rem]">
+            این سه تا عدد رو وقتی سرحاله بگیرید و یه جا بنویسید. روزی که حالش بد بشه، خیلی به دردمون می‌خوره.
+          </p>
+        </Vitals>
       </div>
-      <Vitals />
-      <div className="mt-20">
-        <ul className="rail grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((article) => (
-            <li key={article.slug} className="sm:max-lg:last:hidden">
-              <ArticleCard article={article} />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <TextLink href="/care" className="relative mt-8">
-        همهٔ دانستنی‌ها
-      </TextLink>
     </section>
-  );
-}
+
+    <section aria-labelledby="articles-title" className="wrap py-(--section)">
+      <div className="head">
+        <h2 id="articles-title" className="title">
+          چند تا چیز که به درد می‌خوره
+        </h2>
+        <MoreLink href="/care">بقیه‌ش رو هم بخونید</MoreLink>
+      </div>
+      <ul className="rail gap-(--gap) sm:grid sm:grid-cols-3" style={{ '--stop': '80%' } as CSSProperties}>
+        {picks.map((article) => (
+          <li key={article.slug}>
+            <ArticleCard article={article} sizes="(min-width: 640px) 31vw, 76vw" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  </>
+);

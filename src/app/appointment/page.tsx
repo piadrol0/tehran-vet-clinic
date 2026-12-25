@@ -1,9 +1,8 @@
 import { BookingForm } from '@/components/booking/booking-form';
 import { FaqList } from '@/components/faq-list';
 import { Booking } from '@/components/home/booking';
-import { StepCards } from '@/components/step-cards';
-import { PairHeading } from '@/components/ui/pair-heading';
-import { TextLink } from '@/components/ui/text-link';
+import { Steps } from '@/components/steps';
+import { MoreLink } from '@/components/ui/more-link';
 import { allQuestions } from '@/content/faq';
 import { pageMetadata } from '@/lib/seo';
 
@@ -14,10 +13,10 @@ export const metadata = pageMetadata({
 });
 
 const after = [
-  { title: 'می‌خوانیم', text: 'روز، بازه و دلیل مراجعه را می‌بینیم و با پزشک همان بخش هماهنگ می‌کنیم.' },
-  { title: 'زنگ می‌زنیم', text: 'در ساعت کاری تماس می‌گیریم و ساعت دقیق را با شما قطعی می‌کنیم.' },
-  { title: 'آماده می‌شوید', text: 'اگر ناشتایی، نمونه یا مدرکی لازم باشد، در همان تماس می‌گوییم.' },
-] as const;
+  { title: 'می‌خونیمش', text: 'می‌بینیم چه روزی می‌خواید و چی شده، بعد با دکتر همون بخش هماهنگ می‌کنیم.' },
+  { title: 'زنگ می‌زنیم', text: 'تو ساعت کاری بهتون زنگ می‌زنیم و ساعت دقیقش رو با هم می‌ذاریم.' },
+  { title: 'آماده می‌شید', text: 'اگه باید ناشتا باشه یا نمونه و مدرکی لازمه، همون پشت تلفن می‌گیم.' },
+];
 
 const questions = ['walk-in', 'price', 'first-visit', 'after-hours'].map((id) => allQuestions.find((item) => item.id === id)!);
 
@@ -26,25 +25,24 @@ export default function AppointmentPage() {
     <>
       <Booking page form={BookingForm} />
 
-      <section aria-labelledby="after-title" className="wrap pt-(--section)">
-        <PairHeading id="after-title" pair={['ارسال کردید', 'بعدش']} className="mb-12" />
-        <StepCards steps={after} />
-      </section>
-
-      <section
-        aria-labelledby="questions-title"
-        className="wrap grid gap-x-[clamp(3rem,7vw,8rem)] gap-y-8 py-(--section) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]"
-      >
-        <div>
-          <h2 id="questions-title" className="text-title">
-            پیش از رزرو
+      <div className="panel">
+        <section aria-labelledby="after-title" className="wrap py-(--section)">
+          <h2 id="after-title" className="title mb-[clamp(1.5rem,2.8vw,2.75rem)]">
+            فرستادید، بعدش چی؟
           </h2>
-          <TextLink href="/faq" className="mt-3">
-            همهٔ پرسش‌ها
-          </TextLink>
-        </div>
-        <FaqList items={questions} name="booking-faq" />
-      </section>
+          <Steps steps={after} />
+        </section>
+
+        <section aria-labelledby="questions-title" className="wrap grid gap-x-(--gap) gap-y-5 pb-(--section) lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div>
+            <h2 id="questions-title" className="title">
+              قبلش یه سؤال؟
+            </h2>
+            <MoreLink href="/faq">بقیهٔ سؤال‌ها</MoreLink>
+          </div>
+          <FaqList items={questions} name="booking-faq" />
+        </section>
+      </div>
     </>
   );
 }

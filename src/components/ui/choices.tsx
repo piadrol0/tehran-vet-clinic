@@ -40,7 +40,8 @@ export function Choices({ children, className = 'contents' }: { children: ReactN
 
     swap(all.filter((part) => !(part instanceof HTMLImageElement)));
     for (const link of scene.current!.querySelectorAll<HTMLAnchorElement>('a[data-carries]')) {
-      link.search = `?${link.dataset.carries}=${choice}`;
+      // Not `link.search`: that would write out the whole address, and the link would no longer count as one of this site.
+      link.setAttribute('href', `${link.pathname}?${link.dataset.carries}=${choice}`);
     }
     await Promise.race([Promise.all(wanted.map(load)), new Promise((resolve) => setTimeout(resolve, PATIENCE))]);
     if (latest.current !== choice || !scene.current) return;

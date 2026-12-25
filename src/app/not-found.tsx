@@ -1,27 +1,21 @@
 import type { Metadata } from 'next';
-import { PageStage } from '@/components/page-stage';
+import { PageHead } from '@/components/page-head';
 import { ButtonLink } from '@/components/ui/button';
-import { speciesById } from '@/content/species';
+import { picture } from '@/lib/pictures';
 
 export const metadata: Metadata = { title: 'صفحه پیدا نشد', robots: { index: false } };
 
-const dog = speciesById('dog');
-
 export default function NotFound() {
   return (
-    <PageStage
-      word="lost"
-      pair={['سرنخ', 'صفحهٔ گم‌شده']}
-      lead="این نشانی به جایی نمی‌رسد؛ شاید جابه‌جا شده یا یک حرفش افتاده است."
-      subject={{ animal: dog.image, alt: dog.picture }}
-      actions={
-        <>
-          <ButtonLink href="/">برگشت به خانه</ButtonLink>
-          <ButtonLink href="/services" look="white">
-            خدمات
-          </ButtonLink>
-        </>
-      }
-    />
+    <PageHead
+      title="این صفحه گم شده"
+      lead="یا جاش عوض شده، یا یه حرف از آدرسش افتاده. بیدارش نکنیم؛ برگردید خونه، از اون‌جا پیداش می‌کنید."
+      photo={{ src: picture('photos/page-lost'), alt: 'توله‌سگ سفیدی که روی کف چوبی خوابیده است', position: '55% 50%' }}
+    >
+      <ButtonLink href="/">برگردیم خونه</ButtonLink>
+      <ButtonLink href="/services" look="white">
+        خدمات
+      </ButtonLink>
+    </PageHead>
   );
 }

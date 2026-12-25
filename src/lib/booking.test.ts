@@ -56,17 +56,17 @@ test('every required field is reported', () => {
 
 test('Fridays, past days, far days and unknown values are refused', () => {
   const day = (value: string) => validateBooking({ ...valid, day: value }, services, now).day;
-  assert.match(day('2027-01-01')!, /نوبت آنلاین نداریم/);
-  assert.match(day('2026-12-25')!, /در دسترس نیست/);
-  assert.match(day('2027-03-01')!, /در دسترس نیست/);
-  assert.match(day('not-a-date')!, /در دسترس نیست/);
+  assert.match(day('2027-01-01')!, /آنلاین نوبت نمی‌دیم/);
+  assert.match(day('2026-12-25')!, /دیگه نمی‌شه/);
+  assert.match(day('2027-03-01')!, /دیگه نمی‌شه/);
+  assert.match(day('not-a-date')!, /دیگه نمی‌شه/);
   assert.ok(validateBooking({ ...valid, pet: 'toString' }, services, now).pet);
   assert.ok(validateBooking({ ...valid, service: 'unknown' }, services, now).service);
   assert.ok(validateBooking({ ...valid, note: 'ا'.repeat(601) }, services, now).note);
 });
 
 test('Thursday evening is closed, Thursday morning is open', () => {
-  assert.match(validateBooking({ ...valid, day: '2026-12-31', window: 'evening' }, services, now).window!, /پنج‌شنبه عصر تعطیل است/);
+  assert.match(validateBooking({ ...valid, day: '2026-12-31', window: 'evening' }, services, now).window!, /پنج‌شنبه عصر تعطیله/);
   assert.deepEqual(validateBooking({ ...valid, day: '2026-12-31' }, services, now), {});
 });
 

@@ -1,12 +1,11 @@
 import { BookingBanner } from '@/components/booking-banner';
-import { PageStage } from '@/components/page-stage';
-import { StepCards } from '@/components/step-cards';
-import { Arrow } from '@/components/ui/arrow';
-import { FolderPhoto } from '@/components/ui/folder-photo';
+import { PageHead } from '@/components/page-head';
+import { Steps } from '@/components/steps';
+import { Icon } from '@/components/ui/icon';
+import * as icons from '@/components/ui/icons';
 import { Link } from '@/components/ui/link';
-import { PairHeading } from '@/components/ui/pair-heading';
-import { principles, visit } from '@/content/about';
-import { speciesById } from '@/content/species';
+import { Photo } from '@/components/ui/photo';
+import { worries } from '@/content/about';
 import { pageMetadata } from '@/lib/seo';
 import { picture } from '@/lib/pictures';
 
@@ -17,64 +16,87 @@ export const metadata = pageMetadata({
   path: '/about',
 });
 
-const dog = speciesById('dog');
-
 const doors = [
-  { label: 'پزشکان', href: '/doctors', photo: picture('photos/dept-internal'), alt: 'سگ پامرانین در آغوش دامپزشکی با روپوش سرمه‌ای', position: '50% 38%' },
-  { label: 'امکانات', href: '/facilities', photo: picture('photos/lab-hands'), alt: 'کار با نمونهٔ آزمایشگاهی با دستکش آبی', position: '50% 14%' },
+  {
+    label: 'دکترها رو ببینید',
+    text: 'پنج تا بخش داریم، هر کدوم با دکتر خودش.',
+    href: '/doctors',
+    photo: picture('photos/page-doctors'),
+    alt: 'دو دامپزشک با لبخند کنار میز معاینه',
+    position: '50% 0%',
+  },
+  {
+    label: 'یه چرخ تو کلینیک بزنید',
+    text: 'اتاق‌ها و دستگاه‌ها، با عکس و توضیح.',
+    href: '/facilities',
+    photo: picture('photos/gallery-surgery-room'),
+    alt: 'اتاق عمل روشن با چراغ جراحی',
+    position: '50% 60%',
+  },
 ] as const;
 
 export default function AboutPage() {
   return (
     <>
-      <PageStage
-        word="about"
-        pair={['شهر', 'حیوان‌هایش']}
-        lead="طهران را قدیم این‌طور می‌نوشتند. شهر عوض شد، ولی هنوز پر از حیوان است: سگِ آپارتمان، گربهٔ پشت پنجره و پرنده‌ای که با صدای کلید بیدار می‌شود."
-        subject={{ animal: dog.image, alt: dog.picture }}
+      <PageHead
+        title={'سلام، ما\u00a0طهرانیم'}
+        lead="قدیم اسم شهر رو این‌جوری می‌نوشتن. شهر خیلی عوض شده، ولی هنوز پر از حیوونه: سگی که تو آپارتمان زندگی می‌کنه، گربه‌ای که پشت پنجره‌ست، پرنده‌ای که با صدای کلید بیدار می‌شه."
+        photo={{ src: picture('photos/page-about'), alt: 'گربهٔ خیابانی سفید و قهوه‌ای روی آسفالت یکی از کوچه‌های تهران', position: '50% 38%' }}
       />
 
-      <section aria-labelledby="how-title" className="wrap pt-(--section)">
-        <h2 id="how-title" className="text-xl text-ink-2">
-          سه قولی که در هر مراجعه می‌دهیم
-        </h2>
-        <dl className="mt-8">
-          {principles.map(({ title, text }) => (
-            <div
-              key={title}
-              className="grid items-baseline gap-x-[clamp(2rem,5vw,6rem)] gap-y-3 border-t hairline py-[clamp(1.75rem,3.2vw,3.25rem)] last:border-b lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"
-            >
-              <dt className="text-title">{title}</dt>
-              <dd className="max-w-[32rem] text-lg text-ink-2">{text}</dd>
+      <div className="panel">
+        <section
+          aria-labelledby="worries-title"
+          className="wrap grid items-center gap-x-[clamp(2rem,5vw,5.5rem)] gap-y-9 py-(--section) lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
+        >
+          <div>
+            <h2 id="worries-title" className="title">
+              نگران چی هستید؟
+            </h2>
+            <p className="lead mt-2 max-w-[30rem]">این سه تا رو تقریباً هر روز می‌شنویم. جوابمون هم همیشه همینه.</p>
+            <div className="shot mt-7 aspect-[1.41] rounded-[2rem]!">
+              <Photo src={picture('photos/about-talk')} alt="دامپزشک و همراه یک سگ پامرانین در اتاق معاینه با هم حرف می‌زنند" sizes="(min-width: 1024px) 37vw, 90vw" />
             </div>
-          ))}
-        </dl>
-      </section>
+          </div>
+          <dl className="space-y-7">
+            {worries.map(({ worry, promise }) => (
+              <div key={worry} className="space-y-2.5">
+                <dt className="bubble w-fit max-w-[88%] px-5 py-3.5 text-lg font-semibold sm:px-6">{worry}</dt>
+                <dd className="bubble bubble-reply ms-auto w-fit max-w-[88%] px-5 py-3.5 text-lg sm:px-6 sm:py-4">{promise}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
-      <section aria-labelledby="visit-title" className="wrap pt-(--section)">
-        <div className="mb-12 grid items-end gap-6 lg:grid-cols-2">
-          <PairHeading id="visit-title" pair={['اولین دیدار', 'چهار قدمش']} />
-          <p className="max-w-[32rem] text-lg text-ink-2 lg:justify-self-end">
-            اگر بدانید چه پیش می‌آید، شما هم آرام‌تر می‌آیید و حیوان‌تان این را می‌فهمد.
-          </p>
-        </div>
-        <StepCards steps={visit} />
-      </section>
+        <section aria-labelledby="visit-title" className="wrap pb-(--section)">
+          <div className="head">
+            <h2 id="visit-title" className="title">
+              دفعهٔ اول چی می‌شه؟
+            </h2>
+            <p className="lead max-w-[30rem]">وقتی بدونید قراره چی بشه، خودتون آروم‌ترید. حیوونتون هم این رو می‌فهمه.</p>
+          </div>
+          <Steps />
+        </section>
 
-      <section aria-label="ادامهٔ آشنایی" className="wrap grid gap-x-4 gap-y-8 pt-(--section) md:grid-cols-2">
-        {doors.map(({ label, href, photo, alt, position }) => (
-          <Link key={href} href={href} className="block text-white">
-            <FolderPhoto src={photo} alt={alt} position={position} sizes="(min-width: 768px) 46vw, 92vw" className="aspect-[4/3]">
-              <span className="absolute inset-x-6 bottom-6 flex items-center justify-between gap-4">
-                <span className="glass glass-smoke glass-label rounded-full px-6 py-3 text-xl">{label}</span>
-                <Arrow white />
+        <section aria-label="بیشتر ببینید" className="wrap grid gap-(--gap) pb-(--section) md:grid-cols-2">
+          {doors.map(({ label, text, href, photo, alt, position }) => (
+            <Link key={href} href={href} className="card lift block p-2">
+              <span className="shot aspect-[1.7]">
+                <Photo src={photo} alt={alt} position={position} sizes="(min-width: 768px) 46vw, 90vw" />
               </span>
-            </FolderPhoto>
-          </Link>
-        ))}
-      </section>
+              <span className="flex items-center justify-between gap-4 px-3 pt-4 pb-3 sm:px-4">
+                <span>
+                  <span className="subtitle block sm:text-2xl!">{label}</span>
+                  <span className="block text-ink-2">{text}</span>
+                </span>
+                <Icon shape={icons.chevron} size={24} className="flex-none text-[#0062ba]" />
+              </span>
+            </Link>
+          ))}
+        </section>
 
-      <BookingBanner />
+        <BookingBanner />
+      </div>
     </>
   );
 }

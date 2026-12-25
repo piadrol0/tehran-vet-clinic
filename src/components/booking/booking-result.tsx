@@ -10,16 +10,16 @@ import { site, whatsappLink } from '@/content/site';
 
 const messages = {
   sent: {
-    title: 'درخواست شما رسید',
-    text: 'این هنوز نوبت قطعی نیست. برای هماهنگ‌کردن ساعت دقیق با شمارهٔ شما تماس می‌گیریم.',
+    title: 'رسید دستمون',
+    text: 'هنوز قطعی نشده. بهتون زنگ می‌زنیم که ساعت دقیقش رو با هم جور کنیم.',
   },
   'not-configured': {
-    title: 'فقط یک قدم مانده',
-    text: 'فرم سایت هنوز به کلینیک وصل نشده، پس چیزی ارسال نشد. متن آماده است؛ خودتان بفرستید یا تماس بگیرید.',
+    title: 'یه قدم دیگه مونده',
+    text: 'این فرم هنوز به کلینیک وصل نیست و چیزی برای ما نیومد. متنش آماده‌ست، خودتون بفرستید یا زنگ بزنید.',
   },
   failed: {
-    title: 'درخواست ارسال نشد',
-    text: 'ارتباط با کلینیک برقرار نشد. دوباره امتحان کنید، یا همین متن را بفرستید.',
+    title: 'نرسید به ما',
+    text: 'انگار ارتباط قطع شد. یه بار دیگه امتحان کنید، یا همین متن رو خودتون بفرستید.',
   },
 } as const;
 
@@ -27,46 +27,45 @@ export type FinalStatus = Exclude<BookingOutcome['status'], 'invalid'>;
 
 const canShare = () => typeof navigator !== 'undefined' && 'share' in navigator;
 
-export function BookingResult({
-  status,
-  text,
-  onBack,
-}: {
+type Props = {
+  heading: 'h2' | 'h3';
   status: FinalStatus;
   text: string;
   onBack: () => void;
-}) {
-  const heading = useRef<HTMLHeadingElement>(null);
+};
+
+export function BookingResult({ heading: Heading, status, text, onBack }: Props) {
+  const title = useRef<HTMLHeadingElement>(null);
   const share = useSyncExternalStore(
     () => () => {},
     canShare,
     () => false,
   );
 
-  useEffect(() => heading.current?.focus(), []);
+  useEffect(() => title.current?.focus(), []);
 
-  const { title, text: message } = messages[status];
+  const message = messages[status];
 
   return (
     <div className="p-[clamp(1.5rem,3.4vw,3rem)]">
-      <h3 ref={heading} tabIndex={-1} className="text-2xl outline-none">
-        {title}
-      </h3>
-      <p className="mt-2 max-w-[34rem] text-ink-2">{message}</p>
+      <Heading ref={title} tabIndex={-1} className="title text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)]! outline-none">
+        {message.title}
+      </Heading>
+      <p className="mt-2 max-w-[34rem] text-ink-2">{message.text}</p>
 
-      <p className="mt-6 rounded-inner bg-paper px-6 py-5 whitespace-pre-line text-ink-2">{text}</p>
+      <p className="mt-6 rounded-2xl bg-paper px-6 py-5 whitespace-pre-line text-ink-2">{text}</p>
 
       <div className="mt-6 flex flex-wrap gap-3">
         {status !== 'sent' && (
           <>
             <ButtonLink href={whatsappLink(text)} look="line" small>
               <Icon shape={icons.chat} size={18} />
-              ارسال در واتس‌اپ
+              با واتس‌اپ بفرستید
             </ButtonLink>
             {share && (
               <Button look="line" small onClick={() => navigator.share({ text }).catch(() => {})}>
                 <Icon shape={icons.share} size={18} />
-                هم‌رسانی
+                با یه برنامهٔ دیگه
               </Button>
             )}
           </>
@@ -74,12 +73,12 @@ export function BookingResult({
         <CopyButton text={text} label="کپی متن" />
         <ButtonLink href={site.phone.href} look="line" small>
           <Icon shape={icons.phone} size={18} />
-          تماس
+          زنگ بزنید
         </ButtonLink>
       </div>
 
       <Button look="line" small className="mt-8 border-transparent px-0! link" onClick={onBack}>
-        {status === 'sent' ? 'ثبت درخواست دیگر' : 'برگشت به فرم'}
+        {status === 'sent' ? 'یه نوبت دیگه' : 'برگشت به فرم'}
       </Button>
     </div>
   );

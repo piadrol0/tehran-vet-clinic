@@ -18,10 +18,8 @@ const listFile = join(source, 'pictures.json');
  * A new width adds files; a new quality makes the whole folder again.
  */
 const folders = {
-  animals: { widths: [480, 640, 800, 960, 1280, 1800], fallback: 960, quality: 50 },
-  covers: { widths: [360, 540, 720, 960], fallback: 720, quality: 47 },
   faces: { widths: [96, 128, 192], fallback: 192, quality: 50 },
-  photos: { widths: [360, 540, 720, 960, 1280, 1600, 1800], fallback: 960, quality: 47 },
+  photos: { widths: [360, 540, 720, 960, 1280, 1600, 2000, 2400], fallback: 960, quality: 47 },
 };
 
 type Picture = { src: string; width: number; height: number; widths: number[]; tint?: string };

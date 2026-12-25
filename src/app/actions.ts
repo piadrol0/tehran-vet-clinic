@@ -28,7 +28,7 @@ export async function requestAppointment(input: BookingFields & { website: strin
   const url = process.env.APPOINTMENT_WEBHOOK_URL;
   if (!url) return { status: 'not-configured' };
 
-  const service = serviceName(serviceBySlug(fields.service)!);
+  const service = serviceBySlug(fields.service)!;
   const token = process.env.APPOINTMENT_WEBHOOK_TOKEN;
 
   try {
@@ -39,10 +39,10 @@ export async function requestAppointment(input: BookingFields & { website: strin
         ...fields,
         phone: normalizePhone(fields.phone),
         petLabel: pets[fields.pet as keyof typeof pets],
-        serviceLabel: service,
+        serviceLabel: service.fullName,
         dayLabel: dayLabel(fields.day),
         windowLabel: windows.find((item) => item.id === fields.window)?.time,
-        text: bookingText(fields, service),
+        text: bookingText(fields, serviceName(service)),
         receivedAt: new Date().toISOString(),
       }),
       signal: AbortSignal.timeout(8000),

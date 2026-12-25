@@ -1,61 +1,86 @@
-import { Arrow } from '@/components/ui/arrow';
 import { Choices } from '@/components/ui/choices';
-import { FolderCard } from '@/components/ui/folder-card';
 import { Icon } from '@/components/ui/icon';
 import * as icons from '@/components/ui/icons';
 import { Link } from '@/components/ui/link';
-import { PairHeading } from '@/components/ui/pair-heading';
+import { LogoMark } from '@/components/ui/logo';
+import { MoreLink } from '@/components/ui/more-link';
 import { Photo } from '@/components/ui/photo';
-import { TextLink } from '@/components/ui/text-link';
-import { serviceName, services } from '@/content/services';
+import { serviceBySlug, serviceName, services } from '@/content/services';
 import { only } from '@/lib/choices';
 
-const part = (slug: string) => only(slug, services[0]!.slug);
+/** What people say at the desk, and what we answer. Each one belongs to a department. */
+const reasons: { slug: string; said: string; answer: string; urgent?: boolean }[] = [
+  { slug: 'vaccination', said: 'وقت واکسنشه', answer: 'خوبه که یادتون بود. دفترچه‌ش رو بیارید، حتی اگه ناقصه؛ نوبت بعدی رو هم همون‌جا براتون می‌نویسیم.' },
+  { slug: 'checkup', said: 'غذا نمی‌خوره', answer: 'خیلی چیزها می‌تونه باشه، با یه معاینهٔ کامل شروع می‌کنیم. فقط اگه خرگوشه و چند ساعته چیزی نخورده، همین الان زنگ بزنید.' },
+  { slug: 'dentistry', said: 'دهنش بو می‌ده', answer: 'معمولاً از جرم دندون یا لثه‌ست. دهنش رو نگاه می‌کنیم و می‌گیم جرم‌گیری لازم داره یا نه.' },
+  { slug: 'laboratory', said: 'خودش رو می‌خارونه', answer: 'ممکنه انگل باشه یا قارچ. یه نمونهٔ کوچیک از پوستش می‌گیریم تا حدس نزنیم.' },
+  { slug: 'imaging', said: 'داره می‌لنگه', answer: 'اول پاش رو معاینه می‌کنیم. اگه لازم بود عکس می‌گیریم و کنار خودتون نگاهش می‌کنیم.' },
+  { slug: 'surgery', said: 'می‌خوام عقیمش کنم', answer: 'سن مناسبش به نژاد و جثه‌ش بستگی داره. اول معاینه و آزمایش خون، بعد عمل.' },
+  { slug: 'urgent-care', said: 'حالش خیلی بده', answer: 'معطل نکنید، اول زنگ بزنید. همون پشت تلفن می‌گیم تو راه چی کار کنید.', urgent: true },
+];
 
-/** A list first. On wide screens, the photograph beside it follows whatever row you point at or tab to. */
+const first = reasons[0]!.slug;
+
 export const Services = () => (
   <section aria-labelledby="services-title" className="wrap pb-(--section)">
-    <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-      <PairHeading id="services-title" pair={['پیشگیری', 'درمان']} />
-      <TextLink href="/services">همهٔ خدمات</TextLink>
-    </div>
+    <Choices>
+      <div className="text-center">
+        <h2 id="services-title" className="title">
+          خب، چی شده؟
+        </h2>
+        <p className="lead mx-auto mt-2 max-w-[44rem] text-balance">لازم نیست بدونید کارتون به کدوم بخش می‌خوره. بگید چی شده، بقیه‌ش با ما.</p>
+      </div>
 
-    <Choices className="grid gap-x-[clamp(2.5rem,5vw,6rem)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-      <ul>
-        {services.map((service) => (
-          <li key={service.slug} data-choice={service.slug} className="border-t hairline last:border-b">
-            <Link
-              href={`/services/${service.slug}`}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-5 lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] lg:py-[1.375rem] xl:grid-cols-[minmax(0,17.5rem)_minmax(0,1fr)_auto]"
-            >
-              <span className="text-xl xl:text-2xl">{serviceName(service)}</span>
-              <span className="text-sm text-ink-2 max-lg:col-start-1">{service.short}</span>
-              <Arrow className="bg-white/35 max-lg:col-start-2 max-lg:row-span-2 max-lg:row-start-1" />
+      <fieldset className="mt-6">
+        <legend className="sr-only">چی شده؟</legend>
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
+          {reasons.map(({ slug, said }) => (
+            <label key={slug} className="chip">
+              <input type="radio" name="reason" value={slug} defaultChecked={slug === first} className="sr-only" />
+              {said}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="mx-auto mt-6 flex max-w-[46rem] items-end gap-3 sm:mt-7" aria-live="polite">
+        <span className="grid size-12 flex-none place-items-center rounded-full bg-azure text-white max-sm:hidden">
+          <LogoMark className="h-6 w-auto" />
+        </span>
+        <div className="min-w-0 grow">
+          {reasons.map(({ slug, answer, urgent }) => (
+            <div key={slug} {...only(slug, first)} className="bubble pop px-5 py-4 sm:px-6 sm:py-5">
+              <p className="text-lg">{answer}</p>
+              <p className="mt-1 flex flex-wrap gap-x-6">
+                {urgent ? (
+                  <MoreLink href="/contact">شمارهٔ کلینیک</MoreLink>
+                ) : (
+                  <MoreLink href={`/appointment?service=${slug}` as '/appointment'}>نوبت بگیرید</MoreLink>
+                )}
+                <MoreLink href={`/services/${slug}`}>{serviceName(serviceBySlug(slug)!)}</MoreLink>
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <ul className="mt-[clamp(1.75rem,3.4vw,3.25rem)] grid gap-2.5 sm:grid-cols-2 sm:gap-(--gap) lg:grid-cols-4">
+        {services.map(({ slug, name, photo, photoAlt, position, short }) => (
+          <li key={slug}>
+            <Link href={`/services/${slug}`} className="service card lift flex h-full items-center gap-3 p-2 sm:block">
+              {reasons.some((reason) => reason.slug === slug) && <span className="picked" {...only(slug, first)} />}
+              <span className="shot aspect-square w-20 flex-none sm:aspect-[1.36] sm:w-auto">
+                <Photo src={photo} alt={photoAlt} position={position} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 80px" />
+              </span>
+              <div className="grow sm:px-3 sm:pt-3.5 sm:pb-3">
+                <h3 className="subtitle">{name}</h3>
+                <p className="service-text text-sm">{short}</p>
+              </div>
+              <Icon shape={icons.chevron} size={18} className="me-2 flex-none sm:hidden" />
             </Link>
           </li>
         ))}
       </ul>
-
-      <div aria-hidden="true" className="max-lg:hidden">
-        <div className="dissolve sticky top-28 isolate h-[min(38rem,calc(100svh-9rem))] overflow-clip rounded-stage bg-slate">
-          {services.map(({ slug, photo, position }) => (
-            <Photo key={slug} src={photo} alt="" position={position} sizes="38vw" heights="38rem" className="absolute inset-0" {...part(slug)} />
-          ))}
-          <FolderCard className="absolute bottom-6 left-6 w-[min(82%,21rem)]" bodyClassName="px-7 pb-6 pt-6!">
-            <span className="block pe-24 text-xl text-ink-2">در این بخش</span>
-            {services.map(({ slug, includes }) => (
-              <span key={slug} {...part(slug)} className="mt-4 block">
-                {includes.map(({ title }) => (
-                  <span key={title} className="flex items-center gap-3 border-t hairline py-2 text-sm text-ink-2">
-                    <Icon shape={icons.check} size={16} className="flex-none text-azure" />
-                    {title}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </FolderCard>
-        </div>
-      </div>
     </Choices>
   </section>
 );

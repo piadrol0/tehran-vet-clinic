@@ -1,9 +1,16 @@
 import localFont from 'next/font/local';
 import './globals.css';
-import './hero.css';
+import './site.css';
 
-/** Persian letters, figures and punctuation. Weights under 400 are in the file for figures only. */
-const persian = localFont({ src: '../fonts/vazirmatn.woff2', variable: '--font-persian', weight: '200 600', display: 'swap' });
+/** Persian letters, figures and punctuation. The second file is the heavy cut that only headings use. */
+const persian = localFont({
+  src: [
+    { path: '../fonts/vazirmatn.woff2', weight: '200 600' },
+    { path: '../fonts/vazirmatn-bold.woff2', weight: '800' },
+  ],
+  variable: '--font-persian',
+  display: 'swap',
+});
 
 /** Latin letters, which only an e-mail address or a source title needs: fetched when a page shows one. */
 const latin = localFont({

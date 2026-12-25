@@ -1,120 +1,99 @@
 import type { CSSProperties } from 'react';
-import { Arrow } from '@/components/ui/arrow';
 import { ButtonLink } from '@/components/ui/button';
 import { Choices } from '@/components/ui/choices';
-import { FolderCard, TabIcon } from '@/components/ui/folder-card';
 import { Icon } from '@/components/ui/icon';
-import * as icons from '@/components/ui/icons';
 import { Link } from '@/components/ui/link';
-import { PairHeading } from '@/components/ui/pair-heading';
 import { Picture } from '@/components/ui/picture';
-import { Word } from '@/components/ui/word';
-import { species } from '@/content/species';
+import { species, type HeroPet } from '@/content/species';
 import { only } from '@/lib/choices';
-import { toFa } from '@/lib/fa';
+import { rangeFa, toFa } from '@/lib/fa';
 
 const at = (ms: number) => ({ '--at': `${ms}ms` }) as CSSProperties;
 
-/** The cat opens the page; the other two wait until one of them is chosen. */
-const part = (id: string) => only(id, 'cat');
+/** The first animal opens the page; the others wait until one of them is chosen. */
+const first = species[0]!.id;
+const part = (id: string) => only(id, first);
+
+/** As fast as the number says, for about six seconds. */
+const beat = (pulse: number) => ({ '--beat': `${(60 / pulse).toFixed(3)}s`, '--beats': Math.round(pulse / 10) }) as CSSProperties;
+
+const heart = 'M12 20.2 4.6 12.9a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.8 0l.6.6.6-.6a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 6.9Z';
+
+const words: Record<HeroPet, { name: string; bring: string; heart: string }> = {
+  dog: { name: 'سگ', bring: 'قلاده یادتون نره. دفترچهٔ واکسنش هم اگه هست، بیارید.', heart: 'ضربان سگ در دقیقه، وقتی آرومه' },
+  cat: { name: 'گربه', bring: 'تو باکس بیاریدش، با یه پارچه که بوی خونه بده.', heart: 'ضربان گربه در دقیقه، وقتی آرومه' },
+  bird: { name: 'پرنده', bring: 'با قفس خودش بیاریدش. کف قفس رو هم تمیز نکنید، به کارمون میاد.', heart: 'ضربان مرغ عشق در دقیقه، وقتی آرومه' },
+};
 
 export const Hero = () => (
-  <section aria-labelledby="hero-title" className="stage stage-shade hero mt-(--gutter)">
+  <section aria-labelledby="hero-title" className="panel panel-mist hero">
     <Choices>
-      <Word name="tehran" className="hero-word in-sharpen" style={at(450)} />
-
-      <div className="hero-animals in-settle">
-        {species.map(({ id, image, picture }) => (
-          <Picture
-            key={id}
-            src={image}
-            alt={picture}
-            sizes="(min-width: 1200px) 60vw, (min-width: 640px) 86vw, 120vw"
-            lead={id === 'cat'}
-            draggable={false}
-            {...part(id)}
-          />
-        ))}
+      <div className="hero-words">
+        <h1 id="hero-title" className="hero-title">
+          <span>حال رفیقتون </span>
+          <span>چطوره؟</span>
+        </h1>
+        <p className="lead in-appear max-w-[30rem]" style={at(80)}>
+          اینجا کلینیک دامپزشکی طهرانه. چه فقط وقت واکسنشه، چه چند روزه بی‌حاله، بیاریدش ببینیمش.
+        </p>
       </div>
 
-      <div className="hero-copy on-dark">
-        <PairHeading id="hero-title" as="h1" pair={['درمان', 'دلگرمی']} size="display" light className="in-side" />
-        <div className="in-side ps-(--indent)" style={at(90)}>
-          <p className="mt-4 max-w-[19rem] text-base text-white">
-            کلینیک دامپزشکی طهران؛ از معاینه و واکسن تا جراحی، برای سگ، گربه و پرنده
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <ButtonLink href="/appointment?pet=cat" data-carries="pet">
-              رزرو نوبت
-            </ButtonLink>
-            <ButtonLink href="/contact" look="white">
-              تماس با ما
-            </ButtonLink>
-          </div>
+      <div className="hero-photo">
+        <div className="hero-frame dissolve">
+          {species.map(({ id, photo, narrow, alt }) => (
+            <Picture
+              key={id}
+              src={photo}
+              narrow={{ src: narrow, sizes: '98vw' }}
+              alt={alt}
+              sizes="(min-width: 1024px) 84vw, 98vw"
+              lead={id === first}
+              {...part(id)}
+            />
+          ))}
         </div>
+        <Link href="/care#vitals" className="hero-pulse lift">
+          {species.map(({ id, vitals, pulse }) => (
+            <span key={id} {...part(id)} className="flex items-center gap-3">
+              <span className="heart">
+                <Icon shape={heart} size={22} className="beat" style={{ ...beat(pulse), fill: 'currentColor' }} />
+              </span>
+              <span>
+                <span className="block text-lg leading-7 font-extrabold">{typeof vitals.pulse === 'number' ? toFa(vitals.pulse) : rangeFa(vitals.pulse)}</span>
+                <span className="block text-xs text-ink-2">{words[id].heart}</span>
+              </span>
+            </span>
+          ))}
+        </Link>
       </div>
 
-      <div className="hero-side">
-        <fieldset className="hero-pets in-far" style={at(420)}>
-          <legend className="sr-only">حیوان همراه شما</legend>
-          <div className="flex">
-            {species.map(({ id, name, face }) => (
-              <label key={id} className="pet-face">
-                <input type="radio" name="hero-pet" value={id} defaultChecked={id === 'cat'} className="sr-only" />
-                <Picture src={face} alt={name} sizes="56px" />
+      <div className="hero-card card-float in-appear" style={at(160)}>
+        <fieldset>
+          <legend className="subtitle mb-2.5">کی رو میارید؟</legend>
+          <div className="seg">
+            {species.map(({ id, face }) => (
+              <label key={id}>
+                <input type="radio" name="hero-pet" value={id} defaultChecked={id === first} className="sr-only" />
+                <Picture src={face} alt="" sizes="40px" />
+                {words[id].name}
               </label>
             ))}
           </div>
-          <p className="hero-pets-label" aria-live="polite">
-            <span>همراه شما</span>
-            {species.map(({ id, name }) => (
-              <span key={id} className="font-semibold" {...part(id)}>
-                {name}
-              </span>
-            ))}
-          </p>
         </fieldset>
-
-        <div className="hero-cards">
-          <Link href="/services/checkup" className="glass glass-smoke hero-card-glass in-rise" style={at(160)}>
-            <span className="hero-card-text in-resolve" style={at(420)}>
-              <span className="tag">چکاپ سالانه</span>
-              <span className="text-2xl text-balance">از نوک بینی تا سر دم</span>
-            </span>
-            <Arrow className="absolute end-3 top-3" />
-          </Link>
-
-          <Link href="/appointment?pet=cat" data-carries="pet" className="hero-card-folder in-rise" style={at(250)}>
-            <FolderCard
-              className="h-full"
-              bodyClassName="px-[clamp(1.125rem,11cqi,2.125rem)] pb-6"
-              tab={<TabIcon shape={icons.calendar} />}
-              corner={<Arrow white />}
-            >
-              <span className="in-resolve block" style={at(510)}>
-                <span className="hero-card-title block text-xl leading-normal text-ink-2">نوبت آنلاین</span>
-                <span className="mt-2 block text-xs leading-6 text-ink-3">
-                  روز و بازه را انتخاب کنید؛ برای هماهنگی تماس می‌گیریم
-                </span>
-              </span>
-            </FolderCard>
-          </Link>
-
-          <Link href="/care#vitals" className="glass glass-smoke hero-card-stat in-rise" style={at(340)}>
-            <span className="in-resolve block" style={at(600)}>
-              {species.map(({ id, pulse, pulseNote }) => (
-                <span key={id} {...part(id)}>
-                  <span className="flex items-end gap-[0.35em]">
-                    <span className="numeral">{toFa(pulse)}</span>
-                    {/* Beats as fast as the number says. */}
-                    <Icon shape={icons.pulse} className="hero-beat" style={{ animationDuration: `${(60 / pulse).toFixed(3)}s` }} />
-                  </span>
-                  <span className="hero-stat-note">{pulseNote}</span>
-                </span>
-              ))}
-            </span>
-            <Arrow className="absolute end-3 top-3" />
-          </Link>
+        <div className="min-h-[4.75rem] py-3 text-ink-2 sm:min-h-[3.75rem]" aria-live="polite">
+          {species.map(({ id }) => (
+            <p key={id} {...part(id)} className="pop">
+              {words[id].bring}
+            </p>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2.5">
+          <ButtonLink href={`/appointment?pet=${first}`} data-carries="pet" className="grow justify-between!">
+            نوبت بگیرید
+          </ButtonLink>
+          <ButtonLink href="/contact" look="line" className="grow">
+            شماره و آدرس
+          </ButtonLink>
         </div>
       </div>
     </Choices>

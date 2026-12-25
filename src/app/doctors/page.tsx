@@ -1,11 +1,7 @@
-import { BookingBanner } from '@/components/booking-banner';
-import { DoctorCard } from '@/components/doctor-card';
-import { PageStage } from '@/components/page-stage';
+import { DoctorProfile } from '@/components/doctor-profile';
+import { PageHead } from '@/components/page-head';
 import { ButtonLink } from '@/components/ui/button';
-import { Link } from '@/components/ui/link';
-import { SampleTag } from '@/components/ui/sample-tag';
 import { doctors } from '@/content/doctors';
-import { serviceBySlug, serviceName } from '@/content/services';
 import { pageMetadata } from '@/lib/seo';
 import { picture } from '@/lib/pictures';
 
@@ -18,63 +14,39 @@ export const metadata = pageMetadata({
 export default function DoctorsPage() {
   return (
     <>
-      <PageStage
-        word="doctors"
-        pair={['پزشک', 'تخصصش']}
-        lead="هر بخش پزشک خودش را دارد. بخش را پیدا کنید و نوبت را مستقیم برای همان‌جا بگیرید."
-        subject={{ photo: picture('photos/ultrasound'), alt: 'دو دامپزشک کنار یک پامرانین روی میز معاینه', position: '20% 50%' }}
-      />
+      <PageHead
+        title="دکترهای ما"
+        lead="هر بخش دکتر خودش رو داره. بخشی که کارتون بهش می‌خوره رو پیدا کنید و یه‌راست برای همون‌جا نوبت بگیرید."
+        photo={{ src: picture('photos/page-doctors'), alt: 'دو دامپزشک با لبخند کنار میز معاینه و یک سگ کوچک', position: '54% 0%' }}
+      >
+        {doctors.map(({ id, department }) => (
+          <a key={id} href={`#${id}`} className="chip">
+            {department}
+          </a>
+        ))}
+      </PageHead>
 
-      <ul className="wrap pt-(--section)">
-        {doctors.map((doctor) => (
-          <li
-            key={doctor.id}
-            id={doctor.id}
-            className="grid items-stretch gap-x-[clamp(2.5rem,6vw,7rem)] gap-y-8 border-t hairline py-[clamp(2.5rem,4.5vw,4.5rem)] first:border-0 first:pt-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]"
-          >
-            <DoctorCard doctor={doctor} sizes="(min-width: 768px) 34vw, 86vw" heights="30rem, 27rem" className="h-[27rem] md:h-auto md:min-h-[30rem]" />
-            <div className="flex flex-col">
-              <p className="text-lg text-ink-2">{doctor.role}</p>
-              <h2 className="mt-1 text-title">{doctor.department}</h2>
-              {doctor.bio && <p className="mt-5 max-w-[38rem] text-ink-2">{doctor.bio}</p>}
-
-              <dl className="mt-8">
-                <div className="grid items-baseline gap-x-8 gap-y-1 border-t hairline py-4 xl:grid-cols-[12rem_minmax(0,1fr)]">
-                  <dt className="text-ink-2">نظام دامپزشکی</dt>
-                  <dd className="flex items-center gap-2">
-                    {doctor.licence ?? 'شمارهٔ عضویت'}
-                    <SampleTag show={!doctor.licence} />
-                  </dd>
-                </div>
-                <div className="grid items-baseline gap-x-8 gap-y-1 border-t hairline py-4 xl:grid-cols-[12rem_minmax(0,1fr)]">
-                  <dt className="text-ink-2">بیشتر برای</dt>
-                  <dd>{doctor.focus.join('، ')}</dd>
-                </div>
-                <div className="grid items-baseline gap-x-8 gap-y-1 border-y hairline py-4 xl:grid-cols-[12rem_minmax(0,1fr)]">
-                  <dt className="text-ink-2">خدمات این بخش</dt>
-                  <dd>
-                    <ul className="flex flex-wrap gap-x-6">
-                      {doctor.services.map((slug) => (
-                        <li key={slug}>
-                          <Link href={`/services/${slug}`} className="link inline-block py-1">
-                            {serviceName(serviceBySlug(slug)!)}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-8 md:mt-auto md:pt-8">
-                <ButtonLink href={`/appointment?service=${doctor.services[0]}`}>رزرو در این بخش</ButtonLink>
-              </div>
+      <div className="panel">
+        <ul className="wrap grid gap-(--gap) pt-(--section) pb-2.5 lg:grid-cols-2">
+          {doctors.map((doctor) => (
+            <li key={doctor.id} id={doctor.id}>
+              <DoctorProfile doctor={doctor} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 38vw, 88vw" />
+            </li>
+          ))}
+          <li className="on-dark flex flex-col justify-center rounded-(--card) bg-azure px-6 py-10 text-white sm:px-10">
+            <h2 className="title">نمی‌دونید کدوم بخش؟</h2>
+            <p className="mt-2 max-w-[26rem] text-lg text-pretty">لازم هم نیست بدونید. بنویسید چی شده، انتخاب دکترش با ما.</p>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <ButtonLink href="/appointment" look="white">
+                نوبت بگیرید
+              </ButtonLink>
+              <ButtonLink href="/contact" look="line">
+                شماره و آدرس
+              </ButtonLink>
             </div>
           </li>
-        ))}
-      </ul>
-
-      <BookingBanner pair={['نشانه‌ها', 'پزشک درست']} text="لازم نیست بخش را خودتان تشخیص بدهید. نشانه‌ها را در فرم بنویسید؛ انتخاب پزشک با ما." />
+        </ul>
+      </div>
     </>
   );
 }

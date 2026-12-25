@@ -1,40 +1,31 @@
+import type { CSSProperties } from 'react';
 import { DoctorCard } from '@/components/doctor-card';
-import { ButtonLink } from '@/components/ui/button';
-import { PairHeading } from '@/components/ui/pair-heading';
-import { Word } from '@/components/ui/word';
+import { MoreLink } from '@/components/ui/more-link';
+import { SampleTag } from '@/components/ui/sample-tag';
 import { doctors } from '@/content/doctors';
+import { site } from '@/content/site';
 
-/** The word stands behind the cards the way it stands behind the animal in the opening scene. */
-export function Doctors() {
-  return (
-    <section aria-labelledby="doctors-title" className="stage stage-shade mb-(--section) pt-[clamp(6.5rem,17.5vw,18rem)] pb-(--pad) max-lg:[--shade-from:46%] max-lg:[--shade-to:64%]">
-      <Word name="doctors" className="on-view-sharpen absolute top-[clamp(1.5rem,3.4vw,3.5rem)] left-1/2 -z-10 w-[min(92%,76rem)] -translate-x-1/2" />
-
-      <ul className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--pad) pb-2 xl:grid xl:grid-cols-5 xl:overflow-visible">
-        {doctors.map((doctor) => (
-          <li key={doctor.id} className="w-[min(74vw,18rem)] flex-none snap-center xl:w-auto">
-            <DoctorCard
-              doctor={doctor}
-              href={`/doctors#${doctor.id}`}
-              sizes="(min-width: 1280px) 17.5vw, 18rem"
-              heights="28rem, 25rem"
-              className="h-[25rem] xl:h-[28rem]"
-            />
-          </li>
-        ))}
-      </ul>
-
-      <div className="on-dark mt-12 flex flex-wrap items-end justify-between gap-8 px-(--pad) text-white">
-        <div className="copy-shade">
-          <PairHeading id="doctors-title" pair={['پزشک', 'تخصصش']} light />
-          <p className="mt-4 max-w-[27rem] ps-(--indent)">
-            هر بخش پزشک خودش را دارد. موقع رزرو، دلیل مراجعه را انتخاب کنید تا با همان بخش هماهنگ شود.
-          </p>
-        </div>
-        <ButtonLink href="/doctors" look="white">
-          معرفی پزشکان
-        </ButtonLink>
+export const Doctors = () => (
+  <section aria-labelledby="doctors-title" className="wrap pb-(--section)">
+    <div className="head">
+      <div>
+        <h2 id="doctors-title" className="title">
+          با دکترها آشنا بشید
+        </h2>
+        <p className="lead mt-2 max-w-[36rem]">هر بخش دکتر خودش رو داره. موقع نوبت گرفتن بگید چی شده، وصلتون می‌کنیم به همون بخش.</p>
       </div>
-    </section>
-  );
-}
+      <div className="flex flex-wrap items-center gap-x-5">
+        <SampleTag show={site.photosAreSamples}>نام‌ها و عکس‌ها نمونه‌ان</SampleTag>
+        <MoreLink href="/doctors">همهٔ دکترها</MoreLink>
+      </div>
+    </div>
+
+    <ul role="list" className="rail gap-(--gap) sm:max-lg:flex sm:max-lg:flex-wrap sm:max-lg:justify-center sm:max-lg:*:w-[calc((100%-2*var(--gap))/3)] lg:grid lg:grid-cols-5" style={{ '--stop': '62%' } as CSSProperties}>
+      {doctors.map((doctor) => (
+        <li key={doctor.id}>
+          <DoctorCard doctor={doctor} tagged={false} sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 58vw" />
+        </li>
+      ))}
+    </ul>
+  </section>
+);

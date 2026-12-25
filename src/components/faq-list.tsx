@@ -1,23 +1,24 @@
 import { Icon } from '@/components/ui/icon';
-import * as icons from '@/components/ui/icons';
 import { Link } from '@/components/ui/link';
 import type { Question } from '@/content/faq';
 
+const down = 'm7 10 5 5 5-5';
+
 /** Native disclosure: works without JavaScript, and in-page search opens the right answer. */
 export const FaqList = ({ items, name }: { items: Question[]; name?: string }) => (
-  <div>
+  <div className="space-y-2.5">
     {items.map((item) => (
-      <details key={item.id} id={item.id} name={name} className="faq-item border-t hairline last:border-b">
-        <summary className="flex min-h-16 items-center justify-between gap-6 py-4 text-lg sm:min-h-20 sm:text-xl">
+      <details key={item.id} id={item.id} name={name} className="faq-item card">
+        <summary className="subtitle flex min-h-[4.25rem] items-center justify-between gap-5 py-3 ps-5 pe-4 sm:ps-7 sm:pe-5">
           <span>{item.question}</span>
-          <span aria-hidden="true" className="arrow faq-mark bg-white/45">
-            <Icon shape={icons.plus} />
+          <span aria-hidden="true" className="faq-mark">
+            <Icon shape={down} size={18} style={{ strokeWidth: 2 }} />
           </span>
         </summary>
-        <div className="max-w-[44rem] pb-7 text-ink-2">
+        <div className="ps-5 pe-6 pb-6 text-ink-2 sm:ps-7 sm:pe-16">
           <p>{item.answer}</p>
           {item.link && (
-            <Link href={item.link.href} className="link mt-3 inline-block font-medium text-ink">
+            <Link href={item.link.href} className="link mt-2 inline-block py-1 font-semibold text-[#0062ba]">
               {item.link.label}
             </Link>
           )}

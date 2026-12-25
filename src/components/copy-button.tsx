@@ -22,7 +22,7 @@ export function CopyButton({ text, label, className }: { text: string; label: st
   return (
     <button type="button" onClick={copy} className={cx('btn btn-line btn-sm', className)}>
       <Icon shape={state === 'copied' ? icons.check : icons.copy} size={18} />
-      <span aria-live="polite">{state === 'idle' ? label : state === 'copied' ? 'کپی شد' : 'کپی نشد؛ متن را انتخاب کنید'}</span>
+      <span aria-live="polite">{state === 'idle' ? label : state === 'copied' ? 'کپی شد' : 'کپی نشد، خودتون انتخابش کنید'}</span>
     </button>
   );
 }

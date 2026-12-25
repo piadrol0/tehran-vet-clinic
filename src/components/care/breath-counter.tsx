@@ -11,11 +11,11 @@ const FACTOR = 60 / SECONDS;
 type Props = { species: string; range: readonly [low: number, high: number] };
 
 const verdict = (perMinute: number, [low, high]: Props['range']) => {
-  if (!perMinute) return 'هیچ نفسی ثبت نشد. با هر بار بالا آمدن سینه یک بار بزنید.';
+  if (!perMinute) return 'چیزی ثبت نشد. هر بار که سینه‌ش بالا اومد، یه بار بزنید.';
   if (perMinute > high)
-    return 'بیشتر از محدودهٔ معمول است. وقتی خواب است دوباره بشمارید و اگر باز بالا بود تماس بگیرید. اگر با دهان باز نفس می‌کشد یا تقلا می‌کند، منتظر شمارش دوم نمانید.';
-  if (perMinute < low) return 'کمتر از محدودهٔ معمول است. یک بار دیگر بشمارید؛ اگر بی‌حال است همین حالا تماس بگیرید.';
-  return 'در محدودهٔ معمول استراحت است. این عدد را با تاریخ امروز یادداشت کنید.';
+    return 'بیشتر از حد معموله. وقتی خوابه یه بار دیگه بشمارید؛ اگه باز هم بالا بود زنگ بزنید. اگه با دهن باز نفس می‌کشه یا داره تقلا می‌کنه، منتظر شمارش دوم نمونید.';
+  if (perMinute < low) return 'کمتر از حد معموله. یه بار دیگه بشمارید. اگه بی‌حاله، همین الان زنگ بزنید.';
+  return 'خوبه، تو محدودهٔ معمول استراحته. این عدد رو با تاریخ امروز یه جا بنویسید.';
 };
 
 /** Tap once per breath for fifteen seconds; the result is multiplied up to a minute. */
@@ -47,60 +47,65 @@ export function BreathCounter({ species, range }: Props) {
   };
 
   const perMinute = count * FACTOR;
+  const done = phase === 'done';
 
   return (
-    <div className="glass mt-4 grid items-center gap-x-[clamp(2rem,5vw,6rem)] gap-y-8 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] xl:p-10">
-      <div>
-        <h3 className="text-2xl">تنفسش را با هم بشماریم</h3>
-        <p className="mt-3 max-w-[36rem] text-ink-2">
-          وقتی خواب یا آرام است، دایره را بزنید تا {toFa(SECONDS)} ثانیه شروع شود. بعد با هر بار بالا آمدن سینه یک بار بزنید. {species} سالم در استراحت{' '}
-          {rangeFa(range)} بار در دقیقه نفس می‌کشد.
+    <div className="card mt-2.5 grid gap-x-12 p-5 sm:mt-(--gap) sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] lg:p-10">
+      <div className="md:self-end">
+        <h3 className="subtitle text-2xl! lg:text-3xl!">بیاید نفسش رو با هم بشماریم</h3>
+        <p className={cx('mt-2 max-w-[38rem] text-ink-2 lg:text-lg', done && 'md:hidden')}>
+          وقتی خوابه یا آرومه، دایره رو بزنید تا {toFa(SECONDS)} ثانیه شروع بشه. بعد هر بار که سینه‌ش بالا اومد، یه بار بزنید. {species} سالم وقتی آرومه{' '}
+          {rangeFa(range)} بار تو دقیقه نفس می‌کشه.
         </p>
-        <div role="status" className="mt-5 max-w-[36rem] md:min-h-[7rem]">
-          {phase === 'done' && <p className="font-medium">{verdict(perMinute, range)}</p>}
-        </div>
-        {phase === 'done' && (
-          <Button look="line" small className="mt-3" onClick={again}>
-            دوباره بشمار
-          </Button>
-        )}
       </div>
 
       <button
         type="button"
         onClick={press}
-        disabled={phase === 'done'}
-        className="relative mx-auto grid size-[15rem] touch-manipulation place-items-center rounded-full bg-white/45 text-center transition-[background-color,transform] duration-150 select-none enabled:hover:bg-white/60 enabled:active:scale-[0.97] sm:size-[17rem]"
+        disabled={done}
+        className={cx(
+          'relative mx-auto mt-7 grid size-[14rem] touch-manipulation place-items-center rounded-full text-center md:row-span-2 md:mt-0 transition-[background-color,color,transform,box-shadow] duration-200 select-none enabled:active:scale-[0.96] sm:size-[16rem]',
+          done ? 'bg-[#e2eff6] text-ink' : 'bg-azure text-white shadow-(--shadow-blue) enabled:hover:bg-cobalt',
+        )}
       >
         <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full -rotate-90">
-          <circle cx="50" cy="50" r="48" fill="none" stroke="rgb(23 56 74 / 0.12)" strokeWidth="1.5" />
           <circle
             cx="50"
             cy="50"
-            r="48"
+            r="45"
             fill="none"
             pathLength="100"
-            strokeWidth="1.5"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeDasharray="100"
-            strokeDashoffset={phase === 'ready' ? 100 : (left / SECONDS) * 100}
-            className={cx('stroke-azure transition-[stroke-dashoffset] duration-1000 ease-linear', phase === 'ready' && 'opacity-0')}
+            strokeDashoffset={(left / SECONDS) * 100}
+            className={cx('stroke-white transition-[stroke-dashoffset] duration-1000 ease-linear', phase !== 'counting' && 'opacity-0')}
           />
         </svg>
-        {phase === 'ready' && <span className="text-2xl">شروع</span>}
+        {phase === 'ready' && <span className="text-3xl font-extrabold">شروع</span>}
         {phase === 'counting' && (
           <span>
-            <span className="block text-[5rem] leading-none font-extralight">{toFa(count)}</span>
-            <span className="mt-2 block text-sm text-ink-2">{toFa(left)} ثانیه مانده</span>
+            <span className="block text-[5rem] leading-none font-extrabold">{toFa(count)}</span>
+            <span className="mt-2 block text-sm">{toFa(left)} ثانیه مونده</span>
           </span>
         )}
-        {phase === 'done' && (
-          <span className="text-ink">
-            <span className="block text-[5rem] leading-none font-extralight">{toFa(perMinute)}</span>
-            <span className="mt-2 block text-sm text-ink-2">نفس در دقیقه</span>
+        {done && (
+          <span>
+            <span className="block text-[5rem] leading-none font-extrabold">{toFa(perMinute)}</span>
+            <span className="mt-2 block text-sm">نفس تو دقیقه</span>
           </span>
         )}
       </button>
+
+      {/* The answer: under the circle on phones, in the place of the instructions elsewhere. */}
+      <div className={cx('md:col-start-1 md:row-start-2', done && 'mt-7 md:mt-2')}>
+        <div role="status">{done && <p className="pop max-w-[38rem] font-semibold lg:text-lg">{verdict(perMinute, range)}</p>}</div>
+        {done && (
+          <Button look="line" small className="mt-4" onClick={again}>
+            دوباره بشماریم
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

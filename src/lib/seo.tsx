@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import type { Crumb } from '@/components/ui/breadcrumbs';
 import type { Article } from '@/content/articles';
 import type { Question } from '@/content/faq';
-import { serviceName, services, type Service } from '@/content/services';
+import { services, type Service } from '@/content/services';
 import { site } from '@/content/site';
 
 export const absolute = (path: string) => `${site.url}${path === '/' ? '' : path}`;
 
-const socialImage = { url: '/opengraph-image.jpg', width: 1200, height: 630, alt: `${site.name}؛ درمان و دلگرمی` };
+const socialImage = { url: '/opengraph-image.jpg', width: 1200, height: 630, alt: `${site.name}؛ حال رفیقتون چطوره؟` };
 
 /** Title, description, canonical and social tags for one page. */
 export const pageMetadata = ({ title, description, path }: { title: string; description: string; path: string }): Metadata => ({
@@ -48,7 +48,7 @@ export const clinicSchema = () => ({
     name: 'خدمات',
     itemListElement: services.map((service) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: serviceName(service), url: absolute(`/services/${service.slug}`) },
+      itemOffered: { '@type': 'Service', name: service.fullName, url: absolute(`/services/${service.slug}`) },
     })),
   },
 });
@@ -65,7 +65,7 @@ export const breadcrumbSchema = (trail: Crumb[], current: { label: string; path:
 
 export const serviceSchema = (service: Service) => ({
   '@type': 'Service',
-  name: serviceName(service),
+  name: service.fullName,
   description: service.lead,
   url: absolute(`/services/${service.slug}`),
   provider: { '@id': clinicId, '@type': 'VeterinaryCare', name: site.name },

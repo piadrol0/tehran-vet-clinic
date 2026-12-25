@@ -28,17 +28,18 @@ import {
   type FieldErrors,
 } from '@/lib/booking';
 import { dayLabel, todayInTehran, upcomingDays } from '@/lib/calendar';
-import { cx } from '@/lib/cx';
 import { toFa } from '@/lib/fa';
 import { BookingResult, type FinalStatus } from './booking-result';
 import { FieldError, RadioTile, TextField } from './fields';
 
-const stepNames = ['حیوان', 'زمان', 'شما'];
+const stepNames = ['حیوونتون', 'روز و ساعت', 'اسم و شماره'];
 
 export type BookingFormProps = {
   services: { slug: string; name: string }[];
   /** A round picture for every kind of animal. */
   faces: Record<keyof typeof pets, ReactNode>;
+  /** One below the title of the section the form is in. */
+  heading: 'h2' | 'h3';
 };
 
 /** Days depend on the visitor's clock, so they are only known in the browser. */
@@ -49,7 +50,7 @@ const useToday = () =>
     () => null,
   );
 
-export function BookingForm({ services, faces }: BookingFormProps) {
+export function BookingForm({ services, faces, heading }: BookingFormProps) {
   const [fields, setFields] = useState(emptyBooking);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [step, setStep] = useState(0);
@@ -158,6 +159,7 @@ export function BookingForm({ services, faces }: BookingFormProps) {
       <div className="booking">
         <div className="booking-paper">
           <BookingResult
+            heading={heading}
             status={result}
             text={bookingText(fields, serviceTitle)}
             onBack={() => {
@@ -184,12 +186,8 @@ export function BookingForm({ services, faces }: BookingFormProps) {
               type="button"
               onClick={() => go(index)}
               aria-current={index === step ? 'step' : undefined}
-              className={cx(
-                'flex h-full w-full flex-col items-center justify-center leading-snug transition-colors duration-300 sm:flex-row sm:gap-2 sm:text-lg',
-                index === step ? 'font-medium text-ink' : 'text-(--tab-ink)',
-              )}
             >
-              <span className="text-xs leading-tight sm:text-sm">{toFa(index + 1)}</span>
+              <span>{toFa(index + 1)}</span>
               {name}
             </button>
           </li>
@@ -199,8 +197,8 @@ export function BookingForm({ services, faces }: BookingFormProps) {
       <div className="booking-paper p-[clamp(1.25rem,3.2vw,2.75rem)]">
         <div data-step="0" hidden={step !== 0} className="space-y-8">
           <fieldset aria-describedby={errors.pet ? 'booking-pet-error' : undefined}>
-            <legend data-step-title tabIndex={-1} className="mb-4 text-xl outline-none">
-              برای کدام حیوان؟
+            <legend data-step-title tabIndex={-1} className="subtitle mb-3.5 outline-none">
+              کی رو میارید؟
             </legend>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {(Object.keys(pets) as (keyof typeof pets)[]).map((id) => (
@@ -210,7 +208,7 @@ export function BookingForm({ services, faces }: BookingFormProps) {
                   value={id}
                   checked={fields.pet === id}
                   onChange={() => set('pet', id)}
-                  className="flex items-center gap-3 rounded-full p-1.5 pe-3 sm:flex-col sm:rounded-inner sm:p-4 sm:text-center"
+                  className="flex items-center gap-3 p-2 max-[24rem]:flex-col max-[24rem]:gap-1 max-[24rem]:text-center sm:flex-col sm:p-4 sm:text-center"
                 >
                   {faces[id]}
                   <span className="text-sm leading-6 sm:text-base">{pets[id]}</span>
@@ -220,10 +218,10 @@ export function BookingForm({ services, faces }: BookingFormProps) {
             <FieldError id="booking-pet-error">{errors.pet}</FieldError>
           </fieldset>
 
-          <TextField label="اسمش چیست؟ (اختیاری)" autoComplete="off" maxLength={40} className="sm:max-w-[20rem]" {...bind('petName')} />
+          <TextField label={'اسمش چیه؟ (اگه\u00a0خواستید)'} autoComplete="off" maxLength={40} className="sm:max-w-[20rem]" {...bind('petName')} />
 
           <fieldset aria-describedby={errors.service ? 'booking-service-error' : undefined}>
-            <legend className="mb-4 text-xl">دلیل مراجعه</legend>
+            <legend className="subtitle mb-3.5">برای چی میاید؟</legend>
             <div className="flex flex-wrap gap-2.5">
               {services.map(({ slug, name }) => (
                 <RadioTile
@@ -232,7 +230,7 @@ export function BookingForm({ services, faces }: BookingFormProps) {
                   value={slug}
                   checked={fields.service === slug}
                   onChange={() => set('service', slug)}
-                  className="flex min-h-11 items-center rounded-full px-5 text-sm sm:text-base"
+                  className="flex min-h-11 items-center rounded-full! px-4 text-sm sm:text-base"
                 >
                   {name}
                 </RadioTile>
@@ -244,10 +242,10 @@ export function BookingForm({ services, faces }: BookingFormProps) {
 
         <div data-step="1" hidden={step !== 1} className="space-y-8">
           <fieldset aria-describedby={errors.day ? 'booking-day-error' : undefined} className="min-w-0">
-            <legend data-step-title tabIndex={-1} className="mb-4 text-xl outline-none">
-              کدام روز؟
+            <legend data-step-title tabIndex={-1} className="subtitle mb-3.5 outline-none">
+              چه روزی براتون خوبه؟
             </legend>
-            <div className="no-scrollbar -mx-[clamp(1.25rem,3.2vw,2.75rem)] flex snap-x gap-2.5 overflow-x-auto px-[clamp(1.25rem,3.2vw,2.75rem)] py-1">
+            <div className="no-scrollbar -mx-[clamp(1.25rem,3.2vw,2.75rem)] flex scroll-px-[clamp(1.25rem,3.2vw,2.75rem)] snap-x gap-2.5 overflow-x-auto px-[clamp(1.25rem,3.2vw,2.75rem)] py-1">
               {days.map((day) => {
                 const closed = !openWindows(day).length;
                 return (
@@ -258,10 +256,10 @@ export function BookingForm({ services, faces }: BookingFormProps) {
                     checked={fields.day === day.iso}
                     disabled={closed}
                     onChange={() => set('day', day.iso)}
-                    className="flex w-[5.25rem] flex-none snap-start flex-col items-center rounded-inner py-4 text-center"
+                    className="flex w-[5.25rem] flex-none snap-start flex-col items-center py-4 text-center"
                   >
                     <span className="text-xs">{day.weekday}</span>
-                    <span className="my-1 text-[2rem] leading-tight font-light">{day.day}</span>
+                    <span className="my-1 text-[1.75rem] leading-tight font-extrabold">{day.day}</span>
                     <span className="text-xs">{closed ? 'تعطیل' : day.month}</span>
                   </RadioTile>
                 );
@@ -271,7 +269,7 @@ export function BookingForm({ services, faces }: BookingFormProps) {
           </fieldset>
 
           <fieldset aria-describedby={errors.window ? 'booking-window-error' : undefined}>
-            <legend className="mb-4 text-xl">چه ساعتی؟</legend>
+            <legend className="subtitle mb-3.5">صبح، ظهر یا عصر؟</legend>
             <div className="grid grid-cols-3 gap-2.5">
               {windows.map((item) => (
                 <RadioTile
@@ -281,7 +279,7 @@ export function BookingForm({ services, faces }: BookingFormProps) {
                   checked={fields.window === item.id}
                   disabled={available ? !available.includes(item.id) : false}
                   onChange={() => set('window', item.id)}
-                  className="flex flex-col items-center rounded-inner px-2 py-4 text-center"
+                  className="flex flex-col items-center px-2 py-4 text-center"
                 >
                   <span className="text-lg">{item.name}</span>
                   <span className="text-xs">{item.time}</span>
@@ -294,16 +292,19 @@ export function BookingForm({ services, faces }: BookingFormProps) {
 
         <div data-step="2" hidden={step !== 2} className="space-y-6">
           {step === 2 && chosenDay && (
-            <p data-step-title tabIndex={-1} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-inner bg-paper px-5 py-4 text-ink-2 outline-none">
-              <Icon shape={icons.calendar} className="flex-none" />
-              {serviceTitle} برای {fields.petName.trim() || pets[fields.pet as keyof typeof pets]}، {dayLabel(fields.day)}، {windows.find((item) => item.id === fields.window)?.name}
+            <p data-step-title tabIndex={-1} className="flex gap-3 rounded-2xl bg-paper px-5 py-4 text-ink-2 outline-none">
+              <Icon shape={icons.calendar} className="mt-1 flex-none" />
+              <span>
+                {serviceTitle} برای {fields.petName.trim() || pets[fields.pet as keyof typeof pets]}،{' '}
+                <span className="whitespace-nowrap">{dayLabel(fields.day)}،</span> {windows.find((item) => item.id === fields.window)?.name}
+              </span>
             </p>
           )}
           <div className="grid gap-6 sm:grid-cols-2">
-            <TextField label="نام شما" autoComplete="name" maxLength={60} {...bind('owner')} />
+            <TextField label="اسم شما" autoComplete="name" maxLength={60} {...bind('owner')} />
             <TextField label="شمارهٔ موبایل" type="tel" inputMode="tel" autoComplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" dir="ltr" className="text-right" {...bind('phone')} />
           </div>
-          <TextField label="چیزی هست که بهتر است بدانیم؟ (اختیاری)" multiline maxLength={600} {...bind('note')} />
+          <TextField label={'چیزی هست که بهتره از قبل بدونیم؟ (اگه\u00a0خواستید)'} multiline maxLength={600} {...bind('note')} />
           <div aria-hidden="true" className="absolute -left-[999rem]">
             <label>
               وب‌سایت
@@ -314,7 +315,15 @@ export function BookingForm({ services, faces }: BookingFormProps) {
 
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Button type="submit" disabled={pending}>
-            {step < steps.length - 1 ? 'ادامه' : pending ? 'در حال ارسال' : 'ارسال درخواست'}
+            {step < steps.length - 1 ? (
+              'بعدی'
+            ) : pending ? (
+              'داره می‌ره…'
+            ) : (
+              <span>
+                بفرستید<span className="max-sm:hidden"> برامون</span>
+              </span>
+            )}
           </Button>
           {step > 0 && (
             <Button look="line" onClick={() => go(step - 1)}>
@@ -322,7 +331,7 @@ export function BookingForm({ services, faces }: BookingFormProps) {
             </Button>
           )}
           <p className="basis-full pt-1 text-sm text-ink-3 sm:basis-auto sm:ps-3 sm:pt-0">
-            {step === 2 ? 'از شماره فقط برای هماهنگی همین نوبت استفاده می‌شود.' : 'ساعت دقیق را با تماس قطعی می‌کنیم.'}
+            {step === 2 ? 'شماره‌تون فقط برای هماهنگی همین نوبته.' : 'ساعت دقیقش رو تلفنی با هم هماهنگ می‌کنیم.'}
           </p>
         </div>
       </div>

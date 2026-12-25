@@ -1,10 +1,7 @@
 import { BookingBanner } from '@/components/booking-banner';
 import { Gallery } from '@/components/gallery/gallery';
-import { PageStage } from '@/components/page-stage';
-import { FolderCard, TabIcon } from '@/components/ui/folder-card';
-import { Icon } from '@/components/ui/icon';
-import * as icons from '@/components/ui/icons';
-import { PairHeading } from '@/components/ui/pair-heading';
+import { PageHead } from '@/components/page-head';
+import { Photo } from '@/components/ui/photo';
 import { SampleTag } from '@/components/ui/sample-tag';
 import { comforts, gallery } from '@/content/gallery';
 import { site } from '@/content/site';
@@ -18,49 +15,57 @@ export const metadata = pageMetadata({
 });
 
 export default function FacilitiesPage() {
-  const [quiet, together, access] = comforts;
   return (
     <>
-      <PageStage
-        word="facilities"
-        pair={['اتاق‌ها', 'ابزارها']}
-        lead="جایی که قرار است حیوان‌تان چند دقیقه در آن آرام بماند. روی هر عکس بزنید تا بزرگ ببینیدش."
-        subject={{ photo: picture('photos/ultrasound-table'), alt: 'دو دامپزشک و یک سگ کوچک کنار میز معاینه و دستگاه سونوگرافی', position: '50% 100%' }}
+      <PageHead
+        wide
+        title="بیاید تو، نشونتون بدیم"
+        lead={'بهتره قبل از اینکه بیاید، بدونید حیوونتون قراره کجا بمونه و چی دور\u00a0و\u00a0برشه.'}
+        photo={{ src: picture('photos/page-facilities'), alt: 'سالن انتظار روشن و سفید با صندلی‌های سرمه‌ای و میز چوبی', position: '50% 62%' }}
       />
 
-      <section aria-label="گالری" className="wrap pt-(--section)">
-        {site.photosAreSamples && (
-          <p className="mb-6">
-            <SampleTag>عکس‌ها نمونه‌اند</SampleTag>
-          </p>
-        )}
-        <Gallery pictures={gallery} />
-      </section>
-
-      <section aria-labelledby="comfort-title" className="wrap pt-(--section)">
-        <PairHeading id="comfort-title" pair={['راحتی او', 'خیال شما']} className="mb-12" />
-        <div className="grid items-end gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.3fr)]">
-          <div className="glass flex flex-col p-7 md:min-h-[17rem] xl:p-8">
-            <Icon shape={icons.apart} size={56} className="mb-8 stroke-1" />
-            <h3 className="mt-auto text-2xl">{quiet.title}</h3>
-            <p className="mt-2 text-ink-2">{quiet.text}</p>
+      <div className="panel">
+        <section aria-labelledby="gallery-title" className="wrap py-(--section)">
+          <div className="head">
+            <div>
+              <h2 id="gallery-title" className="title">
+                اتاق به اتاق
+              </h2>
+              <p className="lead mt-1">رو هر عکس بزنید تا بزرگ ببینیدش و بخونید اون‌جا چی کار می‌کنیم.</p>
+            </div>
+            <SampleTag show={site.photosAreSamples}>عکس‌ها نمونه‌ان</SampleTag>
           </div>
-          <FolderCard
-            bodyClassName="px-[clamp(1.5rem,9cqi,2.125rem)] pb-8 pt-[calc(var(--rise)+1.75rem)]!"
-            tab={<TabIcon shape={icons.together} />}
-          >
-            <h3 className="text-2xl text-ink">{together.title}</h3>
-            <p className="mt-2 text-ink-2">{together.text}</p>
-          </FolderCard>
-          <div className="glass flex flex-col p-7 md:max-xl:col-span-2 xl:min-h-[17rem] xl:p-8">
-            <Icon shape={icons.wheelchair} size={56} className="mb-8 stroke-1" />
-            <h3 className="mt-auto text-2xl">{access.title}</h3>
-            <p className="mt-2 text-ink-2">{access.text}</p>
-          </div>
-        </div>
-      </section>
+          <Gallery pictures={gallery} />
+        </section>
 
-      <BookingBanner />
+        <section aria-labelledby="comfort-title" className="wrap pb-(--section)">
+          <div className="block-card grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-8 bg-mist md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <div className="shot aspect-[1.15] rounded-[1.75rem]! md:aspect-[0.92]">
+              <Photo
+                src={picture('photos/gallery-waiting')}
+                alt="اتاق انتظار با صندلی‌های مشکی و نور آفتاب روی کف"
+                position="50% 55%"
+                sizes="(min-width: 768px) 40vw, 88vw"
+              />
+            </div>
+            <div>
+              <h2 id="comfort-title" className="title">
+                که بهتون سخت نگذره
+              </h2>
+              <dl className="mt-5 space-y-5">
+                {comforts.map(({ title, text }) => (
+                  <div key={title}>
+                    <dt className="subtitle">{title}</dt>
+                    <dd className="text-ink-2">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <BookingBanner />
+      </div>
     </>
   );
 }

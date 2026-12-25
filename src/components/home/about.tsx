@@ -1,38 +1,41 @@
-import { FolderPhoto } from '@/components/ui/folder-photo';
-import { PairHeading } from '@/components/ui/pair-heading';
-import { TextLink } from '@/components/ui/text-link';
-import { principles } from '@/content/about';
+import { CheckList } from '@/components/ui/check-list';
+import { MoreLink } from '@/components/ui/more-link';
+import { Photo } from '@/components/ui/photo';
+import { Steps } from '@/components/steps';
 import { picture } from '@/lib/pictures';
 
-export function About() {
-  return (
-    <section aria-labelledby="about-title" className="wrap grid items-center gap-y-12 py-(--section) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-x-[clamp(3rem,7vw,8rem)]">
+const promises = ['هرچی ببینیم، نشونتون می‌دیم', 'قبل از هر کاری می‌گیم چقدر می‌شه', 'تا شما نگید باشه، دست به کار نمی‌شیم'];
+
+/** How we go about it, in our own words, then what the first visit looks like. */
+export const About = () => (
+  <section aria-labelledby="about-title" className="wrap py-(--section)">
+    <div className="grid items-center gap-x-[clamp(2rem,5vw,5.5rem)] gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div>
-        <PairHeading id="about-title" pair={['اول آرامش', 'بعد معاینه']} />
-        <p className="mt-6 max-w-[34rem] text-lg text-ink-2 lg:ps-(--indent)">
-          حیوانی که نترسیده باشد بهتر معاینه می‌شود. برای همین کار ما با چند دقیقه سکوت شروع می‌شود، نه با دستگاه.
+        <h2 id="about-title" className="title">
+          اول یه کم نازش می‌کنیم
+        </h2>
+        <p className="lead mt-4">
+          حیوونی که ترسیده باشه رو نمی‌شه درست معاینه کرد. واسه همین عجله نداریم؛ می‌ذاریم اتاق رو بو کنه، خودش بیاد جلو، بعد شروع می‌کنیم.
         </p>
-        <dl className="mt-10 lg:ps-(--indent)">
-          {principles.map(({ title, text }) => (
-            <div key={title} className="border-t hairline py-5">
-              <dt className="text-xl">{title}</dt>
-              <dd className="mt-1 text-sm text-ink-2">{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <TextLink href="/about" className="mt-2 lg:ms-(--indent)">
-          بیشتر دربارهٔ ما
-        </TextLink>
+        <CheckList items={promises} className="mt-6 space-y-3 text-lg font-medium" />
+        <MoreLink href="/about" className="mt-5">
+          بیشتر با ما آشنا بشید
+        </MoreLink>
       </div>
 
-      <FolderPhoto
-        src={picture('photos/calm-dog')}
-        alt="دست دستکش‌پوشِ دامپزشک روی سر سگی که آرام دراز کشیده است"
-        sizes="(min-width: 1024px) 44vw, (min-width: 640px) 91vw, 86vw"
-        heights="45vw, 76vw, 103vw"
-        position="62% 50%"
-        className="aspect-[5/6] sm:aspect-[6/5] lg:aspect-[1/1.02]"
-      />
-    </section>
-  );
-}
+      <div className="relative pb-[12%]">
+        <div className="shot aspect-[1.27] rounded-[2rem]!">
+          <Photo src={picture('photos/about-calm')} alt="دامپزشک با ماسک سگ طلایی را در آغوش گرفته است" sizes="(min-width: 1024px) 50vw, 90vw" />
+        </div>
+        <div className="card-float absolute bottom-0 left-[5%] w-[44%] rotate-[-2.5deg] p-2">
+          <div className="shot aspect-[1.35]">
+            <Photo src={picture('photos/about-visit')} alt="صاحب سگ پامرانین در اتاق معاینه با دامپزشک حرف می‌زند" sizes="(min-width: 1024px) 24vw, 42vw" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 className="subtitle mt-[clamp(3rem,5vw,5rem)] mb-5 text-2xl!">دفعهٔ اول چی می‌شه؟</h3>
+    <Steps heading="h4" />
+  </section>
+);

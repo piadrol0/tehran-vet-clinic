@@ -61,27 +61,27 @@ export const steps = [
 export function validateBooking(fields: BookingFields, serviceSlugs: readonly string[], now = new Date()): FieldErrors {
   const errors: FieldErrors = {};
 
-  if (!Object.hasOwn(pets, fields.pet)) errors.pet = 'نوع حیوان را انتخاب کنید';
-  if (fields.petName.length > 40) errors.petName = 'اسم را کوتاه‌تر بنویسید';
-  if (!serviceSlugs.includes(fields.service)) errors.service = 'دلیل مراجعه را انتخاب کنید';
+  if (!Object.hasOwn(pets, fields.pet)) errors.pet = 'اول بگید کی رو میارید';
+  if (fields.petName.length > 40) errors.petName = 'یه کم کوتاه‌ترش کنید';
+  if (!serviceSlugs.includes(fields.service)) errors.service = 'بگید برای چی میاید';
 
   const day = isIsoDate(fields.day) ? upcomingDays(DAYS_AHEAD, now).find((item) => item.iso === fields.day) : undefined;
-  if (!fields.day) errors.day = 'یک روز را انتخاب کنید';
-  else if (!day) errors.day = 'این روز دیگر در دسترس نیست؛ روز دیگری انتخاب کنید';
-  else if (!openWindows(day).length) errors.day = 'این روز نوبت آنلاین نداریم؛ روز دیگری انتخاب کنید';
+  if (!fields.day) errors.day = 'یه روز رو انتخاب کنید';
+  else if (!day) errors.day = 'این روز دیگه نمی‌شه. یه روز دیگه رو بزنید';
+  else if (!openWindows(day).length) errors.day = 'این روز آنلاین نوبت نمی‌دیم. یه روز دیگه رو بزنید';
 
   const slot = windows.find((item) => item.id === fields.window);
-  if (!slot) errors.window = 'یک بازهٔ زمانی انتخاب کنید';
-  else if (day && openWindows(day).length && !openWindows(day).includes(slot.id)) errors.window = `${day.weekday} ${slot.name} تعطیل است؛ بازهٔ دیگری انتخاب کنید`;
+  if (!slot) errors.window = 'یکی از این سه تا رو بزنید';
+  else if (day && openWindows(day).length && !openWindows(day).includes(slot.id)) errors.window = `${day.weekday} ${slot.name} تعطیله. یه وقت دیگه رو بزنید`;
 
   const owner = fields.owner.trim();
-  if (owner.length < 2) errors.owner = 'نام خودتان را بنویسید';
-  else if (owner.length > 60) errors.owner = 'نام را کوتاه‌تر بنویسید';
+  if (owner.length < 2) errors.owner = 'اسمتون رو بنویسید';
+  else if (owner.length > 60) errors.owner = 'یه کم کوتاه‌ترش کنید';
 
-  if (!fields.phone.trim()) errors.phone = 'شمارهٔ موبایل را بنویسید تا برای هماهنگی تماس بگیریم';
-  else if (!normalizePhone(fields.phone)) errors.phone = 'شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود';
+  if (!fields.phone.trim()) errors.phone = 'شماره‌تون رو بنویسید که بتونیم زنگ بزنیم';
+  else if (!normalizePhone(fields.phone)) errors.phone = 'شماره باید ۱۱ رقم باشه و با ۰۹ شروع بشه';
 
-  if (fields.note.length > 600) errors.note = 'توضیح را در کمتر از ۶۰۰ حرف بنویسید';
+  if (fields.note.length > 600) errors.note = 'یه کم کوتاه‌ترش کنید، تا ۶۰۰ حرف جا داره';
 
   return errors;
 }
@@ -91,11 +91,11 @@ export function bookingText(fields: BookingFields, serviceTitle: string) {
   const pet = pets[fields.pet as keyof typeof pets];
   const slot = windows.find((item) => item.id === fields.window);
   return [
-    'درخواست نوبت',
-    `حیوان: ${pet}${fields.petName.trim() ? `، ${fields.petName.trim()}` : ''}`,
-    `دلیل مراجعه: ${serviceTitle}`,
-    `زمان: ${dayLabel(fields.day)}، ${slot?.name} (${slot?.time})`,
-    `نام: ${fields.owner.trim()}`,
+    'سلام، یه نوبت می‌خواستم.',
+    `حیوون: ${pet}${fields.petName.trim() ? `، ${fields.petName.trim()}` : ''}`,
+    `برای: ${serviceTitle}`,
+    `کِی: ${dayLabel(fields.day)}، ${slot?.name} (${slot?.time})`,
+    `اسم: ${fields.owner.trim()}`,
     `موبایل: ${toFa(normalizePhone(fields.phone) ?? fields.phone)}`,
     fields.note.trim() && `توضیح: ${fields.note.trim()}`,
   ]

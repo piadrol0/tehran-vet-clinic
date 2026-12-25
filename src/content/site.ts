@@ -52,7 +52,7 @@ const query = encodeURIComponent(site.name);
 /** Until the clinic adds its own pin, the map button searches for the clinic by name. */
 export const mapLinks: { label: string; href: string }[] = [
   {
-    label: site.maps.google ? 'گوگل‌مپ' : 'جست‌وجو در گوگل‌مپ',
+    label: site.maps.google ? 'گوگل‌مپ' : 'تو گوگل‌مپ ببینید',
     href: site.maps.google || `https://www.google.com/maps/search/?api=1&query=${query}`,
   },
   { label: 'نشان', href: site.maps.neshan as string },

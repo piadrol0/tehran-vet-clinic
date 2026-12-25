@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArticleCard } from '@/components/article-card';
 import { BookingBanner } from '@/components/booking-banner';
-import { DoctorCard } from '@/components/doctor-card';
-import { PageStage } from '@/components/page-stage';
+import { DoctorProfile } from '@/components/doctor-profile';
+import { PageHead } from '@/components/page-head';
 import { ButtonLink } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import * as icons from '@/components/ui/icons';
 import { Link } from '@/components/ui/link';
-import { TextLink } from '@/components/ui/text-link';
 import { articleBySlug } from '@/content/articles';
 import { doctorByService } from '@/content/doctors';
 import { serviceBySlug, serviceName, services } from '@/content/services';
+import { site } from '@/content/site';
 import { cx } from '@/lib/cx';
 import { breadcrumbSchema, JsonLd, pageMetadata, serviceSchema } from '@/lib/seo';
 
@@ -22,131 +22,142 @@ export const generateStaticParams = () => services.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: PageProps<'/services/[slug]'>): Promise<Metadata> {
   const service = serviceBySlug((await params).slug);
   if (!service) return {};
-  return pageMetadata({ title: serviceName(service), description: service.lead, path: `/services/${service.slug}` });
+  return pageMetadata({ title: service.fullName, description: service.description, path: `/services/${service.slug}` });
 }
 
 export default async function ServicePage({ params }: PageProps<'/services/[slug]'>) {
   const service = serviceBySlug((await params).slug);
   if (!service) notFound();
 
+  const { slug, lead, photo, photoAlt, position, includes, prepare, callUs, urgent } = service;
   const name = serviceName(service);
-  const doctor = doctorByService(service.slug);
+  const doctor = doctorByService(slug);
   const article = articleBySlug(service.article);
-  const position = services.indexOf(service);
-  const next = services[(position + 1) % services.length]!;
   const trail = [{ label: 'خدمات', href: '/services' as const }];
+  const booking = `/appointment?service=${slug}` as const;
 
   return (
     <>
       <JsonLd data={serviceSchema(service)} />
-      <JsonLd data={breadcrumbSchema(trail, { label: name, path: `/services/${service.slug}` })} />
+      <JsonLd data={breadcrumbSchema(trail, { label: name, path: `/services/${slug}` })} />
 
-      <PageStage
-        word="services"
-        pair={service.title}
-        lead={service.short}
-        trail={trail}
-        subject={{ photo: service.photo, alt: service.photoAlt, position: service.position }}
-        actions={
+      <PageHead title={name} lead={lead} trail={trail} photo={{ src: photo, alt: photoAlt, position }}>
+        {urgent ? (
           <>
-            <ButtonLink href={`/appointment?service=${service.slug}`}>رزرو نوبت</ButtonLink>
+            <ButtonLink href={site.phone.href}>همین الان زنگ بزنید</ButtonLink>
             <ButtonLink href="/contact" look="white">
-              تماس با ما
+              شماره و آدرس
             </ButtonLink>
           </>
-        }
-      />
+        ) : (
+          <>
+            <ButtonLink href={booking}>نوبت بگیرید</ButtonLink>
+            <ButtonLink href="/contact" look="white">
+              شماره و آدرس
+            </ButtonLink>
+          </>
+        )}
+      </PageHead>
 
-      <section
-        aria-labelledby="includes-title"
-        className="wrap grid items-start gap-x-[clamp(3rem,7vw,8rem)] gap-y-12 pt-(--section) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
-      >
-        <p className="max-w-[38rem] text-xl leading-loose text-ink">{service.lead}</p>
-        <div>
-          <h2 id="includes-title" className="text-2xl">
-            چه کارهایی انجام می‌شود
+      <div className="panel">
+        <section aria-labelledby="includes-title" className="wrap py-(--section)">
+          <h2 id="includes-title" className="title">
+            چی کار می‌کنیم؟
           </h2>
-          <dl className="mt-6">
-            {service.includes.map(({ title, text }) => (
-              <div key={title} className="grid items-baseline gap-x-8 gap-y-1 border-t hairline py-5 last:border-b sm:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-                <dt className="text-lg">{title}</dt>
-                <dd className="text-ink-2">{text}</dd>
+          <dl className="mt-[clamp(1.5rem,2.8vw,2.75rem)] grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {includes.map(({ title, text }) => (
+              <div key={title} className="relative ps-[2.625rem] sm:ps-0">
+                <dt className="subtitle">
+                  <Icon
+                    shape={icons.check}
+                    size={18}
+                    className="absolute start-0 top-0 box-content rounded-full bg-azure p-1.5 text-white sm:static sm:mb-3 sm:block"
+                    style={{ strokeWidth: 2.25 }}
+                  />
+                  {title}
+                </dt>
+                <dd className="mt-0.5 text-ink-2">{text}</dd>
               </div>
             ))}
           </dl>
-        </div>
-      </section>
-
-      <section className="wrap grid gap-4 pt-(--section) lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <div className="paper p-[clamp(1.75rem,3.6vw,3.25rem)]">
-          <h2 className="text-2xl">پیش از آمدن</h2>
-          <ul className="mt-6 space-y-4">
-            {service.prepare.map((item) => (
-              <li key={item} className="flex gap-4 text-ink-2">
-                <Icon shape={icons.check} className="mt-1.5 flex-none text-azure" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="glass p-[clamp(1.75rem,3.6vw,3.25rem)]">
-          <h2 className="text-2xl">منتظر نوبت نمانید</h2>
-          <p className="mt-2 text-sm text-ink-2">با دیدن هر کدام از این‌ها همین حالا تماس بگیرید.</p>
-          <ul className="mt-6 space-y-4">
-            {service.callUs.map((item) => (
-              <li key={item} className="flex gap-4">
-                <Icon shape={icons.alert} className="mt-1.5 flex-none text-alert" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {doctor && (
-        <section
-          aria-labelledby="doctor-title"
-          className={cx(
-            'wrap grid items-end gap-x-[clamp(1.5rem,3.5vw,4rem)] gap-y-10 pt-(--section) md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]',
-            article && 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]',
-          )}
-        >
-          <DoctorCard doctor={doctor} href={`/doctors#${doctor.id}`} sizes="(min-width: 768px) 40vw, 86vw" heights="30rem, 27rem" className="h-[27rem] md:h-[30rem]" />
-          <div>
-            <h2 id="doctor-title" className="text-title">
-              {doctor.department}
-            </h2>
-            <p className="mt-2 text-lg text-ink-2">{doctor.role}</p>
-            <ul className="mt-6 max-w-[34rem]">
-              {doctor.focus.map((item) => (
-                <li key={item} className="border-t hairline py-3 last:border-b">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <TextLink href={`/doctors#${doctor.id}`} className="mt-5">
-              معرفی این بخش
-            </TextLink>
-          </div>
-          {article && (
-            <div className="md:max-xl:col-span-2 md:max-xl:max-w-[30rem]">
-              <ArticleCard article={article} />
-            </div>
-          )}
         </section>
-      )}
 
-      <nav aria-label="خدمت بعدی" className="wrap pt-(--section)">
-        <Link href={`/services/${next.slug}`} className="group flex flex-wrap items-center justify-between gap-4 border-y hairline py-8">
-          <span className="text-ink-2">خدمت بعدی</span>
-          <span className="flex items-center gap-5 text-title leading-tight">
-            {serviceName(next)}
-            <Icon shape={icons.chevron} size={32} className="transition-transform duration-300 ease-settle group-hover:-translate-x-2" />
-          </span>
-        </Link>
-      </nav>
+        <div className="wrap">
+          <div className="block-card grid items-start gap-(--gap) bg-mist lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <section aria-labelledby="prepare-title" className="card-float p-5 sm:p-8">
+              <h2 id="prepare-title" className="subtitle text-2xl!">
+                {urgent ? 'تا برسید' : 'قبل از اومدن'}
+              </h2>
+              {!urgent && <p className="text-ink-2">هر کدوم رو آماده کردید، تیک بزنید.</p>}
+              {urgent ? (
+                <ul className="dots mt-4 space-y-3 text-lg">
+                  {prepare.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="mt-3 divide-y divide-ink/10">
+                  {prepare.map((item) => (
+                    <li key={item}>
+                      <label className="tick">
+                        <input type="checkbox" />
+                        <span>{item}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
 
-      <BookingBanner href={`/appointment?service=${service.slug}`} />
+            <section aria-labelledby="call-title" className="rounded-(--card) bg-peach p-5 text-[#5c2a19] sm:p-8">
+              <h2 id="call-title" className="subtitle text-2xl!">
+                {urgent ? 'این‌ها صبر نمی‌کنه' : 'این‌ها رو دیدید؟ منتظر نوبت نمونید'}
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {callUs.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Icon shape={icons.alert} className="mt-1 flex-none" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a href={site.phone.href} className="btn btn-white btn-sm mt-6">
+                <Icon shape={icons.phone} size={18} />
+                زنگ بزنید
+              </a>
+            </section>
+          </div>
+        </div>
+
+        {doctor && (
+          <section aria-labelledby="doctor-title" className="wrap pt-(--section)">
+            <h2 id="doctor-title" className="title mb-[clamp(1.5rem,2.8vw,2.75rem)]">
+              کدوم دکتر می‌بینتش؟
+            </h2>
+            <div className={cx('grid gap-(--gap)', article && 'lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]')}>
+              <DoctorProfile doctor={doctor} within={slug} heading="h3" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 38vw, 88vw" />
+              {article && <ArticleCard row="lg" article={article} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 37vw, 168px" />}
+            </div>
+          </section>
+        )}
+
+        <nav aria-label="بقیهٔ خدمات" className="wrap flex flex-wrap items-center gap-2.5 py-(--section)">
+          <span className="subtitle me-2 max-sm:w-full">کار دیگه‌ای دارید؟</span>
+          {services
+            .filter((other) => other !== service)
+            .map((other) => (
+              <Link key={other.slug} href={`/services/${other.slug}`} className="chip">
+                {serviceName(other)}
+              </Link>
+            ))}
+        </nav>
+
+        {urgent ? (
+          <BookingBanner title="عجله‌ای نیست؟" text="پس نوبت بگیرید که معطل نشید. بگید چه روزی براتون خوبه، زنگ می‌زنیم." />
+        ) : (
+          <BookingBanner href={booking} />
+        )}
+      </div>
     </>
   );
 }

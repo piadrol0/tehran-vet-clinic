@@ -35,39 +35,39 @@ export function Viewer({ pictures, start }: { pictures: GalleryItem[]; start: nu
       aria-label="نمایش عکس"
       onKeyDown={onKeyDown}
       onClick={(event) => event.target === event.currentTarget && dialog.current?.close()}
-      className="sheet on-dark m-auto max-h-none w-[min(96vw,76rem)] max-w-none overflow-visible bg-transparent text-white backdrop:bg-[rgb(23_56_74/0.82)] backdrop:backdrop-blur-md"
+      className="sheet m-auto max-h-none w-[min(94vw,70rem)] max-w-none overflow-visible bg-transparent text-ink backdrop:bg-[rgb(23_72_104/0.6)] backdrop:backdrop-blur-md"
     >
-      <figure className="overflow-clip rounded-card bg-dusk">
-        <div className="relative h-[min(68svh,44rem)] bg-ink">
+      <figure className="card-float rounded-[2rem]! p-2">
+        <div className="relative h-[min(70svh,46rem)] overflow-clip rounded-3xl bg-[#e2eff6]">
           <Picture
             key={current.id}
             src={current.photo}
             alt={current.alt}
-            sizes="(min-width: 1280px) 1216px, 96vw"
+            sizes="(min-width: 1192px) 1120px, 94vw"
             fetchPriority="high"
             className="size-full object-contain"
             style={{ background: small(index) }}
           />
         </div>
-        <figcaption className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 sm:px-8">
+        <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 pt-4 pb-3 sm:px-6">
           <span aria-live="polite" className="max-w-[40rem]">
-            <span className="block text-lg">{current.title}</span>
-            <span className="block text-sm">{current.text}</span>
+            <span className="subtitle block">{current.title}</span>
+            <span className="block text-ink-2">{current.text}</span>
           </span>
           <span className="flex items-center gap-2">
-            <span className="me-2 text-sm tabular-nums">
+            <span className="me-2 text-ink-2 tabular-nums">
               {toFa(index + 1)} از {toFa(pictures.length)}
             </span>
-            <button type="button" onClick={() => step(-1)} aria-label="عکس قبلی" className="arrow arrow-white">
+            <button type="button" onClick={() => step(-1)} aria-label="عکس قبلی" className="round bg-[#e2eff6]!">
               <Icon shape={icons.chevron} className="rotate-180" />
             </button>
-            <button type="button" onClick={() => step(1)} aria-label="عکس بعدی" className="arrow arrow-white">
+            <button type="button" onClick={() => step(1)} aria-label="عکس بعدی" className="round bg-azure! text-white! hover:bg-cobalt!">
               <Icon shape={icons.chevron} />
             </button>
           </span>
         </figcaption>
       </figure>
-      <button type="button" onClick={() => dialog.current?.close()} aria-label="بستن" className="arrow arrow-white absolute end-4 top-4">
+      <button type="button" onClick={() => dialog.current?.close()} aria-label="بستن" className="round absolute end-5 top-5">
         <Icon shape={icons.close} />
       </button>
     </dialog>

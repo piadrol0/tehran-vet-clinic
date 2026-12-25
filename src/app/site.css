@@ -1,0 +1,1222 @@
+/* Everything below the header.
+
+   A page lies on the pale blue wall in large rounded panels, as the header expects. Inside them things sit on soft
+   white cards, like prints and notes on a desk. Pressing something answers right away; nothing moves by itself for long. */
+
+:root {
+  --card: 1.5rem;
+  --inset: 0.5rem;
+  --shade: 23 72 104;
+  --shadow-card: 0 1px 2px rgb(var(--shade) / 0.05), 0 1rem 2.25rem -1.25rem rgb(var(--shade) / 0.26);
+  --shadow-float: 0 1px 2px rgb(var(--shade) / 0.06), 0 2rem 3.75rem -1.75rem rgb(var(--shade) / 0.46);
+  --shadow-blue: 0 0.75rem 1.5rem -0.75rem rgb(0 99 235 / 0.55);
+  --spring: linear(0, 0.42 12%, 0.93 26%, 1.07 38%, 1.08 44%, 1.02 62%, 0.996 78%, 1);
+  --section: clamp(3.5rem, 6.8vw, 6.75rem);
+}
+
+@layer components {
+  /* ------------------------------------------------------------- grounds */
+
+  .panel {
+    --ground: var(--color-paper);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 116rem;
+    margin: var(--gutter) auto 0;
+    border-radius: var(--radius-stage);
+    background: var(--ground);
+  }
+
+  .panel-mist {
+    --ground: var(--color-mist);
+  }
+
+  /* As wide as the header's own content, and no wider than comfortable on large screens. */
+  .wrap {
+    width: min(100% - 2 * var(--pad), 82rem);
+    margin-inline: auto;
+  }
+
+  /* A coloured block inside the paper panel. It reaches further out than the text above and below it. */
+  .block-card {
+    --out: calc(var(--pad) - 0.625rem);
+    margin-inline: calc(-1 * var(--out));
+    padding: clamp(1.5rem, 3.6vw, 3.25rem) 1.125rem;
+    border-radius: clamp(1.75rem, 2.6vw, 2.5rem);
+  }
+
+  @media (min-width: 64rem) {
+    .block-card {
+      --out: min(2.25rem, var(--pad) - 0.625rem);
+      padding-inline: var(--out);
+    }
+  }
+
+  .card {
+    border-radius: var(--card);
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-float {
+    border-radius: var(--card);
+    background: #fff;
+    box-shadow: var(--shadow-float);
+  }
+
+  /* A card you can press: it comes a little closer, and gives way under the finger. */
+  .lift {
+    transition:
+      transform 480ms var(--ease-settle),
+      box-shadow 480ms var(--ease-settle),
+      background-color 320ms var(--ease-settle),
+      color 320ms var(--ease-settle);
+  }
+
+  .lift:active {
+    transform: scale(0.985);
+  }
+
+  @media (hover: hover) {
+    .lift:hover {
+      box-shadow: var(--shadow-float);
+      transform: translateY(-0.25rem);
+    }
+
+    .lift:hover:active {
+      transform: scale(0.985);
+    }
+
+    .lift:hover .shot img {
+      transform: scale(1.035);
+    }
+  }
+
+  /* A photograph inside a card: its corners follow the corners of the card. */
+  .shot {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    overflow: clip;
+    border-radius: calc(var(--card) - var(--inset));
+  }
+
+  .shot > picture > img {
+    position: absolute;
+    inset: 0;
+    transition: transform 900ms var(--ease-settle);
+  }
+
+  /* ---------------------------------------------------------------- type */
+
+  .title {
+    font-size: clamp(1.875rem, 1.3rem + 2.1vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.36;
+  }
+
+  .subtitle {
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+    font-weight: 800;
+    line-height: 1.55;
+  }
+
+  .lead {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.9;
+    text-wrap: pretty;
+    color: var(--color-ink-2);
+  }
+
+  /* Heading on one side, what leads on from it on the other. */
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.5rem 2.5rem;
+    margin-bottom: clamp(1.5rem, 2.8vw, 2.75rem);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: #0062ba;
+  }
+
+  .more > svg {
+    transition: transform 360ms var(--spring);
+  }
+
+  .more:hover > svg {
+    transform: translateX(-0.25rem);
+  }
+
+  .more:hover > span {
+    text-decoration: underline;
+    text-underline-offset: 0.45em;
+    text-decoration-thickness: 1px;
+  }
+
+  /* ------------------------------------------------- choosing one of a few */
+
+  /* The blue tile slides to what you press. */
+  .seg {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding: 0.3125rem;
+    border-radius: 1.25rem;
+    background: #e2eff6;
+  }
+
+  .seg::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: 0.3125rem;
+    inset-inline-start: 0.3125rem;
+    width: calc((100% - 0.625rem) / 3);
+    border-radius: 0.9375rem;
+    background: var(--color-azure);
+    box-shadow: var(--shadow-blue);
+    transform: translateX(calc(var(--at, 0) * -100%));
+    transition: transform 620ms var(--spring);
+  }
+
+  .seg:has(label:nth-of-type(2) :checked) {
+    --at: 1;
+  }
+
+  .seg:has(label:nth-of-type(3) :checked) {
+    --at: 2;
+  }
+
+  .seg > label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.25rem;
+    border-radius: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 240ms var(--ease-settle);
+  }
+
+  .seg > label:has(:checked) {
+    color: #fff;
+  }
+
+  .seg > label:has(:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .seg img {
+    width: 2.375rem;
+    height: 2.375rem;
+    border-radius: 999px;
+    object-fit: cover;
+    transition: transform 520ms var(--spring);
+  }
+
+  @media (max-width: 29.99rem) {
+    .seg > label {
+      gap: 0.375rem;
+      font-size: 0.9375rem;
+    }
+
+    .seg img {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  @media (max-width: 21.99rem) {
+    .seg > label {
+      gap: 0.25rem;
+      padding-inline: 0;
+      font-size: 0.875rem;
+    }
+
+    .seg img {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
+  }
+
+  .seg > label:hover img {
+    transform: scale(1.08);
+  }
+
+  .seg > label:has(:checked) img {
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  /* What someone might say at the desk. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.875rem;
+    padding: 0.375rem 1.125rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(var(--shade) / 0.12);
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 240ms var(--ease-settle),
+      box-shadow 240ms var(--ease-settle),
+      color 240ms var(--ease-settle),
+      transform 420ms var(--spring);
+  }
+
+  .chip:hover {
+    box-shadow: 0 0 0 1.5px var(--color-azure);
+  }
+
+  .chip:active {
+    transform: scale(0.96);
+  }
+
+  .chip:has(:checked) {
+    color: #fff;
+    background: var(--color-azure);
+    box-shadow: var(--shadow-blue);
+  }
+
+  .chip:has(:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* Something said: rounded on all corners but the one next to the person who says it. */
+  .bubble {
+    border-radius: 1.5rem;
+    border-end-start-radius: 0.375rem;
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* The answer comes from the other side of the desk. */
+  .bubble-reply {
+    border-end-start-radius: 1.5rem;
+    border-end-end-radius: 0.375rem;
+    color: #fff;
+    background: var(--color-azure);
+    box-shadow: var(--shadow-blue);
+  }
+
+  .pop {
+    animation: pop 520ms var(--spring) backwards;
+  }
+
+  /* A plain list. The dots take their size and place from the text. */
+  .dots > li {
+    position: relative;
+    padding-inline-start: 1.125em;
+  }
+
+  .dots > li::before {
+    content: '';
+    position: absolute;
+    top: calc(0.5lh - 0.2em);
+    inset-inline-start: 0.125em;
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 999px;
+    background: var(--color-azure);
+  }
+
+  /* Something to tick off while you pack. */
+  .tick {
+    display: flex;
+    gap: 0.875rem;
+    padding-block: 0.75rem;
+  }
+
+  .tick > input {
+    flex: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    margin-top: 0.125rem;
+    border: 1.5px solid #7d9cad;
+    border-radius: 0.5rem;
+    background: #fff center / 1.125rem no-repeat;
+    appearance: none;
+    transition:
+      background-color 200ms var(--ease-settle),
+      border-color 200ms var(--ease-settle),
+      transform 420ms var(--spring);
+  }
+
+  .tick:hover > input {
+    border-color: var(--color-azure);
+  }
+
+  .tick:active > input {
+    transform: scale(0.88);
+  }
+
+  .tick > input:checked {
+    border-color: var(--color-azure);
+    background-color: var(--color-azure);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  }
+
+  .tick:has(:checked) > span {
+    color: var(--color-ink-3);
+    text-decoration: line-through;
+    text-decoration-color: rgb(58 91 109 / 0.5);
+  }
+
+  /* ------------------------------------------------------ opening scene */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--header);
+  }
+
+  .hero-words {
+    padding: 0.25rem var(--pad) 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2.75rem, 13.6vw, 6rem);
+    font-weight: 800;
+    line-height: 1.24;
+  }
+
+  .hero-title > span {
+    display: block;
+  }
+
+  .hero-words > .lead {
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 39.99rem) {
+    .hero-words > .lead {
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+  }
+
+  .hero-photo {
+    position: relative;
+    margin: 1.25rem 0.625rem 0;
+  }
+
+  .hero-frame {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1.12;
+    overflow: clip;
+    border-radius: calc(var(--radius-stage) - 0.625rem);
+    background: #9fb4c2;
+  }
+
+  .hero-frame > picture > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 26%;
+  }
+
+
+  .hero-card {
+    position: relative;
+    z-index: 2;
+    margin: -1.75rem 0.625rem 0.625rem;
+    padding: 1.125rem;
+    border-radius: calc(var(--radius-stage) - 0.625rem);
+  }
+
+  /* A phone whose browser keeps its bars open: the question under the photograph still shows, and the dog's nose too. */
+  @media (max-width: 39.99rem) and (max-height: 44rem) {
+    .hero-frame {
+      aspect-ratio: 1.27;
+    }
+
+    .hero-card {
+      margin-top: -0.875rem;
+    }
+  }
+
+  /* The heart keeps the pace that the number says. */
+  .hero-pulse {
+    position: absolute;
+    z-index: 2;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border-radius: 1.125rem;
+    background: #fff;
+    box-shadow: var(--shadow-float);
+    line-height: 1.5;
+  }
+
+  .heart {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.625rem;
+    height: 2.625rem;
+    border-radius: 0.75rem;
+    color: #a63f27;
+    background: var(--color-peach);
+  }
+
+  .beat {
+    animation: beat var(--beat, 1s) linear var(--beats, 5);
+  }
+
+  /* Pictures that take turns in one frame. The next one fades in over the last, which leaves once it is covered. */
+  .dissolve img {
+    z-index: 1;
+    transition:
+      opacity 600ms var(--ease-settle),
+      display 600ms allow-discrete;
+  }
+
+  .dissolve img[hidden] {
+    z-index: 0;
+  }
+
+  @starting-style {
+    [data-chosen] .dissolve img {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .hero-frame {
+      aspect-ratio: 1.55;
+    }
+
+    .hero-card {
+      width: min(34rem, 100% - 2.5rem);
+      margin: -4rem 1.25rem 1.25rem;
+      padding: 1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      min-height: min(calc(100svh - 2 * var(--gutter)), 58rem);
+      padding-bottom: 1rem;
+    }
+
+    .hero-words {
+      align-self: center;
+      padding: 0 var(--pad) 1.125rem 0;
+    }
+
+    .hero-title {
+      font-size: clamp(3.75rem, 6.5vw, 7.75rem);
+    }
+
+    .hero-words > .lead {
+      margin-top: 1.25rem;
+    }
+
+    .hero-photo {
+      grid-area: 1 / 2 / 3 / 3;
+      min-height: 32rem;
+      margin: 0 0 0 1rem;
+    }
+
+    .hero-frame {
+      aspect-ratio: auto;
+      height: 100%;
+      border-radius: calc(var(--radius-stage) - 1rem);
+    }
+
+    /* Lies across the edge of the photograph. */
+    .hero-card {
+      width: auto;
+      margin: 0 var(--pad) clamp(1rem, 3vw, 2.75rem) -4.5rem;
+      padding: 1.625rem;
+    }
+
+    .hero-pulse {
+      display: flex;
+    }
+  }
+
+  /* A low window, as on a small laptop: everything up to the button still fits the first screen. */
+  @media (min-width: 64rem) and (max-height: 46rem) {
+    .hero-title {
+      font-size: clamp(3rem, min(6.5vw, 10svh), 7.75rem);
+      line-height: 1.18;
+    }
+
+    .hero-words > .lead {
+      margin-top: 0.25rem;
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+
+    .hero-photo {
+      min-height: 26rem;
+    }
+
+    .hero-card {
+      margin-bottom: 0.75rem;
+      padding: 1.125rem 1.25rem 1.25rem;
+    }
+  }
+
+  /* ------------------------------------------------- top of an inner page */
+
+  .page-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--header);
+  }
+
+  .page-words {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.25rem var(--pad) 1.5rem;
+  }
+
+  .page-title {
+    font-size: clamp(2.625rem, 1.6rem + 4.1vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.28;
+  }
+
+  .page-title-long {
+    font-size: clamp(2rem, 1.35rem + 2.5vw, 3.75rem);
+    line-height: 1.4;
+  }
+
+  /* What lies in the mist panel under the words: a photograph, the booking form, the contact card. */
+  .page-block {
+    --out: calc(var(--pad) - 0.625rem);
+    margin: 0 0.625rem 0.625rem;
+    border-radius: calc(var(--radius-stage) - 0.625rem);
+  }
+
+  .page-photo {
+    aspect-ratio: 1.25;
+  }
+
+  @media (min-width: 48rem) {
+    .page-head:not(.page-head-wide) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .page-head:not(.page-head-wide) .page-words {
+      align-self: center;
+      padding-inline-end: clamp(1.5rem, 3vw, 3rem);
+      padding-block: 1rem 2.5rem;
+    }
+
+    .page-head:not(.page-head-wide) .page-photo {
+      margin-inline-start: 0;
+      aspect-ratio: auto;
+      min-height: 26rem;
+    }
+
+    .page-head-wide .page-photo {
+      aspect-ratio: 2.1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .page-head:not(.page-head-wide) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    .page-block {
+      --out: calc(var(--pad) - 1rem);
+      margin: 0 1rem 1rem;
+      border-radius: calc(var(--radius-stage) - 1rem);
+    }
+
+    .page-head:not(.page-head-wide) .page-photo {
+      min-height: clamp(25rem, 64svh, 37rem);
+    }
+
+    .page-head-wide .page-words {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: 3rem;
+      padding-block: 0.5rem 2.25rem;
+    }
+
+    .page-head-wide .page-photo {
+      aspect-ratio: auto;
+      height: clamp(18rem, 50svh, 34rem);
+    }
+  }
+
+  /* -------------------------------------------------------------- a visit */
+
+  /* Four stations on a line. It runs down the side on phones, in two pairs on tablets and across the top on wide screens. */
+  .steps {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 0.875rem;
+  }
+
+  .step-mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: 0.75rem;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--color-azure);
+    box-shadow: 0 0 0 0.375rem #d9ecf8;
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    bottom: -2rem;
+    inset-inline-start: calc(1.375rem - 1px);
+    width: 2px;
+    background: #b9d6e8;
+  }
+
+  .step-shot {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem clamp(0.75rem, 1.5vw, 1.25rem);
+    }
+
+    .step {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      row-gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .step-mark {
+      margin-top: 0.375rem;
+      margin-inline-start: 0.75rem;
+    }
+
+    .step:not(:last-child)::before {
+      top: calc(1.75rem - 1px);
+      bottom: auto;
+      inset-inline: 2rem -2.5rem;
+      width: auto;
+      height: 2px;
+    }
+
+    .step-shot {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: clip;
+      height: clamp(10rem, 12.5vw, 12rem);
+      border-radius: calc(var(--card) - var(--inset));
+      background: #e2eff6;
+    }
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .steps:not(.steps-3) > .step:nth-child(even)::before {
+      display: none;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .steps-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .steps:not(.steps-3) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* ----------------------------------------------------------- services */
+
+  /* The department that answers what you picked turns blue. */
+  .service:has(.picked:not([hidden])) {
+    color: #fff;
+    background: var(--color-azure);
+    box-shadow: 0 1.5rem 2.75rem -1.5rem rgb(0 99 235 / 0.75);
+  }
+
+  .service-text {
+    color: var(--color-ink-2);
+    transition: color 320ms var(--ease-settle);
+  }
+
+  .service:has(.picked:not([hidden])) .service-text {
+    color: #fff;
+  }
+
+  /* One service per row: picture, name, and what it includes. On phones the last part takes the full width. */
+  .service-row {
+    display: grid;
+    grid-template: 'shot name' auto 'list list' auto / 7rem minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    height: 100%;
+    padding: 0.5rem;
+  }
+
+  .service-row > .shot {
+    grid-area: shot;
+    min-height: 7rem;
+  }
+
+  .service-row > ul {
+    grid-area: list;
+    padding: 0 0.5rem 0.625rem;
+  }
+
+  @media (min-width: 40rem) {
+    .service-row {
+      grid-template: 'shot name' 1fr 'shot list' auto / minmax(0, 2fr) minmax(0, 3fr);
+      gap: 0.75rem 1.75rem;
+    }
+
+    .service-row > .shot {
+      min-height: 13rem;
+    }
+
+    .service-row > div {
+      align-self: end;
+      padding-inline-end: 1rem;
+    }
+
+    .service-row > ul {
+      padding: 0 0 1.75rem 1rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .service-row > .shot {
+      min-height: 17rem;
+    }
+  }
+
+  /* ------------------------------------------------------------- doctors */
+
+  /* A link from another page leads to one doctor out of five: that card says «here». */
+  .profile {
+    transition: box-shadow 480ms var(--ease-settle);
+  }
+
+  :target > .profile {
+    box-shadow:
+      0 0 0 3px var(--color-azure),
+      var(--shadow-float);
+  }
+
+  /* -------------------------------------------------------------- reading */
+
+  .reading {
+    font-size: var(--text-lg);
+    line-height: 2;
+    color: var(--color-ink-2);
+  }
+
+  .reading section + section {
+    margin-top: clamp(2.25rem, 3.6vw, 3.25rem);
+  }
+
+  .reading h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2.125rem);
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  .reading :is(p, ul) + :is(p, ul) {
+    margin-top: 1rem;
+  }
+
+  .reading li + li {
+    margin-top: 0.625rem;
+  }
+
+  .reading strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  /* ------------------------------------------------------------- vitals */
+
+  /* Where a healthy reading lies. One bar serves all three animals and slides from one to the next. */
+  .gauge {
+    position: absolute;
+    inset: 0;
+    background: var(--color-azure);
+    clip-path: var(--dog);
+    transition: clip-path 700ms var(--ease-settle);
+  }
+
+  [data-chosen='cat'] .gauge {
+    clip-path: var(--cat);
+  }
+
+  [data-chosen='bird'] .gauge {
+    clip-path: var(--bird);
+  }
+
+  /* ------------------------------------------------------------ gallery */
+
+  .round {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    color: var(--color-ink);
+    background: #fff;
+    transition: background-color 200ms var(--ease-settle);
+  }
+
+  .round:hover {
+    background: var(--color-glow);
+  }
+
+  /* ---------------------------------------------------------- questions */
+
+  /* Questions open smoothly where the browser can animate to auto height, and instantly elsewhere. */
+  .faq-item {
+    interpolate-size: allow-keywords;
+    transition: box-shadow 320ms var(--ease-settle);
+  }
+
+  .faq-item:hover,
+  .faq-item[open] {
+    box-shadow: var(--shadow-float);
+  }
+
+  .faq-item summary {
+    list-style: none;
+    text-wrap: pretty;
+    cursor: pointer;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height 480ms var(--ease-settle),
+      opacity 320ms var(--ease-settle),
+      content-visibility 480ms allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+
+  .faq-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    color: #0062ba;
+    background: #e2eff6;
+    transition:
+      transform 520ms var(--spring),
+      background-color 240ms var(--ease-settle),
+      color 240ms var(--ease-settle);
+  }
+
+  .faq-item[open] .faq-mark {
+    color: #fff;
+    background: var(--color-azure);
+    transform: rotate(180deg);
+  }
+
+  /* --------------------------------------------------------------- form */
+
+  .booking {
+    position: relative;
+    overflow: clip;
+    border-radius: clamp(1.25rem, 2vw, 1.75rem);
+    color: var(--color-ink);
+    background: #fff;
+    box-shadow: var(--shadow-float);
+  }
+
+  /* Three stations again, this time to fill in. */
+  .booking-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: clamp(1rem, 2vw, 1.75rem) clamp(1rem, 2.6vw, 2.25rem) 0;
+  }
+
+  .booking-tab {
+    display: none;
+  }
+
+  .booking-tabs > li:not(.booking-tab) > button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    width: 100%;
+    padding-block: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink-3);
+  }
+
+  .booking-tabs > li:not(.booking-tab) > button > span {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    color: var(--color-ink-2);
+    background: #e2eff6;
+    font-size: 1rem;
+    font-weight: 800;
+    transition:
+      background-color 320ms var(--ease-settle),
+      color 320ms var(--ease-settle),
+      transform 520ms var(--spring);
+  }
+
+  .booking-tabs > li:not(.booking-tab) > [aria-current='step'] {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .booking-tabs > li:not(.booking-tab) > [aria-current='step'] > span {
+    color: #fff;
+    background: var(--color-azure);
+    transform: scale(1.08);
+  }
+
+  .booking-tabs > li:not(.booking-tab, :last-child)::before {
+    content: '';
+    position: absolute;
+    top: 1.375rem;
+    inset-inline: calc(50% + 1.625rem) calc(-50% + 1.625rem);
+    height: 2px;
+    border-radius: 2px;
+    background: #d3e5ef;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.75rem 1.125rem;
+    border: 1.5px solid #7d9cad;
+    border-radius: 1rem;
+    color: var(--color-ink);
+    background: #fff;
+    transition:
+      border-color 160ms var(--ease-settle),
+      box-shadow 160ms var(--ease-settle);
+  }
+
+  .field::placeholder {
+    color: #5a7584;
+    opacity: 1;
+  }
+
+  .field:hover {
+    border-color: var(--color-ink-3);
+  }
+
+  .field:focus-visible {
+    border-color: var(--color-azure);
+    outline: 0.25rem solid rgb(0 116 217 / 0.18);
+    outline-offset: 0;
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: var(--color-alert);
+  }
+
+  /* A radio button drawn as a tile. */
+  .tile {
+    position: relative;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px #cfe0ea;
+    cursor: pointer;
+    transition:
+      background-color 240ms var(--ease-settle),
+      box-shadow 240ms var(--ease-settle),
+      color 240ms var(--ease-settle),
+      transform 420ms var(--spring);
+  }
+
+  .tile:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-azure);
+  }
+
+  .tile:active {
+    transform: scale(0.97);
+  }
+
+  .tile:has(:checked) {
+    color: #fff;
+    background: var(--color-azure);
+    box-shadow: var(--shadow-blue);
+  }
+
+  .tile:has(:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .tile:has(:disabled) {
+    color: var(--color-ink-3);
+    background: #edf4f8;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+  }
+
+  /* ------------------------------------------------------------- footer */
+
+  /* The old spelling of the city, once, in the ground it stands on. */
+  .word {
+    display: block;
+    aspect-ratio: var(--word-ratio);
+    background: #b4cfda;
+    -webkit-mask: var(--word) center / contain no-repeat;
+    mask: var(--word) center / contain no-repeat;
+  }
+}
+
+@keyframes beat {
+  0%,
+  46%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.22);
+  }
+  28% {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+  }
+}
+
+@layer utilities {
+  .in-appear {
+    animation: appear 900ms var(--ease-settle) var(--at, 0ms) backwards;
+  }
+
+  /* Cards come up a little while they enter the screen. Tied to the scroll itself, so it needs no script, and they are
+     never invisible: whoever prints the page or takes a picture of it gets all of it. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .rise {
+        animation: rise linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(2rem);
+    }
+  }
+
+  /* On phones a row of cards becomes a strip you swipe, with the next one showing. */
+  .rail:focus-visible {
+    border-radius: 1.75rem;
+    outline-offset: 0.5rem;
+  }
+
+  @media (max-width: 39.99rem) {
+    .rail:focus-visible {
+      border-radius: 0;
+      outline-offset: -3px;
+    }
+
+    .rail {
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: calc(-1 * var(--pad));
+      padding: 0.25rem var(--pad) 1.75rem;
+      margin-bottom: -1.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--pad);
+      scrollbar-width: none;
+    }
+
+    .rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rail > * {
+      flex: 0 0 var(--stop, 72%);
+      scroll-snap-align: start;
+    }
+  }
+}

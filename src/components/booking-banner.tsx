@@ -1,42 +1,50 @@
 import { ButtonLink } from '@/components/ui/button';
-import { PairHeading } from '@/components/ui/pair-heading';
 import { Picture } from '@/components/ui/picture';
-import { speciesById, type HeroPet } from '@/content/species';
 import type { Href } from '@/lib/links';
+import { picture } from '@/lib/pictures';
 
 type Props = {
-  pair?: readonly [first: string, second: string];
+  title?: string;
   text?: string;
-  /** Who looks in from the lower edge. Pick another animal than the one that opens the page. */
-  pet?: HeroPet;
   href?: Href;
 };
 
-/** Last thing on an inner page: one clear next step. */
-export function BookingBanner({
-  pair = ['روز شما', 'ساعت ما'],
-  text = 'روز و بازهٔ راحت‌تان را انتخاب کنید؛ ساعت دقیق را با تماس قطعی می‌کنیم.',
-  pet = 'cat',
+const patients = (['faces/dog', 'faces/cat', 'faces/bird', 'faces/small'] as const).map((name) => ({ name, src: picture(name) }));
+
+/** Last thing on an inner page, and the only loud one: come over. */
+export const BookingBanner = ({
+  title = 'منتظرتونیم',
+  text = 'بگید چه روزی براتون خوبه. زنگ می‌زنیم و ساعتش رو با هم جور می‌کنیم.',
   href = '/appointment',
-}: Props) {
-  return (
-    <section
-      aria-labelledby="banner-title"
-      className="stage stage-shade banner mt-(--section) px-(--pad) py-(--pad)"
-    >
-      <div className="banner-animal">
-        <Picture src={speciesById(pet).image} alt="" sizes="(min-width: 1024px) 38rem, 68vw" draggable={false} />
+}: Props) => (
+  <section aria-labelledby="banner-title" className="wrap pb-2.5">
+    <div className="block-card on-dark flex flex-wrap items-center justify-between gap-x-12 gap-y-8 bg-azure text-white">
+      <div>
+        <h2 id="banner-title" className="title text-[clamp(2.25rem,1.4rem+3.2vw,4.25rem)]!">
+          {title}
+        </h2>
+        <p className="mt-2 max-w-[30rem] text-lg text-pretty">{text}</p>
+        <div className="mt-6 flex flex-wrap gap-2.5">
+          <ButtonLink href={href} look="white">
+            نوبت بگیرید
+          </ButtonLink>
+          <ButtonLink href="/contact" look="line">
+            شماره و آدرس
+          </ButtonLink>
+        </div>
       </div>
-      <div className="on-dark copy-shade text-white">
-        <PairHeading id="banner-title" pair={pair} light />
-        <p className="mt-4 max-w-[24rem] ps-(--indent)">{text}</p>
-      </div>
-      <div className="mt-8 flex flex-wrap gap-3 ps-(--indent) lg:mt-0">
-        <ButtonLink href={href}>رزرو نوبت</ButtonLink>
-        <ButtonLink href="/contact" look="white">
-          تماس با ما
-        </ButtonLink>
-      </div>
-    </section>
-  );
-}
+      <p aria-hidden="true" className="flex max-sm:order-first">
+        {patients.map(({ name, src }) => (
+          <span key={name} className="not-first:-ms-3 lg:not-first:-ms-5">
+            <Picture
+              src={src}
+              alt=""
+              sizes="(min-width: 1024px) 112px, (min-width: 640px) 80px, 64px"
+              className="size-16 rounded-full object-cover ring-4 ring-azure sm:size-20 lg:size-28"
+            />
+          </span>
+        ))}
+      </p>
+    </div>
+  </section>
+);
