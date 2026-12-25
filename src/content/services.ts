@@ -1,5 +1,4 @@
 import type { StaticImageData } from 'next/image';
-import type { GlassName } from './glass';
 import calmDog from '@/assets/photos/calm-dog.webp';
 import catVaccine from '@/assets/photos/cat-vaccine.webp';
 import dentalExam from '@/assets/photos/dental-exam.webp';
@@ -7,7 +6,7 @@ import examDog from '@/assets/photos/exam-dog.webp';
 import hamster from '@/assets/photos/hamster.webp';
 import labHands from '@/assets/photos/lab-hands.webp';
 import surgeryHands from '@/assets/photos/surgery-hands.webp';
-import ultrasound from '@/assets/photos/ultrasound-table.webp';
+import ultrasound from '@/assets/photos/ultrasound-close.webp';
 
 export type Service = {
   slug: string;
@@ -15,7 +14,6 @@ export type Service = {
   title: readonly [first: string, second: string];
   short: string;
   lead: string;
-  glass: GlassName;
   photo: StaticImageData;
   photoAlt: string;
   /** Focal point, when the subject would otherwise sit under the folder's notch. */
@@ -32,7 +30,6 @@ export const services: Service[] = [
     title: ['معاینه', 'چکاپ'],
     short: 'وزن، دندان، قلب، پوست و رفتار؛ سالی یک‌بار، حتی وقتی همه‌چیز خوب است',
     lead: 'خیلی از بیماری‌ها پیش از آن‌که در خانه به چشم بیایند، در معاینه سرنخ می‌دهند. در چکاپ سالانه از نوک بینی تا سر دم را نگاه می‌کنیم و هر چه دیدیم با شما مرور می‌کنیم.',
-    glass: 'stethoscope',
     photo: examDog,
     photoAlt: 'دامپزشک با گوشی پزشکی به صدای قلب سگی که روی میز دراز کشیده گوش می‌دهد',
     includes: [
@@ -54,7 +51,6 @@ export const services: Service[] = [
     title: ['واکسن', 'انگل‌زدایی'],
     short: 'برنامه‌ای برای سن، سابقه و سبک زندگی حیوان شما، نه یک جدول ثابت برای همه',
     lead: 'واکسن‌های اصلی جلوی بیماری‌هایی را می‌گیرند که درمان‌شان سخت است. زمان هر نوبت را از روی سن، سابقه و جایی که حیوان زندگی می‌کند تعیین می‌کنیم و نوبت بعد را در دفترچه‌اش می‌نویسیم.',
-    glass: 'syringe',
     photo: catVaccine,
     photoAlt: 'آماده‌کردن واکسن برای گربه‌ای که روی میز معاینه نشسته است',
     includes: [
@@ -77,7 +73,6 @@ export const services: Service[] = [
     title: ['جراحی', 'بیهوشی'],
     short: 'از عقیم‌سازی تا جراحی بافت نرم، با ارزیابی پیش از بیهوشی و پایش تا بیداری کامل',
     lead: 'پیش از هر جراحی، معاینه و آزمایش خون انجام می‌شود تا داروی بیهوشی با وضع بدن حیوان جور باشد. ریسک‌ها، هزینه و مراقبت بعد از عمل را قبل از امضای رضایت‌نامه کامل توضیح می‌دهیم.',
-    glass: 'bandage',
     photo: surgeryHands,
     photoAlt: 'دست‌های جراح با قیچی جراحی در حال کار روی گوش یک سگ',
     includes: [
@@ -99,7 +94,6 @@ export const services: Service[] = [
     title: ['دندان', 'لثه'],
     short: 'جرم‌گیری، پولیش، عکس دندان و کشیدن دندانی که درد می‌دهد',
     lead: 'بوی بد دهان، آب‌ریزش یا جویدن یک‌طرفه معمولاً از لثه و دندان است. حیوان‌ها درد دندان را نشان نمی‌دهند؛ فقط کمتر می‌خورند یا نرم‌تر انتخاب می‌کنند.',
-    glass: 'tooth',
     photo: dentalExam,
     photoAlt: 'دست‌های دستکش‌پوش دامپزشک که پوزه و دهان سگی قهوه‌ای را معاینه می‌کند',
     includes: [
@@ -120,7 +114,6 @@ export const services: Service[] = [
     title: ['آزمایش', 'تشخیص'],
     short: 'خون، ادرار، مدفوع، پوست و گوش؛ جواب همراه با توضیح، نه فقط یک برگه عدد',
     lead: 'گاهی جواب در چند قطره خون است. نمونه را با کمترین فشار به حیوان می‌گیریم و نتیجه را همراه با معنی عددها و قدم بعدی تحویل می‌دهیم.',
-    glass: 'flask',
     photo: labHands,
     position: '50% 0%',
     photoAlt: 'کار با نمونهٔ آزمایشگاهی با دستکش آبی',
@@ -142,9 +135,8 @@ export const services: Service[] = [
     title: ['رادیولوژی', 'سونوگرافی'],
     short: 'دیدن استخوان، قفسهٔ سینه و شکم، بدون جراحی و بیشتر وقت‌ها بدون بیهوشی',
     lead: 'وقتی معاینه کافی نیست، تصویر کمک می‌کند. رادیولوژی برای استخوان و قفسهٔ سینه و سونوگرافی برای اندام‌های شکم و بارداری به کار می‌رود.',
-    glass: 'bone',
     photo: ultrasound,
-    position: '40% 0%',
+    position: '55% 50%',
     photoAlt: 'سونوگرافی یک سگ کوچک روی میز معاینه',
     includes: [
       { title: 'رادیولوژی', text: 'شکستگی، مفصل، ریه و جسم بلعیده‌شده.' },
@@ -164,7 +156,6 @@ export const services: Service[] = [
     title: ['پرنده', 'جونده'],
     short: 'مرغ عشق، طوطی، خرگوش، همستر و خوکچه؛ با روشی متفاوت از سگ و گربه',
     lead: 'پرنده و خرگوش بیماری را تا جایی که بتوانند پنهان می‌کنند. برای همین معاینهٔ آرام، گرفتن درست در دست و توجه به تغییرهای کوچک در خوراک و مدفوع اهمیت بیشتری دارد.',
-    glass: 'feather',
     photo: hamster,
     photoAlt: 'همستر سفید و عسلی که روی دستی کنار شکوفه‌ها نشسته است',
     includes: [
@@ -186,7 +177,6 @@ export const services: Service[] = [
     title: ['فوریت', 'مراقبت'],
     short: 'اول تماس بگیرید، بعد راه بیفتید؛ تا برسید آماده‌ایم',
     lead: 'اگر سخت نفس می‌کشد، خون‌ریزی‌اش بند نمی‌آید یا بیهوش شده، وقت را پای جست‌وجو نگذارید. تماس بگیرید، چند سؤال کوتاه می‌پرسیم و می‌گوییم در راه چه کار کنید.',
-    glass: 'heart',
     photo: calmDog,
     photoAlt: 'دست دستکش‌پوشِ دامپزشک روی سر سگی که آرام دراز کشیده است',
     includes: [

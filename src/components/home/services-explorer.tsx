@@ -1,17 +1,17 @@
 'use client';
 
+import type { StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Arrow } from '@/components/ui/arrow';
 import { FolderCard } from '@/components/ui/folder-card';
-import { GlassObject } from '@/components/ui/glass-object';
 import { Icon } from '@/components/ui/icon';
-import type { GlassName } from '@/content/glass';
+import { Photo } from '@/components/ui/photo';
 import { cx } from '@/lib/cx';
 
-export type ServiceRow = { slug: string; name: string; short: string; glass: GlassName; includes: string[] };
+export type ServiceRow = { slug: string; name: string; short: string; photo: StaticImageData; position?: string; includes: string[] };
 
-/** A list first. On wide screens, whatever row you point at or tab to is shown on the stage beside it. */
+/** A list first. On wide screens, the photograph beside it follows whatever row you point at or tab to. */
 export function ServicesExplorer({ rows }: { rows: ServiceRow[] }) {
   const [active, setActive] = useState(0);
   const [primed, setPrimed] = useState(false);
@@ -26,29 +26,30 @@ export function ServicesExplorer({ rows }: { rows: ServiceRow[] }) {
               href={`/services/${row.slug}`}
               onPointerEnter={() => setActive(index)}
               onFocus={() => setActive(index)}
-              className="grid grid-cols-[3.75rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-5 sm:gap-x-6 lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] xl:grid-cols-[minmax(0,17.5rem)_minmax(0,1fr)_auto] lg:py-[1.375rem]"
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-5 lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] lg:py-[1.375rem] xl:grid-cols-[minmax(0,17.5rem)_minmax(0,1fr)_auto]"
             >
-              <GlassObject name={row.glass} sizes="60px" className="row-span-2 size-15 object-contain lg:hidden" />
               <span className="text-xl xl:text-2xl">{row.name}</span>
-              <span className="col-start-2 text-sm text-ink-2 lg:col-start-auto">{row.short}</span>
-              <Arrow className="col-start-3 row-span-2 row-start-1 bg-white/35 lg:row-span-1" />
+              <span className="max-lg:col-start-1 text-sm text-ink-2">{row.short}</span>
+              <Arrow className="bg-white/35 max-lg:col-start-2 max-lg:row-span-2 max-lg:row-start-1" />
             </Link>
           </li>
         ))}
       </ul>
 
       <div aria-hidden="true" className="max-lg:hidden">
-        <div className="stage stage-shade sticky top-28 h-[min(38rem,calc(100svh-9rem))]" style={{ width: '100%' }}>
+        <div className="sticky top-28 isolate h-[min(38rem,calc(100svh-9rem))] overflow-clip rounded-stage bg-slate">
           {rows.map(
             (row, index) =>
               (primed || index === active) && (
-                <GlassObject
+                <Photo
                   key={row.slug}
-                  name={row.glass}
-                  sizes="420px"
+                  src={row.photo}
+                  alt=""
+                  position={row.position}
+                  sizes="40vw"
                   className={cx(
-                    'absolute inset-x-0 top-[5%] mx-auto w-[min(72%,24rem)] transition-[opacity,transform] duration-500 ease-settle',
-                    index === active ? 'opacity-100' : 'translate-y-4 scale-95 opacity-0',
+                    'absolute inset-0 transition-opacity duration-500 ease-settle',
+                    index !== active && 'opacity-0',
                   )}
                 />
               ),

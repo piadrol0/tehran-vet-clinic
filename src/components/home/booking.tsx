@@ -1,11 +1,14 @@
+import Image from 'next/image';
 import { BookingForm, type BookingFormProps } from '@/components/booking/booking-form';
-import { GlassObject } from '@/components/ui/glass-object';
 import { Icon } from '@/components/ui/icon';
 import { PairHeading } from '@/components/ui/pair-heading';
 import { Word } from '@/components/ui/word';
 import { serviceName, services } from '@/content/services';
 import { site } from '@/content/site';
+import { speciesById } from '@/content/species';
 import { cx } from '@/lib/cx';
+
+const dog = speciesById('dog');
 
 const options = services.map((service) => ({ slug: service.slug, name: serviceName(service) }));
 
@@ -32,12 +35,16 @@ export function Booking({ page, initial }: Props) {
         className={cx('absolute right-[3%] -z-10 w-[min(94%,42rem)] lg:w-[44%]', page ? 'in-sharpen top-24' : 'on-view-sharpen top-6 lg:top-10')}
       />
       <div className="on-dark flex flex-col self-stretch text-white">
-        <GlassObject
-          name="collar"
-          sizes="(min-width: 1024px) 34vw, 70vw"
-          lead={page}
-          className="mx-auto w-[min(72%,30rem)] drop-shadow-[0_30px_36px_rgb(38_82_104/0.35)] lg:-mt-4 lg:w-full"
-        />
+        <div className="booking-animal">
+          <Image
+            src={dog.image}
+            alt={dog.picture}
+            sizes="(min-width: 1024px) 44vw, 100vw"
+            loading={page ? 'eager' : 'lazy'}
+            fetchPriority={page ? 'high' : 'auto'}
+            draggable={false}
+          />
+        </div>
         <div className="copy-shade mt-auto mb-10 pt-6 lg:mb-2">
           <PairHeading id="booking-title" as={page ? 'h1' : 'h2'} size={page ? 'display' : 'title'} pair={['روز شما', 'ساعت ما']} light />
           <div className="ps-(--indent)">

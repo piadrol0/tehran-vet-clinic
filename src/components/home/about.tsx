@@ -1,5 +1,4 @@
 import { FolderPhoto } from '@/components/ui/folder-photo';
-import { GlassObject } from '@/components/ui/glass-object';
 import { PairHeading } from '@/components/ui/pair-heading';
 import { TextLink } from '@/components/ui/text-link';
 import { principles } from '@/content/about';
@@ -26,20 +25,13 @@ export function About() {
         </TextLink>
       </div>
 
-      <div className="relative">
-        <FolderPhoto
-          src={calmDog}
-          alt="دست دستکش‌پوشِ دامپزشک روی سر سگی که آرام دراز کشیده است"
-          sizes="(min-width: 1024px) 48vw, 92vw"
-          position="62% 50%"
-          className="aspect-[5/6] sm:aspect-[6/5] lg:aspect-[1/1.02]"
-        />
-        <GlassObject
-          name="paw"
-          sizes="(min-width: 1024px) 220px, 130px"
-          className="pointer-events-none absolute -bottom-12 left-2 lg:-left-6 w-[clamp(7.5rem,17vw,14rem)] -rotate-12 drop-shadow-[0_24px_28px_rgb(38_82_104/0.35)]"
-        />
-      </div>
+      <FolderPhoto
+        src={calmDog}
+        alt="دست دستکش‌پوشِ دامپزشک روی سر سگی که آرام دراز کشیده است"
+        sizes="(min-width: 1024px) 48vw, 92vw"
+        position="62% 50%"
+        className="aspect-[5/6] sm:aspect-[6/5] lg:aspect-[1/1.02]"
+      />
     </section>
   );
 }

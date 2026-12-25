@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Arrow } from '@/components/ui/arrow';
 import { ButtonLink } from '@/components/ui/button';
-import { FolderCard } from '@/components/ui/folder-card';
-import { GlassObject } from '@/components/ui/glass-object';
+import { FolderCard, TabIcon } from '@/components/ui/folder-card';
 import { Icon } from '@/components/ui/icon';
 import { PairHeading } from '@/components/ui/pair-heading';
 import { Word } from '@/components/ui/word';
@@ -96,10 +95,9 @@ export function Hero() {
 
         <div className="hero-cards">
           <Link href="/services/checkup" className="glass glass-smoke hero-card-glass in-rise" style={at(160)}>
-            <GlassObject name="heart" sizes="180px" eager className="hero-card-object" />
             <span className="hero-card-text in-resolve" style={at(420)}>
               <span className="tag">چکاپ سالانه</span>
-              <span className="hero-card-title text-xl leading-normal text-balance">از نوک بینی تا سر دم</span>
+              <span className="text-2xl text-balance">از نوک بینی تا سر دم</span>
             </span>
             <Arrow className="absolute end-3 top-3" />
           </Link>
@@ -108,7 +106,7 @@ export function Hero() {
             <FolderCard
               className="h-full"
               bodyClassName="px-[clamp(1.125rem,11cqi,2.125rem)] pb-6"
-              tab={<GlassObject name="yarn" sizes="110px" eager className="h-auto w-full drop-shadow-[0_10px_12px_rgb(0_99_235/0.28)]" />}
+              tab={<TabIcon name="calendar" />}
               corner={<Arrow white />}
             >
               <span className="in-resolve block" style={at(510)}>
@@ -125,7 +123,7 @@ export function Hero() {
               <span className="flex items-end gap-[0.35em]">
                 <span className="numeral">{toFa(current.pulse)}</span>
                 <Icon
-                  name="heart"
+                  name="pulse"
                   className="hero-beat"
                   style={{ animationDuration: `${(60 / current.pulse).toFixed(3)}s` }}
                 />

@@ -7,7 +7,8 @@ const rows = services.map((service) => ({
   slug: service.slug,
   name: serviceName(service),
   short: service.short,
-  glass: service.glass,
+  photo: service.photo,
+  position: service.position,
   includes: service.includes.map((item) => item.title),
 }));
 

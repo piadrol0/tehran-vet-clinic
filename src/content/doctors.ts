@@ -1,5 +1,4 @@
 import type { StaticImageData } from 'next/image';
-import type { GlassName } from './glass';
 import budgie from '@/assets/photos/budgie.webp';
 import dental from '@/assets/photos/dept-dental.webp';
 import imaging from '@/assets/photos/dept-imaging.webp';
@@ -25,7 +24,6 @@ export type Doctor = {
   photoAlt: string;
   /** Focal point for tall crops. */
   position: string;
-  glass: GlassName;
 };
 
 export const doctors: Doctor[] = [
@@ -41,7 +39,6 @@ export const doctors: Doctor[] = [
     photo: internal,
     photoAlt: 'سگ پامرانین در آغوش دامپزشکی با روپوش سرمه‌ای',
     position: '50% 40%',
-    glass: 'stethoscope',
   },
   {
     id: 'surgery',
@@ -55,7 +52,6 @@ export const doctors: Doctor[] = [
     photo: surgery,
     photoAlt: 'دو نفر با دستکش سگی طلایی را روی میز معاینه نگه داشته‌اند',
     position: '20% 30%',
-    glass: 'bandage',
   },
   {
     id: 'dental',
@@ -69,7 +65,6 @@ export const doctors: Doctor[] = [
     photo: dental,
     photoAlt: 'دامپزشک دستگاه دستی سفیدی را نزدیک پوزهٔ سگ نگه داشته است',
     position: '52% 50%',
-    glass: 'tooth',
   },
   {
     id: 'imaging',
@@ -83,7 +78,6 @@ export const doctors: Doctor[] = [
     photo: imaging,
     photoAlt: 'معاینهٔ یک پامرانین کنار دستگاه سونوگرافی',
     position: '30% 50%',
-    glass: 'bone',
   },
   {
     id: 'birds',
@@ -97,7 +91,6 @@ export const doctors: Doctor[] = [
     photo: budgie,
     photoAlt: 'مرغ عشق آبی روی دست',
     position: '47% 50%',
-    glass: 'feather',
   },
 ];
 

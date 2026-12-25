@@ -7,6 +7,7 @@ import { SampleTag } from '@/components/ui/sample-tag';
 import { doctors } from '@/content/doctors';
 import { serviceBySlug, serviceName } from '@/content/services';
 import { pageMetadata } from '@/lib/seo';
+import ultrasound from '@/assets/photos/ultrasound.webp';
 
 export const metadata = pageMetadata({
   title: 'پزشکان و متخصصان',
@@ -21,7 +22,7 @@ export default function DoctorsPage() {
         word="doctors"
         pair={['پزشک', 'تخصصش']}
         lead="هر بخش پزشک خودش را دارد. بخش را پیدا کنید و نوبت را مستقیم برای همان‌جا بگیرید."
-        subject={{ glass: 'heart' }}
+        subject={{ photo: ultrasound, alt: 'دو دامپزشک کنار یک پامرانین روی میز معاینه', position: '20% 50%' }}
       />
 
       <ul className="wrap pt-(--section)">

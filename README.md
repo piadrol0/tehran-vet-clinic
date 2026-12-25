@@ -78,7 +78,7 @@ Copy `.env.example` to `.env.local`, or set the same variables on your host:
 src/
   app/          routes, global styles, metadata, the server action behind the form
   components/
-    ui/         folder card, glass object, two-line heading, display word, buttons …
+    ui/         folder card, two-line heading, display word, line icons, buttons …
     home/       the nine homepage sections
     booking/    the three-step form and its result
     care/       vital signs and the breath counter
@@ -94,14 +94,14 @@ To add a service or an article, add an entry to `services.ts` or `articles.ts`. 
 ## Design notes
 
 - Colours, type sizes, radii and spacing are variables at the top of `src/app/globals.css`. `hero.css` holds only the opening scene.
-- All text is set in Vazirmatn, served from the project. The giant words behind the animals and objects are artwork drawn from El Messiri. A new one needs an SVG in `public/words` and its proportions in `src/content/words.ts`.
+- All text is set in Vazirmatn, served from the project. The giant words behind the animals are artwork drawn from El Messiri. A new one needs an SVG in `public/words` and its proportions in `src/content/words.ts`.
 - White type always sits on `.copy-shade`, `.glass-smoke` or a photo label. Those keep it at WCAG AA contrast; the pale stage alone does not.
 - Movement is CSS only and switches off with the visitor's reduced-motion setting. Every page can be read without JavaScript.
 
 ## Credits
 
 - Vazirmatn and El Messiri: SIL Open Font License, texts in `src/fonts`.
-- The cat, dog and budgerigar in the opening scenes are AI-generated pictures. The glass objects were modelled and rendered for this project.
+- The cat, dog and budgerigar in the opening scenes are AI-generated pictures.
 - Photographs from [Pexels](https://www.pexels.com/license/):
   [bowl](https://www.pexels.com/photo/4432260/),
   [budgie](https://www.pexels.com/photo/8838179/),
@@ -119,7 +119,7 @@ To add a service or an article, add an entry to `services.ts` or `articles.ts`. 
   [dept-surgery](https://www.pexels.com/photo/7469233/),
   [exam-dog](https://www.pexels.com/photo/6235231/),
   [exam-room](https://www.pexels.com/photo/6234618/),
-  [hamster](https://www.pexels.com/photo/2013665/),
+  [hamster and avatar-small](https://www.pexels.com/photo/2013665/),
   [lab-hands](https://www.pexels.com/photo/5721687/),
   [lab-tubes](https://www.pexels.com/photo/3735770/),
   [scan-dog](https://www.pexels.com/photo/6235240/),
@@ -127,4 +127,4 @@ To add a service or an article, add an entry to `services.ts` or `articles.ts`. 
   [tehran-dusk](https://www.pexels.com/photo/31468385/),
   [tehran-haze](https://www.pexels.com/photo/23534154/),
   [ultrasound](https://www.pexels.com/photo/6234610/),
-  [ultrasound-table](https://www.pexels.com/photo/6235653/).
+  [ultrasound-table and ultrasound-close](https://www.pexels.com/photo/6235653/).

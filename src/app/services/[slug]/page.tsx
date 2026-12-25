@@ -6,7 +6,6 @@ import { BookingBanner } from '@/components/booking-banner';
 import { DoctorCard } from '@/components/doctor-card';
 import { PageStage } from '@/components/page-stage';
 import { ButtonLink } from '@/components/ui/button';
-import { FolderPhoto } from '@/components/ui/folder-photo';
 import { Icon } from '@/components/ui/icon';
 import { TextLink } from '@/components/ui/text-link';
 import { articleBySlug } from '@/content/articles';
@@ -46,7 +45,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         pair={service.title}
         lead={service.short}
         trail={trail}
-        subject={{ glass: service.glass, shared: service.slug }}
+        subject={{ photo: service.photo, alt: service.photoAlt, position: service.position }}
         actions={
           <>
             <ButtonLink href={`/appointment?service=${service.slug}`}>رزرو نوبت</ButtonLink>
@@ -59,11 +58,11 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
 
       <section
         aria-labelledby="includes-title"
-        className="wrap grid items-start gap-x-[clamp(3rem,7vw,8rem)] gap-y-12 pt-(--section) lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+        className="wrap grid items-start gap-x-[clamp(3rem,7vw,8rem)] gap-y-12 pt-(--section) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
       >
+        <p className="max-w-[38rem] text-xl leading-loose text-ink">{service.lead}</p>
         <div>
-          <p className="max-w-[38rem] text-xl leading-loose text-ink">{service.lead}</p>
-          <h2 id="includes-title" className="mt-14 text-2xl">
+          <h2 id="includes-title" className="text-2xl">
             چه کارهایی انجام می‌شود
           </h2>
           <dl className="mt-6">
@@ -75,13 +74,6 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
             ))}
           </dl>
         </div>
-        <FolderPhoto
-          src={service.photo}
-          alt={service.photoAlt}
-          position={service.position}
-          sizes="(min-width: 1024px) 44vw, 92vw"
-          className="aspect-square sm:aspect-[4/3.4] lg:sticky lg:top-28 lg:aspect-[1/1.08]"
-        />
       </section>
 
       <section className="wrap grid gap-4 pt-(--section) lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
@@ -153,7 +145,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         </Link>
       </nav>
 
-      <BookingBanner href={`/appointment?service=${service.slug}`} glass={service.glass} />
+      <BookingBanner href={`/appointment?service=${service.slug}`} />
     </>
   );
 }

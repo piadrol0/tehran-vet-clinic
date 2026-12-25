@@ -1,7 +1,6 @@
 import { CopyButton } from '@/components/copy-button';
 import { Arrow } from '@/components/ui/arrow';
-import { FolderCard } from '@/components/ui/folder-card';
-import { GlassObject } from '@/components/ui/glass-object';
+import { FolderCard, TabIcon } from '@/components/ui/folder-card';
 import { Icon } from '@/components/ui/icon';
 import { SampleTag } from '@/components/ui/sample-tag';
 import { mapLinks, site } from '@/content/site';
@@ -36,7 +35,7 @@ export function ContactCards() {
       <a href={phone.href} className="block text-ink-2">
         <FolderCard
           bodyClassName="px-[clamp(1.25rem,9cqi,2rem)] pb-7"
-          tab={<GlassObject name="bone" sizes="110px" className="h-auto w-full" />}
+          tab={<TabIcon name="phone" />}
           corner={<Arrow white />}
         >
           <span className="flex items-center gap-2 text-sm text-ink-3">

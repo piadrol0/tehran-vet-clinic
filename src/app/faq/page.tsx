@@ -2,6 +2,7 @@ import { BookingBanner } from '@/components/booking-banner';
 import { FaqList } from '@/components/faq-list';
 import { PageStage } from '@/components/page-stage';
 import { allQuestions, faq } from '@/content/faq';
+import { speciesById } from '@/content/species';
 import { faqSchema, JsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -9,6 +10,8 @@ export const metadata = pageMetadata({
   description: 'نوبت و هزینه، آمادگی پیش از مراجعه، واکسن، پرنده و جونده و فوریت‌ها؛ جواب کوتاه پرسش‌های پرتکرار در کلینیک دامپزشکی طهران.',
   path: '/faq',
 });
+
+const bird = speciesById('bird');
 
 export default function FaqPage() {
   return (
@@ -18,7 +21,7 @@ export default function FaqPage() {
         word="faq"
         pair={['پرسش', 'پاسخ']}
         lead="جواب‌های کوتاه و روشن. اگر سؤال شما اینجا نبود، زنگ بزنید؛ احتمالاً نفر بعدی هم همان را می‌پرسد."
-        subject={{ glass: 'paw' }}
+        subject={{ animal: bird.image, alt: bird.picture }}
       />
       <div className="wrap space-y-[clamp(3.5rem,7vw,7rem)] pt-(--section)">
         {faq.map((group, index) => (

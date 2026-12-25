@@ -8,7 +8,7 @@ import { Icon } from '@/components/ui/icon';
 import catFace from '@/assets/animals/avatar-cat.webp';
 import dogFace from '@/assets/animals/avatar-dog.webp';
 import birdFace from '@/assets/animals/avatar-bird.webp';
-import paw from '@/assets/glass/paw.webp';
+import smallFace from '@/assets/animals/avatar-small.webp';
 import {
   bookingText,
   DAYS_AHEAD,
@@ -27,7 +27,7 @@ import { toFa } from '@/lib/fa';
 import { BookingResult, type FinalStatus } from './booking-result';
 import { FieldError, RadioTile, TextField } from './fields';
 
-const faces = { cat: catFace, dog: dogFace, bird: birdFace, small: paw };
+const faces = { cat: catFace, dog: dogFace, bird: birdFace, small: smallFace };
 const stepNames = ['حیوان', 'زمان', 'شما'];
 
 export type BookingFormProps = {

@@ -2,10 +2,8 @@ import Image, { type StaticImageData } from 'next/image';
 import type { CSSProperties, ReactNode } from 'react';
 import { Breadcrumbs, type Crumb } from '@/components/ui/breadcrumbs';
 import { FolderPhoto } from '@/components/ui/folder-photo';
-import { GlassObject } from '@/components/ui/glass-object';
 import { PairHeading } from '@/components/ui/pair-heading';
 import { Word } from '@/components/ui/word';
-import type { GlassName } from '@/content/glass';
 import type { WordName } from '@/content/words';
 
 const at = (ms: number) => ({ '--at': `${ms}ms` }) as CSSProperties;
@@ -15,11 +13,8 @@ type Props = {
   pair: readonly [first: string, second: string];
   lead: string;
   trail?: Crumb[];
-  /** What stands in the light: one glass object, one animal or one photograph. */
-  subject:
-    | { glass: GlassName; shared?: string }
-    | { animal: StaticImageData; alt: string }
-    | { photo: StaticImageData; alt: string; position?: string };
+  /** What stands in the light: one animal or one photograph. */
+  subject: { animal: StaticImageData; alt: string } | { photo: StaticImageData; alt: string; position?: string };
   actions?: ReactNode;
 };
 
@@ -39,17 +34,6 @@ export function PageStage({ word, pair, lead, trail, subject, actions }: Props) 
           lead
           className="page-photo in-settle"
         />
-      )}
-      {'glass' in subject && (
-        <div className="page-subject in-settle">
-          <GlassObject
-            name={subject.glass}
-            shared={subject.shared}
-            sizes="(min-width: 1024px) 40vw, 80vw"
-            lead
-            className="object-contain drop-shadow-[0_34px_40px_rgb(38_82_104/0.34)]"
-          />
-        </div>
       )}
       {'animal' in subject && (
         <div className="page-subject page-animal in-settle">
