@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cx } from '@/lib/cx';
-import { Icon, type IconName } from './icon';
+import { Icon } from './icon';
 
 type Props = {
   /** Sits in the raised tab, on the starting side. */
@@ -13,8 +13,8 @@ type Props = {
 };
 
 /** A sign for the tab, as thin as the numerals that number other folders. */
-export const TabIcon = ({ name }: { name: IconName }) => (
-  <Icon name={name} strokeWidth={1} className="mx-auto h-auto w-[64%] text-azure" />
+export const TabIcon = ({ shape }: { shape: string }) => (
+  <Icon shape={shape} className="mx-auto h-auto w-[64%] stroke-1 text-azure" />
 );
 
 /** The white card with a raised tab. The tab scales with the width of the card. */

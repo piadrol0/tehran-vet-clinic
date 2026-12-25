@@ -6,13 +6,8 @@ const nextConfig: NextConfig = {
   // Keeps `next dev` from writing its own AGENTS.md into the project.
   agentRules: false,
   experimental: { agentUpgrade: false },
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    qualities: [60, 75, 85],
-    // Nothing in the project is wider than 2000px.
-    deviceSizes: [420, 640, 828, 1080, 1280, 1600, 1920],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
-  },
+  // Pictures are prepared by scripts/pictures.ts, so nothing has to be resized while someone waits.
+  images: { unoptimized: true },
   async headers() {
     return [
       {
@@ -25,7 +20,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/words/:path*',
+        // Their names change with their content.
+        source: '/img/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];

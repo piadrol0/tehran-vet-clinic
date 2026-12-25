@@ -1,13 +1,13 @@
-import Link from 'next/link';
 import { BookingBanner } from '@/components/booking-banner';
 import { DoctorCard } from '@/components/doctor-card';
 import { PageStage } from '@/components/page-stage';
 import { ButtonLink } from '@/components/ui/button';
+import { Link } from '@/components/ui/link';
 import { SampleTag } from '@/components/ui/sample-tag';
 import { doctors } from '@/content/doctors';
 import { serviceBySlug, serviceName } from '@/content/services';
 import { pageMetadata } from '@/lib/seo';
-import ultrasound from '@/assets/photos/ultrasound.webp';
+import { picture } from '@/lib/pictures';
 
 export const metadata = pageMetadata({
   title: 'پزشکان و متخصصان',
@@ -22,7 +22,7 @@ export default function DoctorsPage() {
         word="doctors"
         pair={['پزشک', 'تخصصش']}
         lead="هر بخش پزشک خودش را دارد. بخش را پیدا کنید و نوبت را مستقیم برای همان‌جا بگیرید."
-        subject={{ photo: ultrasound, alt: 'دو دامپزشک کنار یک پامرانین روی میز معاینه', position: '20% 50%' }}
+        subject={{ photo: picture('photos/ultrasound'), alt: 'دو دامپزشک کنار یک پامرانین روی میز معاینه', position: '20% 50%' }}
       />
 
       <ul className="wrap pt-(--section)">
@@ -32,7 +32,7 @@ export default function DoctorsPage() {
             id={doctor.id}
             className="grid items-stretch gap-x-[clamp(2.5rem,6vw,7rem)] gap-y-8 border-t hairline py-[clamp(2.5rem,4.5vw,4.5rem)] first:border-0 first:pt-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]"
           >
-            <DoctorCard doctor={doctor} sizes="(min-width: 768px) 38vw, 92vw" className="h-[27rem] md:h-auto md:min-h-[30rem]" />
+            <DoctorCard doctor={doctor} sizes="(min-width: 768px) 34vw, 86vw" heights="30rem, 27rem" className="h-[27rem] md:h-auto md:min-h-[30rem]" />
             <div className="flex flex-col">
               <p className="text-lg text-ink-2">{doctor.role}</p>
               <h2 className="mt-1 text-title">{doctor.department}</h2>

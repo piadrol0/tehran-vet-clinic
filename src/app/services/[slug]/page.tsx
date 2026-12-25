@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArticleCard } from '@/components/article-card';
 import { BookingBanner } from '@/components/booking-banner';
@@ -7,6 +6,8 @@ import { DoctorCard } from '@/components/doctor-card';
 import { PageStage } from '@/components/page-stage';
 import { ButtonLink } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import * as icons from '@/components/ui/icons';
+import { Link } from '@/components/ui/link';
 import { TextLink } from '@/components/ui/text-link';
 import { articleBySlug } from '@/content/articles';
 import { doctorByService } from '@/content/doctors';
@@ -82,7 +83,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
           <ul className="mt-6 space-y-4">
             {service.prepare.map((item) => (
               <li key={item} className="flex gap-4 text-ink-2">
-                <Icon name="check" className="mt-1.5 flex-none text-azure" />
+                <Icon shape={icons.check} className="mt-1.5 flex-none text-azure" />
                 {item}
               </li>
             ))}
@@ -94,7 +95,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
           <ul className="mt-6 space-y-4">
             {service.callUs.map((item) => (
               <li key={item} className="flex gap-4">
-                <Icon name="alert" className="mt-1.5 flex-none text-alert" />
+                <Icon shape={icons.alert} className="mt-1.5 flex-none text-alert" />
                 {item}
               </li>
             ))}
@@ -110,7 +111,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
             article && 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]',
           )}
         >
-          <DoctorCard doctor={doctor} href={`/doctors#${doctor.id}`} sizes="(min-width: 768px) 40vw, 92vw" className="h-[27rem] md:h-[30rem]" />
+          <DoctorCard doctor={doctor} href={`/doctors#${doctor.id}`} sizes="(min-width: 768px) 40vw, 86vw" heights="30rem, 27rem" className="h-[27rem] md:h-[30rem]" />
           <div>
             <h2 id="doctor-title" className="text-title">
               {doctor.department}
@@ -140,7 +141,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
           <span className="text-ink-2">خدمت بعدی</span>
           <span className="flex items-center gap-5 text-title leading-tight">
             {serviceName(next)}
-            <Icon name="chevron" size={32} className="transition-transform duration-300 ease-settle group-hover:-translate-x-2" />
+            <Icon shape={icons.chevron} size={32} className="transition-transform duration-300 ease-settle group-hover:-translate-x-2" />
           </span>
         </Link>
       </nav>

@@ -13,7 +13,13 @@ export function Doctors() {
       <ul className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--pad) pb-2 xl:grid xl:grid-cols-5 xl:overflow-visible">
         {doctors.map((doctor) => (
           <li key={doctor.id} className="w-[min(74vw,18rem)] flex-none snap-center xl:w-auto">
-            <DoctorCard doctor={doctor} href={`/doctors#${doctor.id}`} className="h-[25rem] xl:h-[28rem]" />
+            <DoctorCard
+              doctor={doctor}
+              href={`/doctors#${doctor.id}`}
+              sizes="(min-width: 1280px) 17.5vw, 18rem"
+              heights="28rem, 25rem"
+              className="h-[25rem] xl:h-[28rem]"
+            />
           </li>
         ))}
       </ul>

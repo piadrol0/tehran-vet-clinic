@@ -78,7 +78,7 @@ export const articleSchema = (article: Article) => ({
   inLanguage: 'fa-IR',
   dateModified: article.checked,
   mainEntityOfPage: absolute(`/care/${article.slug}`),
-  image: absolute(article.photo.src),
+  image: absolute(`${article.photo.src}.webp`),
   publisher: { '@type': 'Organization', name: site.name, url: site.url },
   citation: article.sources.map((source) => source.href),
 });

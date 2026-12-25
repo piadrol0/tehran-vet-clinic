@@ -1,10 +1,11 @@
-import Image, { type StaticImageData } from 'next/image';
 import type { CSSProperties, ReactNode } from 'react';
 import { Breadcrumbs, type Crumb } from '@/components/ui/breadcrumbs';
 import { FolderPhoto } from '@/components/ui/folder-photo';
 import { PairHeading } from '@/components/ui/pair-heading';
+import { Picture } from '@/components/ui/picture';
 import { Word } from '@/components/ui/word';
 import type { WordName } from '@/content/words';
+import type { PictureData } from '@/lib/pictures';
 
 const at = (ms: number) => ({ '--at': `${ms}ms` }) as CSSProperties;
 
@@ -14,7 +15,7 @@ type Props = {
   lead: string;
   trail?: Crumb[];
   /** What stands in the light: one animal or one photograph. */
-  subject: { animal: StaticImageData; alt: string } | { photo: StaticImageData; alt: string; position?: string };
+  subject: { animal: PictureData; alt: string } | { photo: PictureData; alt: string; position?: string };
   actions?: ReactNode;
 };
 
@@ -30,21 +31,15 @@ export function PageStage({ word, pair, lead, trail, subject, actions }: Props) 
           src={subject.photo}
           alt={subject.alt}
           position={subject.position}
-          sizes="(min-width: 1024px) 50vw, 92vw"
+          sizes="(min-width: 1024px) 47vw, (min-width: 640px) 91vw, 86vw"
+          heights="44vw, 75vw, 78vw"
           lead
           className="page-photo in-settle"
         />
       )}
       {'animal' in subject && (
         <div className="page-subject page-animal in-settle">
-          <Image
-            src={subject.animal}
-            alt={subject.alt}
-            sizes="(min-width: 1024px) 60vw, 110vw"
-            loading="eager"
-            fetchPriority="high"
-            draggable={false}
-          />
+          <Picture src={subject.animal} alt={subject.alt} sizes="(min-width: 1024px) 54vw, 90vw" lead draggable={false} />
         </div>
       )}
 

@@ -1,11 +1,12 @@
 import { ArticleCard } from '@/components/article-card';
 import { BookingBanner } from '@/components/booking-banner';
+import { BreathCounter } from '@/components/care/breath-counter';
 import { Vitals } from '@/components/care/vitals';
 import { PageStage } from '@/components/page-stage';
 import { SourceList } from '@/components/source-list';
 import { PairHeading } from '@/components/ui/pair-heading';
 import { articles, vitalSources } from '@/content/articles';
-import { species, speciesById } from '@/content/species';
+import { speciesById } from '@/content/species';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -34,7 +35,7 @@ export default function CarePage() {
             وقتی حالش خوب است اندازه بگیرید و بنویسید. روزی که حالش بد شود، فرقش را با همین عددها می‌فهمیم.
           </p>
         </div>
-        <Vitals species={species.map(({ id, name, face, vitals, advice }) => ({ id, name, face, vitals, advice }))} counter />
+        <Vitals counter={BreathCounter} />
         <details className="faq-item mt-8 max-w-[46rem]">
           <summary className="inline-flex min-h-11 items-center gap-2 text-sm font-medium">
             <span className="link">منبع این عددها</span>

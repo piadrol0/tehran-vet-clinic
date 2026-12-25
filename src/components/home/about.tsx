@@ -2,7 +2,7 @@ import { FolderPhoto } from '@/components/ui/folder-photo';
 import { PairHeading } from '@/components/ui/pair-heading';
 import { TextLink } from '@/components/ui/text-link';
 import { principles } from '@/content/about';
-import calmDog from '@/assets/photos/calm-dog.webp';
+import { picture } from '@/lib/pictures';
 
 export function About() {
   return (
@@ -26,9 +26,10 @@ export function About() {
       </div>
 
       <FolderPhoto
-        src={calmDog}
+        src={picture('photos/calm-dog')}
         alt="دست دستکش‌پوشِ دامپزشک روی سر سگی که آرام دراز کشیده است"
-        sizes="(min-width: 1024px) 48vw, 92vw"
+        sizes="(min-width: 1024px) 44vw, (min-width: 640px) 91vw, 86vw"
+        heights="45vw, 76vw, 103vw"
         position="62% 50%"
         className="aspect-[5/6] sm:aspect-[6/5] lg:aspect-[1/1.02]"
       />

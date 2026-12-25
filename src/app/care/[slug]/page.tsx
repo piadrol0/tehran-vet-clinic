@@ -5,6 +5,7 @@ import { BookingBanner } from '@/components/booking-banner';
 import { PageStage } from '@/components/page-stage';
 import { SourceList } from '@/components/source-list';
 import { Icon } from '@/components/ui/icon';
+import * as icons from '@/components/ui/icons';
 import { articleBySlug, articles } from '@/content/articles';
 import { dateLabel } from '@/lib/calendar';
 import { toFa } from '@/lib/fa';
@@ -48,7 +49,7 @@ export default async function ArticlePage({ params }: PageProps<'/care/[slug]'>)
             <ul className="mt-5 space-y-4">
               {article.summary.map((item) => (
                 <li key={item} className="flex gap-3">
-                  <Icon name="check" className="mt-1.5 flex-none text-ink-2" />
+                  <Icon shape={icons.check} className="mt-1.5 flex-none text-ink-2" />
                   {item}
                 </li>
               ))}

@@ -3,7 +3,6 @@ import { Vitals } from '@/components/care/vitals';
 import { PairHeading } from '@/components/ui/pair-heading';
 import { TextLink } from '@/components/ui/text-link';
 import { articleBySlug } from '@/content/articles';
-import { species } from '@/content/species';
 
 const featured = ['first-year-vaccines', 'toxic-foods', 'polluted-days'].map((slug) => articleBySlug(slug)!);
 
@@ -16,7 +15,7 @@ export function Care() {
           این سه عدد را وقتی حالش خوب است اندازه بگیرید و جایی بنویسید. روزی که حالش بد شود، اولین سؤال ما همین‌هاست.
         </p>
       </div>
-      <Vitals species={species.map(({ id, name, face, vitals, advice }) => ({ id, name, face, vitals, advice }))} />
+      <Vitals />
       <div className="mt-20">
         <ul className="rail grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((article) => (

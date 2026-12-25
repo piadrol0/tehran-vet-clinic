@@ -1,7 +1,8 @@
 import type { Route } from 'next';
-import Link from 'next/link';
 import { cx } from '@/lib/cx';
 import { Icon } from './icon';
+import * as icons from './icons';
+import { Link } from './link';
 
 export type Crumb = { label: string; href: Route };
 
@@ -16,7 +17,7 @@ export const Breadcrumbs = ({ trail, current, className }: Props) => (
           <Link href={href} className="link">
             {label}
           </Link>
-          <Icon name="chevron" size={16} />
+          <Icon shape={icons.chevron} size={16} />
         </li>
       ))}
       <li aria-current="page">{current}</li>

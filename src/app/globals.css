@@ -27,7 +27,7 @@
   --color-ink-3: #3a5b6d;
   --color-alert: #9a3b26;
 
-  --font-sans: var(--font-vazirmatn), Tahoma, 'Segoe UI', system-ui, sans-serif;
+  --font-sans: var(--font-latin), var(--font-persian), Tahoma, 'Segoe UI', system-ui, sans-serif;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.7;
@@ -70,7 +70,6 @@
 @layer base {
   html {
     background: var(--color-wall);
-    scroll-behavior: smooth;
     scroll-padding-top: 6.5rem;
     -webkit-text-size-adjust: 100%;
   }
@@ -80,6 +79,15 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Only chooses the file; layout and styles belong to the image inside. */
+  picture {
+    display: contents;
+  }
+
+  source {
+    display: none;
   }
 
   h1,
@@ -208,15 +216,16 @@
     border: 1px solid rgb(255 255 255 / 0.55);
     border-radius: var(--radius-card);
     background: linear-gradient(155deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05) 62%);
-    -webkit-backdrop-filter: blur(18px) saturate(1.1);
-    backdrop-filter: blur(18px) saturate(1.1);
   }
 
-  /* Same glass, smoked, wherever it carries white type. */
+  /* Same glass, smoked, wherever it carries white type. This one lies on pictures and blurs them;
+     the clear one lies on plain colour, where a blur is work nobody sees. */
   .glass-smoke {
     --smoke: 0.7;
     border-color: rgb(255 255 255 / 0.5);
     background: linear-gradient(155deg, rgb(62 106 128 / var(--smoke)), rgb(42 86 109 / calc(var(--smoke) + 0.02)));
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
     color: #fff;
   }
 
@@ -390,8 +399,11 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    --shade-from: 7rem;
-    --shade-to: 17rem;
+    --animal: clamp(14rem, 62vw, 24rem);
+    --overlap: clamp(4rem, 14vw, 6rem);
+    --shade-from: 6.5rem;
+    /* On phones the heading moves with the height of the animal above it, and the shade with the heading. */
+    --shade-to: min(17rem, var(--pad) + var(--animal) - var(--overlap) + 2rem);
   }
 
   .banner-animal {
@@ -400,8 +412,8 @@
     display: grid;
     grid-template: 100% / 100%;
     justify-items: center;
-    height: clamp(14rem, 62vw, 24rem);
-    margin-bottom: clamp(-6rem, -14vw, -4rem);
+    height: var(--animal);
+    margin-bottom: calc(-1 * var(--overlap));
     -webkit-mask-image: linear-gradient(#000 56%, transparent 94%);
     mask-image: linear-gradient(#000 56%, transparent 94%);
     pointer-events: none;
@@ -431,15 +443,22 @@
     }
   }
 
-  /* Booking: the dog looks across at the form. */
+  /* Booking: the dog looks across at the form. The section says where it starts (--top) and how low the shade may end
+     (--limit); on phones the shade ends with the first line of the heading, as in the banner. */
+  .booking-stage {
+    --animal: clamp(14rem, 60vw, 24rem);
+    --overlap: clamp(5rem, 20vw, 8rem);
+    --shade-to: min(var(--limit), var(--top) + var(--animal) - var(--overlap) + 3.5rem);
+  }
+
   .booking-animal {
     position: relative;
     z-index: -1;
     display: grid;
     grid-template: 100% / 100%;
     justify-items: center;
-    height: clamp(14rem, 60vw, 24rem);
-    margin-bottom: clamp(-8rem, -20vw, -5rem);
+    height: var(--animal);
+    margin-bottom: calc(-1 * var(--overlap));
     -webkit-mask-image: linear-gradient(#000 58%, transparent 96%);
     mask-image: linear-gradient(#000 58%, transparent 96%);
     pointer-events: none;
@@ -530,6 +549,53 @@
     background: linear-gradient(180deg, #fff 0%, #fff 55%, #f1f9fc 100%);
   }
 
+  /* Where a healthy reading lies. One bar serves all three animals and slides from one to the next. */
+  .gauge {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--color-azure);
+    transform: var(--cat);
+    transform-origin: right;
+    transition: transform 700ms var(--ease-settle);
+  }
+
+  [data-chosen='dog'] .gauge {
+    transform: var(--dog);
+  }
+
+  [data-chosen='bird'] .gauge {
+    transform: var(--bird);
+  }
+
+  /* Pictures that take turns in one frame. */
+  .dissolve img {
+    transition:
+      opacity 500ms var(--ease-settle),
+      display 500ms allow-discrete;
+  }
+
+  .dissolve img[hidden] {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .dissolve img {
+      opacity: 0;
+    }
+  }
+
+  /* Shown only when the next page keeps someone waiting. */
+  .progress {
+    position: fixed;
+    z-index: 60;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(270deg, var(--color-cobalt), var(--color-sky));
+    transform-origin: right;
+    animation: progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) 300ms both;
+  }
+
   /* Large thin figure of the stat card. */
   .numeral {
     font-size: clamp(4.75rem, 6.7vw, 7.75rem);
@@ -563,6 +629,14 @@
 
   html:has(dialog[open]) {
     overflow: hidden;
+  }
+
+  .icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   /* ---------------------------------------------------------------- controls */
@@ -732,6 +806,39 @@
     border-color: var(--color-alert);
   }
 
+  /* A radio button drawn as a tile. */
+  .tile {
+    position: relative;
+    border: 1px solid rgb(23 56 74 / 0.25);
+    background: #fff;
+    transition:
+      background-color 200ms var(--ease-settle),
+      border-color 200ms var(--ease-settle),
+      color 200ms var(--ease-settle);
+  }
+
+  .tile:hover {
+    border-color: rgb(23 56 74 / 0.6);
+  }
+
+  .tile:has(:checked) {
+    border-color: var(--color-azure);
+    color: #fff;
+    background: var(--color-azure);
+  }
+
+  .tile:has(:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .tile:has(:disabled) {
+    border-color: transparent;
+    color: var(--color-ink-3);
+    background: rgb(23 56 74 / 0.06);
+    cursor: not-allowed;
+  }
+
   .skip-link {
     position: fixed;
     z-index: 60;
@@ -894,6 +1001,15 @@
   }
 }
 
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}
+
 @keyframes beat {
   0%,
   46%,
@@ -980,14 +1096,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
     animation: none !important;
-    transition-duration: 1ms !important;
+    transition: none !important;
   }
 }
 

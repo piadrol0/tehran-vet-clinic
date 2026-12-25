@@ -1,15 +1,14 @@
-import Link from 'next/link';
 import { BookingBanner } from '@/components/booking-banner';
 import { PageStage } from '@/components/page-stage';
 import { StepCards } from '@/components/step-cards';
 import { Arrow } from '@/components/ui/arrow';
 import { FolderPhoto } from '@/components/ui/folder-photo';
+import { Link } from '@/components/ui/link';
 import { PairHeading } from '@/components/ui/pair-heading';
 import { principles, visit } from '@/content/about';
 import { speciesById } from '@/content/species';
 import { pageMetadata } from '@/lib/seo';
-import internal from '@/assets/photos/dept-internal.webp';
-import lab from '@/assets/photos/lab-hands.webp';
+import { picture } from '@/lib/pictures';
 
 export const metadata = pageMetadata({
   title: 'درباره ما',
@@ -21,8 +20,8 @@ export const metadata = pageMetadata({
 const dog = speciesById('dog');
 
 const doors = [
-  { label: 'پزشکان', href: '/doctors', photo: internal, alt: 'سگ پامرانین در آغوش دامپزشکی با روپوش سرمه‌ای', position: '50% 38%' },
-  { label: 'امکانات', href: '/facilities', photo: lab, alt: 'کار با نمونهٔ آزمایشگاهی با دستکش آبی', position: '50% 14%' },
+  { label: 'پزشکان', href: '/doctors', photo: picture('photos/dept-internal'), alt: 'سگ پامرانین در آغوش دامپزشکی با روپوش سرمه‌ای', position: '50% 38%' },
+  { label: 'امکانات', href: '/facilities', photo: picture('photos/lab-hands'), alt: 'کار با نمونهٔ آزمایشگاهی با دستکش آبی', position: '50% 14%' },
 ] as const;
 
 export default function AboutPage() {

@@ -14,7 +14,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
           <p className="mt-4 max-w-[24rem] text-lg">این صفحه باز نشد. دوباره امتحان کنید؛ اگر عجله دارید، تماس بگیرید.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button onClick={reset}>دوباره امتحان کن</Button>
-            <ButtonLink href={site.phone.href as `tel:${string}`} look="white">
+            <ButtonLink href={site.phone.href} look="white">
               تماس با ما
             </ButtonLink>
           </div>

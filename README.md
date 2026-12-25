@@ -22,6 +22,7 @@ The site opens on http://localhost:3000.
 | --- | --- |
 | `npm run build` | Production build |
 | `npm start` | Serves the production build |
+| `npm run pictures` | Prepares new or changed pictures. `dev` and `build` do this by themselves. |
 | `npm run typecheck` | Types, including a check that every internal link points to a real page |
 | `npm test` | Booking rules, phone numbers and calendar |
 
@@ -35,7 +36,7 @@ Nothing about the clinic was invented. Whatever is still missing is a placeholde
 | WhatsApp, maps (Google, Neshan, Balad), Instagram, Telegram | `src/content/site.ts` | Paste the links. Anything left empty is not shown; without a Google link the map button searches for the clinic by name. |
 | Bookable days and hours | `shortDays` and `windows` in `src/lib/booking.ts` | Keep them in step with the opening hours above. |
 | Doctors | `src/content/doctors.ts` | `name`, `licence` and `bio` are `null` and show as «نام پزشک» until they are filled in. Add a portrait too. |
-| Photographs | `src/assets/photos` | Stock pictures. After swapping them for the clinic's own, set `photosAreSamples: false` in `site.ts` and update the captions in `src/content/gallery.ts`. |
+| Photographs | `src/assets/photos` | Stock pictures (see [Pictures](#pictures)). After swapping them for the clinic's own, set `photosAreSamples: false` in `site.ts` and update the captions in `src/content/gallery.ts`. |
 | Services, FAQ, promises on the about page | `src/content/services.ts`, `faq.ts`, `about.ts` | Realistic sample wording without a tag. The clinic should confirm each one, above all what is said about prices and emergencies. |
 | Pet-care articles and vital signs | `src/content/articles.ts`, `species.ts` | Written from the sources linked under each one. Have one of the clinic's vets read them first. |
 
@@ -82,21 +83,41 @@ src/
     home/       the nine homepage sections
     booking/    the three-step form and its result
     care/       vital signs and the breath counter
-    layout/     header and footer
+    gallery/    the photo grid and its viewer
+    layout/     header, footer and page changes
   content/      clinic details, services, doctors, articles and FAQ, as typed data
   lib/          booking rules, Persian calendar and digits, SEO helpers
-  assets/       images, imported by the content files so a missing one fails the build
-public/words/   the giant display words, as outlines
+  assets/       original pictures, and the giant display words as outlines
+  fonts/        Vazirmatn, cut down to Persian and Latin letters, figures and punctuation
+scripts/        prepares the pictures
+public/img/     the prepared pictures; written by the script, not by hand
 ```
 
 To add a service or an article, add an entry to `services.ts` or `articles.ts`. Its page, links, sitemap entry and structured data follow from it.
 
+## Pictures
+
+1. Put the original in `src/assets/photos`, about 1800 pixels wide. Article covers go in `covers`, small round portraits in `faces`. To replace a picture, delete the old file.
+2. Use it by its name without the ending, for example `picture('photos/exam-room')`. A name without a file fails the build.
+3. Run `npm run pictures`, or just start `dev` or `build`, and commit what changed in `public/img` and `src/assets/pictures.json`.
+
+The script writes every size as AVIF and one WebP for older browsers. File names change with their content, so browsers may keep them for a year.
+
 ## Design notes
 
 - Colours, type sizes, radii and spacing are variables at the top of `src/app/globals.css`. `hero.css` holds only the opening scene.
-- All text is set in Vazirmatn, served from the project. The giant words behind the animals are artwork drawn from El Messiri. A new one needs an SVG in `public/words` and its proportions in `src/content/words.ts`.
+- All text is set in Vazirmatn, served from the project. The file covers weights 400 to 600; 200 and 300 exist for figures only. Latin letters are in a second file that loads only where a page shows some.
+- The giant words behind the animals are artwork drawn from El Messiri. A new one is an SVG in `src/assets/words`, listed in `src/content/words.ts`.
 - White type always sits on `.copy-shade`, `.glass-smoke` or a photo label. Those keep it at WCAG AA contrast; the pale stage alone does not.
 - Movement is CSS only and switches off with the visitor's reduced-motion setting. Every page can be read without JavaScript.
+
+## What keeps it fast
+
+- Pages are built ahead of time as HTML. Only what reacts to the visitor is sent as JavaScript, and nearly all of that is Next.js and React themselves.
+- Links are plain HTML. One small component (`layout/navigation.tsx`) changes the page without a reload and fetches the next one when someone points at a link.
+- All three animals and all eight services are already in the page and are only shown or hidden (`ui/choices.tsx`), so a choice made while the page is still loading counts too.
+- The booking form's code arrives when someone comes near the form, the gallery viewer's when someone reaches for a photo.
+- `sizes` on every picture says how wide it is in the layout. When you change a layout, change it too: too small looks soft, too large costs weight.
 
 ## Credits
 
@@ -119,7 +140,7 @@ To add a service or an article, add an entry to `services.ts` or `articles.ts`. 
   [dept-surgery](https://www.pexels.com/photo/7469233/),
   [exam-dog](https://www.pexels.com/photo/6235231/),
   [exam-room](https://www.pexels.com/photo/6234618/),
-  [hamster and avatar-small](https://www.pexels.com/photo/2013665/),
+  [hamster, also in `faces/small`](https://www.pexels.com/photo/2013665/),
   [lab-hands](https://www.pexels.com/photo/5721687/),
   [lab-tubes](https://www.pexels.com/photo/3735770/),
   [scan-dog](https://www.pexels.com/photo/6235240/),

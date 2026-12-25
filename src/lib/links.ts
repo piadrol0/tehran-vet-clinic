@@ -5,5 +5,3 @@ export type InternalHref = Route | `/services/${string}` | `/care/${string}`;
 
 /** Everything that leaves the site must carry its scheme. */
 export type Href = InternalHref | `tel:${string}` | `mailto:${string}` | `https://${string}`;
-
-export const isExternal = (href: string) => /^[a-z]+:/i.test(href);

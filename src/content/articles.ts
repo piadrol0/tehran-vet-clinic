@@ -1,16 +1,4 @@
-import type { StaticImageData } from 'next/image';
-import bowlCover from '@/assets/covers/bowl.webp';
-import budgieCover from '@/assets/covers/budgie-portrait.webp';
-import calmDogCover from '@/assets/covers/calm-dog.webp';
-import catBrushCover from '@/assets/covers/cat-brush.webp';
-import catPawCover from '@/assets/covers/cat-paw.webp';
-import hazeCover from '@/assets/covers/tehran-haze.webp';
-import bowl from '@/assets/photos/bowl.webp';
-import budgie from '@/assets/photos/budgie-portrait.webp';
-import calmDog from '@/assets/photos/calm-dog.webp';
-import catBrush from '@/assets/photos/cat-brush.webp';
-import catPaw from '@/assets/photos/cat-paw.webp';
-import haze from '@/assets/photos/tehran-haze.webp';
+import { picture, type PictureData } from '@/lib/pictures';
 
 type Block = { p: string } | { list: string[] };
 
@@ -19,11 +7,11 @@ export type Article = {
   title: string;
   heading: readonly [first: string, second: string];
   excerpt: string;
-  photo: StaticImageData;
+  photo: PictureData;
   /** Focal point of the photograph on the article's own page. */
   position?: string;
   /** Cropped so the subject sits under the raised tab of the folder card. */
-  cover: StaticImageData;
+  cover: PictureData;
   photoAlt: string;
   minutes: number;
   /** ISO date of the last content check against the sources below. */
@@ -40,9 +28,9 @@ export const articles: Article[] = [
     title: 'واکسن‌های سال اول، به زبان ساده',
     heading: ['سال اول', 'واکسن‌ها'],
     excerpt: 'چرا یک تزریق کافی نیست، نوبت آخر چه زمانی است و بعد از آن هر چند سال یک‌بار.',
-    photo: catPaw,
+    photo: picture('photos/cat-paw'),
     position: '50% 0%',
-    cover: catPawCover,
+    cover: picture('covers/cat-paw'),
     photoAlt: 'بررسی پنجهٔ یک گربهٔ سفید و خاکستری پیش از واکسن',
     minutes: 4,
     checked: '2026-12-25',
@@ -111,8 +99,8 @@ export const articles: Article[] = [
     title: 'خوراکی‌هایی که باید از دسترس دور بمانند',
     heading: ['سفرهٔ ما', 'خطرهایش'],
     excerpt: 'پیازداغ، کشمش، شکلات و آدامس؛ چیزهای ساده‌ای که برای حیوان سمی‌اند.',
-    photo: bowl,
-    cover: bowlCover,
+    photo: picture('photos/bowl'),
+    cover: picture('covers/bowl'),
     photoAlt: 'ظرف آبی غذای خشک روی کف‌پوش چوبی و پنجه‌های یک سگ کنار آن',
     minutes: 3,
     checked: '2026-12-25',
@@ -172,8 +160,8 @@ export const articles: Article[] = [
     title: 'چه وقت باید همین حالا راه بیفتید',
     heading: ['صبر', 'فوریت'],
     excerpt: 'نشانه‌هایی که نباید تا فردا صبر کنند و کارهایی که در راه می‌شود کرد.',
-    photo: calmDog,
-    cover: calmDogCover,
+    photo: picture('photos/calm-dog'),
+    cover: picture('covers/calm-dog'),
     photoAlt: 'سگی که با چشم‌های خسته سرش را روی میز گذاشته است',
     minutes: 3,
     checked: '2026-12-25',
@@ -243,9 +231,9 @@ export const articles: Article[] = [
     title: 'روزهای آلودهٔ تهران با حیوان خانگی',
     heading: ['هوای آلوده', 'حیوان خانه'],
     excerpt: 'وقتی شاخص هوا بالاست، پیاده‌روی، پنجره و قفس پرنده هر کدام قاعدهٔ خودش را دارد.',
-    photo: haze,
+    photo: picture('photos/tehran-haze'),
     position: '50% 0%',
-    cover: hazeCover,
+    cover: picture('covers/tehran-haze'),
     photoAlt: 'برج میلاد در روزی با هوای غبارآلود تهران',
     minutes: 3,
     checked: '2026-12-25',
@@ -311,8 +299,8 @@ export const articles: Article[] = [
     title: 'گربهٔ پرشین؛ ده دقیقه در روز',
     heading: ['مو', 'چشم پرشین'],
     excerpt: 'شانهٔ روزانه و پاک‌کردن اشک، دو کاری که پرشین بدون آن‌ها به دردسر می‌افتد.',
-    photo: catBrush,
-    cover: catBrushCover,
+    photo: picture('photos/cat-brush'),
+    cover: picture('covers/cat-brush'),
     photoAlt: 'شانه‌کردن گربهٔ سفید موبلند روی میز',
     minutes: 3,
     checked: '2026-12-25',
@@ -372,9 +360,9 @@ export const articles: Article[] = [
     title: 'پرنده کی مریض است',
     heading: ['پرنده', 'نشانه‌های پنهان'],
     excerpt: 'پرنده بیماری را پنهان می‌کند. دم، صدا و وزن زودتر از بقیه خبر می‌دهند.',
-    photo: budgie,
+    photo: picture('photos/budgie-portrait'),
     position: '50% 0%',
-    cover: budgieCover,
+    cover: picture('covers/budgie-portrait'),
     photoAlt: 'مرغ عشق آبی با سر سفید که رو به دوربین نشسته است',
     minutes: 3,
     checked: '2026-12-25',

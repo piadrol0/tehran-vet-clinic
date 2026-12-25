@@ -2,14 +2,16 @@
   "name": "tehran-vet-clinic",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "وب‌سایت کلینیک دامپزشکی طهران",
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/pictures.ts && next dev",
+    "build": "node scripts/pictures.ts && next build",
     "start": "next start",
+    "pictures": "node scripts/pictures.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\""
   },
@@ -23,6 +25,7 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2"
   }

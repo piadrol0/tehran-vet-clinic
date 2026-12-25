@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { BookingBanner } from '@/components/booking-banner';
 import { PageStage } from '@/components/page-stage';
 import { Arrow } from '@/components/ui/arrow';
+import { Link } from '@/components/ui/link';
 import { Photo } from '@/components/ui/photo';
 import { serviceName, services } from '@/content/services';
 import { speciesById } from '@/content/species';
@@ -37,7 +37,8 @@ export default function ServicesPage() {
                       src={service.photo}
                       alt={service.photoAlt}
                       position={service.position}
-                      sizes="(min-width: 1280px) 23vw, (min-width: 640px) 46vw, 92vw"
+                      sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 86vw"
+                      heights="21vw, 42vw, 81vw"
                       className="absolute inset-0 transition-transform duration-700 ease-settle group-hover:scale-[1.025]"
                     />
                   </span>

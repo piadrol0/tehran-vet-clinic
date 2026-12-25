@@ -2,6 +2,7 @@ import { CopyButton } from '@/components/copy-button';
 import { Arrow } from '@/components/ui/arrow';
 import { FolderCard, TabIcon } from '@/components/ui/folder-card';
 import { Icon } from '@/components/ui/icon';
+import * as icons from '@/components/ui/icons';
 import { SampleTag } from '@/components/ui/sample-tag';
 import { mapLinks, site } from '@/content/site';
 
@@ -12,7 +13,7 @@ export function ContactCards() {
     <div className="grid w-full items-end gap-4 text-white md:grid-cols-2 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
       <div className="glass glass-smoke flex min-h-[15rem] flex-col p-6 xl:p-7">
         <p className="flex items-center gap-2.5 text-sm">
-          <Icon name="pin" />
+          <Icon shape={icons.pin} />
           نشانی
           <SampleTag show={address.sample} />
         </p>
@@ -25,7 +26,7 @@ export function ContactCards() {
           {mapLinks.map(({ label, href }) => (
             <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-white btn-sm">
               {label}
-              <Icon name="external" size={18} />
+              <Icon shape={icons.external} size={18} />
             </a>
           ))}
           {!address.sample && <CopyButton text={`${address.city}، ${address.line}`} label="کپی نشانی" />}
@@ -35,7 +36,7 @@ export function ContactCards() {
       <a href={phone.href} className="block text-ink-2">
         <FolderCard
           bodyClassName="px-[clamp(1.25rem,9cqi,2rem)] pb-7"
-          tab={<TabIcon name="phone" />}
+          tab={<TabIcon shape={icons.phone} />}
           corner={<Arrow white />}
         >
           <span className="flex items-center gap-2 text-sm text-ink-3">
@@ -49,7 +50,7 @@ export function ContactCards() {
 
       <div className="glass glass-smoke min-h-[15rem] p-6 md:max-xl:col-span-2 xl:p-7">
         <p className="flex items-center gap-2.5 text-sm">
-          <Icon name="clock" />
+          <Icon shape={icons.clock} />
           ساعت کاری
           <SampleTag show={hours.sample} />
         </p>
@@ -62,7 +63,7 @@ export function ContactCards() {
           ))}
         </dl>
         <a href={email.href} className="link mt-4 inline-flex min-h-9 items-center gap-2 text-sm">
-          <Icon name="mail" size={18} />
+          <Icon shape={icons.mail} size={18} />
           <bdi>{email.label}</bdi>
           <SampleTag show={email.sample} />
         </a>

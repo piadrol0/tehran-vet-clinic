@@ -60,4 +60,4 @@ export const mapLinks: { label: string; href: string }[] = [
 ].filter((link) => link.href);
 
 export const whatsappLink = (text: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` as const;

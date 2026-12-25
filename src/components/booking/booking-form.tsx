@@ -1,14 +1,20 @@
 'use client';
 
-import Image from 'next/image';
-import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type CSSProperties, type FormEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  useTransition,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import { requestAppointment } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
-import catFace from '@/assets/animals/avatar-cat.webp';
-import dogFace from '@/assets/animals/avatar-dog.webp';
-import birdFace from '@/assets/animals/avatar-bird.webp';
-import smallFace from '@/assets/animals/avatar-small.webp';
+import * as icons from '@/components/ui/icons';
 import {
   bookingText,
   DAYS_AHEAD,
@@ -27,13 +33,12 @@ import { toFa } from '@/lib/fa';
 import { BookingResult, type FinalStatus } from './booking-result';
 import { FieldError, RadioTile, TextField } from './fields';
 
-const faces = { cat: catFace, dog: dogFace, bird: birdFace, small: smallFace };
 const stepNames = ['حیوان', 'زمان', 'شما'];
 
 export type BookingFormProps = {
   services: { slug: string; name: string }[];
-  /** Preselected from a link such as /appointment?pet=dog&service=dentistry. */
-  initial?: Partial<Pick<BookingFields, 'pet' | 'service'>>;
+  /** A round picture for every kind of animal. */
+  faces: Record<keyof typeof pets, ReactNode>;
 };
 
 /** Days depend on the visitor's clock, so they are only known in the browser. */
@@ -44,8 +49,8 @@ const useToday = () =>
     () => null,
   );
 
-export function BookingForm({ services, initial }: BookingFormProps) {
-  const [fields, setFields] = useState<BookingFields>({ ...emptyBooking, ...initial });
+export function BookingForm({ services, faces }: BookingFormProps) {
+  const [fields, setFields] = useState(emptyBooking);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [step, setStep] = useState(0);
   const [result, setResult] = useState<FinalStatus | null>(null);
@@ -60,13 +65,30 @@ export function BookingForm({ services, initial }: BookingFormProps) {
   const slugs = services.map((service) => service.slug);
   const serviceTitle = services.find((service) => service.slug === fields.service)?.name ?? '';
 
+  // What a link such as /appointment?pet=dog&service=dentistry asks for, and whatever was already chosen or typed
+  // in the plain form before this code took over.
+  useLayoutEffect(() => {
+    const asked = new URLSearchParams(location.search);
+    const pet = asked.get('pet') ?? '';
+    const service = asked.get('service') ?? '';
+    const typed = [...new FormData(form.current!)].filter(([name, value]) => value && name in emptyBooking);
+    setFields((empty) => ({
+      ...empty,
+      pet: Object.hasOwn(pets, pet) ? pet : '',
+      service: slugs.includes(service) ? service : '',
+      ...Object.fromEntries(typed),
+    }));
+  }, []);
+
   // The title of a newly opened step, or the first field with a problem.
   useEffect(() => {
     const target = focusNext.current && form.current?.querySelector<HTMLElement>(focusNext.current);
     focusNext.current = null;
     if (!target) return;
-    target.focus();
-    target.closest('fieldset, div')?.scrollIntoView({ block: 'nearest' });
+    target.focus({ preventScroll: true });
+    const part = target.closest('fieldset, div')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (part.clientHeight < innerHeight ? part : target).scrollIntoView({ block: 'nearest', behavior: calm ? 'instant' : 'smooth' });
   });
 
   const set = (name: keyof BookingFields, value: string) => {
@@ -190,7 +212,7 @@ export function BookingForm({ services, initial }: BookingFormProps) {
                   onChange={() => set('pet', id)}
                   className="flex items-center gap-3 rounded-full p-1.5 pe-3 sm:flex-col sm:rounded-inner sm:p-4 sm:text-center"
                 >
-                  <Image src={faces[id]} alt="" sizes="72px" className="size-12 flex-none rounded-full bg-mist object-cover sm:size-[4.5rem]" />
+                  {faces[id]}
                   <span className="text-sm leading-6 sm:text-base">{pets[id]}</span>
                 </RadioTile>
               ))}
@@ -273,7 +295,7 @@ export function BookingForm({ services, initial }: BookingFormProps) {
         <div data-step="2" hidden={step !== 2} className="space-y-6">
           {step === 2 && chosenDay && (
             <p data-step-title tabIndex={-1} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-inner bg-paper px-5 py-4 text-ink-2 outline-none">
-              <Icon name="calendar" className="flex-none" />
+              <Icon shape={icons.calendar} className="flex-none" />
               {serviceTitle} برای {fields.petName.trim() || pets[fields.pet as keyof typeof pets]}، {dayLabel(fields.day)}، {windows.find((item) => item.id === fields.window)?.name}
             </p>
           )}

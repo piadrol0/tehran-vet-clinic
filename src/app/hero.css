@@ -52,16 +52,23 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  transform: translateY(1.25rem) scale(0.985);
   transition:
     opacity 420ms var(--ease-settle),
-    transform 700ms var(--ease-settle);
+    transform 700ms var(--ease-settle),
+    display 420ms allow-discrete;
 }
 
-.hero-animals img[data-active] {
-  opacity: 1;
-  transform: none;
+.hero-animals img[hidden] {
+  opacity: 0;
+  transform: translateY(1.25rem) scale(0.985);
+}
+
+/* The next animal steps in; the first one is simply there when the page opens. */
+@starting-style {
+  [data-chosen] .hero-animals img {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.985);
+  }
 }
 
 .hero-copy {
@@ -116,12 +123,12 @@
 }
 
 .pet-face:hover,
-.pet-face[data-active] {
+.pet-face:has(:checked) {
   z-index: 1;
   transform: translateY(-3px);
 }
 
-.pet-face[data-active] {
+.pet-face:has(:checked) {
   border-color: var(--color-azure);
 }
 

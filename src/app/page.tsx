@@ -1,3 +1,4 @@
+import { DeferredBookingForm } from '@/components/booking/deferred-form';
 import { About } from '@/components/home/about';
 import { Booking } from '@/components/home/booking';
 import { Care } from '@/components/home/care';
@@ -25,7 +26,7 @@ export default function HomePage() {
       <Doctors />
       <Care />
       <Facilities />
-      <Booking />
+      <Booking form={DeferredBookingForm} />
       <Faq />
       <Contact />
     </>

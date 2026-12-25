@@ -5,6 +5,7 @@ import type { BookingOutcome } from '@/app/actions';
 import { CopyButton } from '@/components/copy-button';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import * as icons from '@/components/ui/icons';
 import { site, whatsappLink } from '@/content/site';
 
 const messages = {
@@ -58,21 +59,21 @@ export function BookingResult({
       <div className="mt-6 flex flex-wrap gap-3">
         {status !== 'sent' && (
           <>
-            <ButtonLink href={whatsappLink(text) as `https://${string}`} look="line" small>
-              <Icon name="chat" size={18} />
+            <ButtonLink href={whatsappLink(text)} look="line" small>
+              <Icon shape={icons.chat} size={18} />
               ارسال در واتس‌اپ
             </ButtonLink>
             {share && (
               <Button look="line" small onClick={() => navigator.share({ text }).catch(() => {})}>
-                <Icon name="share" size={18} />
+                <Icon shape={icons.share} size={18} />
                 هم‌رسانی
               </Button>
             )}
           </>
         )}
         <CopyButton text={text} label="کپی متن" />
-        <ButtonLink href={site.phone.href as `tel:${string}`} look="line" small>
-          <Icon name="phone" size={18} />
+        <ButtonLink href={site.phone.href} look="line" small>
+          <Icon shape={icons.phone} size={18} />
           تماس
         </ButtonLink>
       </div>

@@ -1,9 +1,4 @@
-import type { StaticImageData } from 'next/image';
-import budgie from '@/assets/photos/budgie.webp';
-import dental from '@/assets/photos/dept-dental.webp';
-import imaging from '@/assets/photos/dept-imaging.webp';
-import internal from '@/assets/photos/dept-internal.webp';
-import surgery from '@/assets/photos/dept-surgery.webp';
+import { picture, type PictureData } from '@/lib/pictures';
 
 /**
  * Nobody is invented here. `name`, `licence` and `bio` stay null until the clinic
@@ -20,7 +15,7 @@ export type Doctor = {
   focus: string[];
   /** Services this department covers. The first one is preselected in the booking form. */
   services: readonly [string, ...string[]];
-  photo: StaticImageData;
+  photo: PictureData;
   photoAlt: string;
   /** Focal point for tall crops. */
   position: string;
@@ -36,7 +31,7 @@ export const doctors: Doctor[] = [
     role: 'دامپزشک داخلی',
     focus: ['چکاپ سالانه', 'گوارش و کلیه', 'واکسن'],
     services: ['checkup', 'vaccination', 'laboratory', 'urgent-care'],
-    photo: internal,
+    photo: picture('photos/dept-internal'),
     photoAlt: 'سگ پامرانین در آغوش دامپزشکی با روپوش سرمه‌ای',
     position: '50% 40%',
   },
@@ -49,7 +44,7 @@ export const doctors: Doctor[] = [
     role: 'دامپزشک جراح',
     focus: ['عقیم‌سازی', 'بافت نرم', 'مراقبت بعد از عمل'],
     services: ['surgery'],
-    photo: surgery,
+    photo: picture('photos/dept-surgery'),
     photoAlt: 'دو نفر با دستکش سگی طلایی را روی میز معاینه نگه داشته‌اند',
     position: '20% 30%',
   },
@@ -62,7 +57,7 @@ export const doctors: Doctor[] = [
     role: 'دامپزشک دهان و دندان',
     focus: ['جرم‌گیری', 'عکس دندان', 'کشیدن دندان'],
     services: ['dentistry'],
-    photo: dental,
+    photo: picture('photos/dept-dental'),
     photoAlt: 'دامپزشک دستگاه دستی سفیدی را نزدیک پوزهٔ سگ نگه داشته است',
     position: '52% 50%',
   },
@@ -75,7 +70,7 @@ export const doctors: Doctor[] = [
     role: 'دامپزشک تصویربرداری',
     focus: ['رادیولوژی', 'سونوگرافی شکم', 'بارداری'],
     services: ['imaging'],
-    photo: imaging,
+    photo: picture('photos/dept-imaging'),
     photoAlt: 'معاینهٔ یک پامرانین کنار دستگاه سونوگرافی',
     position: '30% 50%',
   },
@@ -88,7 +83,7 @@ export const doctors: Doctor[] = [
     role: 'دامپزشک پرنده و جونده',
     focus: ['طوطی و مرغ عشق', 'خرگوش و خوکچه', 'تغذیه و قفس'],
     services: ['birds-and-small-pets'],
-    photo: budgie,
+    photo: picture('photos/budgie'),
     photoAlt: 'مرغ عشق آبی روی دست',
     position: '47% 50%',
   },

@@ -1,7 +1,6 @@
 import { Contact } from '@/components/home/contact';
 import { LinkRows, type LinkRow } from '@/components/link-rows';
 import { site, whatsappLink } from '@/content/site';
-import type { Href } from '@/lib/links';
 import { clinicSchema, JsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -14,7 +13,7 @@ const rows: LinkRow[] = [
   {
     title: 'حالش بد است',
     text: 'زنگ بزنید و نشانه‌ها را بگویید تا پیش از رسیدن شما آماده باشیم.',
-    href: site.phone.href as Href,
+    href: site.phone.href,
   },
   {
     title: 'نوبت می‌خواهید',
@@ -25,7 +24,7 @@ const rows: LinkRow[] = [
     ? {
         title: 'سؤال کوتاه دارید',
         text: 'در واتس‌اپ بنویسید. اگر عکس یا فیلم کوتاهی دارید، همان‌جا بفرستید.',
-        href: whatsappLink('سلام، یک سؤال دربارهٔ حیوانم دارم: ') as Href,
+        href: whatsappLink('سلام، یک سؤال دربارهٔ حیوانم دارم: '),
       }
     : {
         title: 'سؤال کوتاه دارید',

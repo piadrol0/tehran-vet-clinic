@@ -1,4 +1,4 @@
-import { Gallery } from '@/components/gallery';
+import { Gallery } from '@/components/gallery/gallery';
 import { PairHeading } from '@/components/ui/pair-heading';
 import { SampleTag } from '@/components/ui/sample-tag';
 import { TextLink } from '@/components/ui/text-link';

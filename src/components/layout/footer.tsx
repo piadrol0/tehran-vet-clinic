@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ButtonLink } from '@/components/ui/button';
+import { Link } from '@/components/ui/link';
 import { LogoMark } from '@/components/ui/logo';
 import { SampleTag } from '@/components/ui/sample-tag';
 import { Word } from '@/components/ui/word';

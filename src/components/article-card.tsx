@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { Arrow } from '@/components/ui/arrow';
+import { Link } from '@/components/ui/link';
 import { Photo } from '@/components/ui/photo';
 import type { Article } from '@/content/articles';
 import { toFa } from '@/lib/fa';

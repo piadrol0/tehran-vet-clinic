@@ -1,0 +1,279 @@
+{
+  "animals/bird": {
+    "src": "/img/animals-bird-8d51d3eb",
+    "width": 1800,
+    "height": 1640,
+    "widths": [480, 640, 800, 960, 1280, 1800]
+  },
+  "animals/cat": {
+    "src": "/img/animals-cat-d2c366f9",
+    "width": 1800,
+    "height": 1640,
+    "widths": [480, 640, 800, 960, 1280, 1800]
+  },
+  "animals/dog": {
+    "src": "/img/animals-dog-845536e9",
+    "width": 1800,
+    "height": 1640,
+    "widths": [480, 640, 800, 960, 1280, 1800]
+  },
+  "covers/bowl": {
+    "src": "/img/covers-bowl-3f506e7f",
+    "width": 1080,
+    "height": 837,
+    "widths": [360, 540, 720, 960],
+    "tint": "#b0a193,#a19a92,#c0a98f"
+  },
+  "covers/budgie-portrait": {
+    "src": "/img/covers-budgie-portrait-129cf863",
+    "width": 1080,
+    "height": 837,
+    "widths": [360, 540, 720, 960],
+    "tint": "#254350,#3f6072,#2e6b86"
+  },
+  "covers/calm-dog": {
+    "src": "/img/covers-calm-dog-ca3061c0",
+    "width": 1080,
+    "height": 837,
+    "widths": [360, 540, 720, 960],
+    "tint": "#8693a0,#4c5c65,#70838e"
+  },
+  "covers/cat-brush": {
+    "src": "/img/covers-cat-brush-c784ed43",
+    "width": 1080,
+    "height": 837,
+    "widths": [360, 540, 720, 960],
+    "tint": "#9aa3a7,#c1c3c1,#aebfcb"
+  },
+  "covers/cat-paw": {
+    "src": "/img/covers-cat-paw-f9d72702",
+    "width": 1080,
+    "height": 837,
+    "widths": [360, 540, 720, 960],
+    "tint": "#667379,#758590,#778996"
+  },
+  "covers/tehran-haze": {
+    "src": "/img/covers-tehran-haze-86079416",
+    "width": 864,
+    "height": 670,
+    "widths": [360, 540, 720, 864],
+    "tint": "#6894b8,#638db1,#6a97ba"
+  },
+  "faces/bird": {
+    "src": "/img/faces-bird-831630ea",
+    "width": 288,
+    "height": 288,
+    "widths": [96, 128, 192],
+    "tint": "#cee0e9,#758395,#728296"
+  },
+  "faces/cat": {
+    "src": "/img/faces-cat-23b610b5",
+    "width": 288,
+    "height": 288,
+    "widths": [96, 128, 192],
+    "tint": "#a099a6,#3a4d75,#304470"
+  },
+  "faces/dog": {
+    "src": "/img/faces-dog-85ad170d",
+    "width": 288,
+    "height": 288,
+    "widths": [96, 128, 192],
+    "tint": "#b1ccdc,#6584a3,#517598"
+  },
+  "faces/small": {
+    "src": "/img/faces-small-7748d003",
+    "width": 288,
+    "height": 288,
+    "widths": [96, 128, 192],
+    "tint": "#99b5c7,#9c9595,#b3acae"
+  },
+  "photos/bowl": {
+    "src": "/img/photos-bowl-d4abb199",
+    "width": 1600,
+    "height": 1066,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#b49f8e,#a79e93,#c3aa8f"
+  },
+  "photos/budgie-portrait": {
+    "src": "/img/photos-budgie-portrait-9d59107a",
+    "width": 1300,
+    "height": 1439,
+    "widths": [360, 540, 720, 960, 1300],
+    "tint": "#2a4856,#37667e,#205f7c"
+  },
+  "photos/budgie": {
+    "src": "/img/photos-budgie-c5663626",
+    "width": 1600,
+    "height": 1068,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#555a60,#86888b,#a39795"
+  },
+  "photos/calm-dog": {
+    "src": "/img/photos-calm-dog-bb4d8311",
+    "width": 1600,
+    "height": 1066,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#8a9ba8,#54636c,#7f93a1"
+  },
+  "photos/cat-brush": {
+    "src": "/img/photos-cat-brush-ee70f79a",
+    "width": 1600,
+    "height": 1066,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#8a9398,#a5abae,#98acba"
+  },
+  "photos/cat-eye": {
+    "src": "/img/photos-cat-eye-e950a085",
+    "width": 1600,
+    "height": 1066,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#646e7b,#9ca8b3,#9ea4ab"
+  },
+  "photos/cat-nails": {
+    "src": "/img/photos-cat-nails-4e0e8428",
+    "width": 1600,
+    "height": 1185,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#778389,#99a6ae,#98a9b5"
+  },
+  "photos/cat-paw": {
+    "src": "/img/photos-cat-paw-7dd6f1c4",
+    "width": 1600,
+    "height": 1638,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#819196,#8596a0,#a5bacb"
+  },
+  "photos/cat-vaccine": {
+    "src": "/img/photos-cat-vaccine-298eeeea",
+    "width": 1600,
+    "height": 1066,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#8e9eae,#acb1bb,#717c86"
+  },
+  "photos/dental-exam": {
+    "src": "/img/photos-dental-exam-5557d86d",
+    "width": 1300,
+    "height": 1000,
+    "widths": [360, 540, 720, 960, 1300],
+    "tint": "#727f8c,#736d6d,#7a6861"
+  },
+  "photos/dept-dental": {
+    "src": "/img/photos-dept-dental-17bc64cf",
+    "width": 1100,
+    "height": 1055,
+    "widths": [360, 540, 720, 960, 1100],
+    "tint": "#acc4d4,#747f8a,#7d94a4"
+  },
+  "photos/dept-imaging": {
+    "src": "/img/photos-dept-imaging-4e6b73fd",
+    "width": 1300,
+    "height": 894,
+    "widths": [360, 540, 720, 960, 1300],
+    "tint": "#627e93,#737b81,#837b75"
+  },
+  "photos/dept-internal": {
+    "src": "/img/photos-dept-internal-5e237ff3",
+    "width": 1100,
+    "height": 1137,
+    "widths": [360, 540, 720, 960, 1100],
+    "tint": "#445f75,#686c71,#6d6f6f"
+  },
+  "photos/dept-surgery": {
+    "src": "/img/photos-dept-surgery-ce4a27bd",
+    "width": 1100,
+    "height": 1246,
+    "widths": [360, 540, 720, 960, 1100],
+    "tint": "#525e6c,#5f5f63,#717f8e"
+  },
+  "photos/exam-dog": {
+    "src": "/img/photos-exam-dog-f1e51cee",
+    "width": 1800,
+    "height": 1176,
+    "widths": [360, 540, 720, 960, 1280, 1600, 1800],
+    "tint": "#a6bece,#8fa3b1,#81939d"
+  },
+  "photos/exam-room": {
+    "src": "/img/photos-exam-room-b2f15f90",
+    "width": 1800,
+    "height": 1200,
+    "widths": [360, 540, 720, 960, 1280, 1600, 1800],
+    "tint": "#8fa8b6,#839cac,#5e7381"
+  },
+  "photos/hamster": {
+    "src": "/img/photos-hamster-5186f051",
+    "width": 1500,
+    "height": 1160,
+    "widths": [360, 540, 720, 960, 1280, 1500],
+    "tint": "#899cab,#9d989b,#8d8c93"
+  },
+  "photos/lab-hands": {
+    "src": "/img/photos-lab-hands-8692233f",
+    "width": 1200,
+    "height": 1512,
+    "widths": [360, 540, 720, 960, 1200],
+    "tint": "#1a4d7c,#5794bf,#d5e6f6"
+  },
+  "photos/lab-tubes": {
+    "src": "/img/photos-lab-tubes-f7463f19",
+    "width": 1600,
+    "height": 1066,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#b4c2cd,#bfbcc8,#8ea8ae"
+  },
+  "photos/scan-dog": {
+    "src": "/img/photos-scan-dog-2b52a4eb",
+    "width": 1600,
+    "height": 1066,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#95a6b2,#8ea7b9,#64747d"
+  },
+  "photos/surgery-hands": {
+    "src": "/img/photos-surgery-hands-89e424e9",
+    "width": 1600,
+    "height": 1071,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#6c7a8e,#7f848a,#8fa0af"
+  },
+  "photos/tehran-dusk-narrow": {
+    "src": "/img/photos-tehran-dusk-narrow-6f92d629",
+    "width": 600,
+    "height": 1199,
+    "widths": [360, 540, 600],
+    "tint": "#969cb5,#767d94,#635959"
+  },
+  "photos/tehran-dusk": {
+    "src": "/img/photos-tehran-dusk-8f8fa1ff",
+    "width": 2000,
+    "height": 1333,
+    "widths": [360, 540, 720, 960, 1280, 1600, 1800],
+    "tint": "#8d90a9,#666f85,#4e4c50"
+  },
+  "photos/tehran-haze": {
+    "src": "/img/photos-tehran-haze-3a5a02d3",
+    "width": 1200,
+    "height": 1478,
+    "widths": [360, 540, 720, 960, 1200],
+    "tint": "#709abe,#6791b5,#5f8bae"
+  },
+  "photos/ultrasound-close": {
+    "src": "/img/photos-ultrasound-close-63d7990d",
+    "width": 1100,
+    "height": 1000,
+    "widths": [360, 540, 720, 960, 1100],
+    "tint": "#7d9aad,#758c9f,#696f72"
+  },
+  "photos/ultrasound-table": {
+    "src": "/img/photos-ultrasound-table-e26ee716",
+    "width": 1600,
+    "height": 1386,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#7f9cb0,#7b91a1,#535f66"
+  },
+  "photos/ultrasound": {
+    "src": "/img/photos-ultrasound-b49849f3",
+    "width": 1600,
+    "height": 1014,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#819cb0,#7690a6,#727e87"
+  }
+}

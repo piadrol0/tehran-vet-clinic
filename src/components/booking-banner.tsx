@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { ButtonLink } from '@/components/ui/button';
 import { PairHeading } from '@/components/ui/pair-heading';
+import { Picture } from '@/components/ui/picture';
 import { speciesById, type HeroPet } from '@/content/species';
 import type { Href } from '@/lib/links';
 
@@ -25,7 +25,7 @@ export function BookingBanner({
       className="stage stage-shade banner mt-(--section) px-(--pad) py-(--pad)"
     >
       <div className="banner-animal">
-        <Image src={speciesById(pet).image} alt="" sizes="(min-width: 1024px) 46rem, 90vw" draggable={false} />
+        <Picture src={speciesById(pet).image} alt="" sizes="(min-width: 1024px) 38rem, 68vw" draggable={false} />
       </div>
       <div className="on-dark copy-shade text-white">
         <PairHeading id="banner-title" pair={pair} light />

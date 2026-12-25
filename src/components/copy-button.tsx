@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Icon } from '@/components/ui/icon';
+import * as icons from '@/components/ui/icons';
 import { cx } from '@/lib/cx';
 
 /** Copies text and says so in place. If the browser refuses, it says that too. */
@@ -20,7 +21,7 @@ export function CopyButton({ text, label, className }: { text: string; label: st
 
   return (
     <button type="button" onClick={copy} className={cx('btn btn-line btn-sm', className)}>
-      <Icon name={state === 'copied' ? 'check' : 'copy'} size={18} />
+      <Icon shape={state === 'copied' ? icons.check : icons.copy} size={18} />
       <span aria-live="polite">{state === 'idle' ? label : state === 'copied' ? 'کپی شد' : 'کپی نشد؛ متن را انتخاب کنید'}</span>
     </button>
   );
