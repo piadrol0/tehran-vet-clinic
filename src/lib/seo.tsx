@@ -28,7 +28,7 @@ export const JsonLd = ({ data }: { data: object }) => (
 
 const clinicId = `${site.url}/#clinic`;
 
-/** Search engines get confirmed facts only: sample contact details are left out until they are real. */
+/** Search engines get confirmed facts only: sample contact details and services are left out until they are real. */
 export const clinicSchema = () => ({
   '@type': 'VeterinaryCare',
   '@id': clinicId,
@@ -43,14 +43,18 @@ export const clinicSchema = () => ({
   ...(site.address.sample
     ? {}
     : { address: { '@type': 'PostalAddress', streetAddress: site.address.line, addressLocality: site.address.city, addressCountry: 'IR' } }),
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'خدمات',
-    itemListElement: services.map((service) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: service.fullName, url: absolute(`/services/${service.slug}`) },
-    })),
-  },
+  ...(site.servicesAreSamples
+    ? {}
+    : {
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'خدمات',
+          itemListElement: services.map((service) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: service.fullName, url: absolute(`/services/${service.slug}`) },
+          })),
+        },
+      }),
 });
 
 export const breadcrumbSchema = (trail: Crumb[], current: { label: string; path: string }) => ({
@@ -85,7 +89,7 @@ export const articleSchema = (article: Article) => ({
 
 export const faqSchema = (questions: Question[]) => ({
   '@type': 'FAQPage',
-  mainEntity: questions.map(({ question, answer }) => ({
+  mainEntity: questions.filter(({ sample }) => !sample).map(({ question, answer }) => ({
     '@type': 'Question',
     name: question,
     acceptedAnswer: { '@type': 'Answer', text: answer },

@@ -8,14 +8,12 @@ export type Species = {
   id: HeroPet;
   /** گربه */
   name: string;
-  /** The opening photograph, its cut for phones, and what it shows. */
-  photo: PictureData;
-  narrow: PictureData;
+  /** The animal of the opening scene: a photograph without its background, on a square canvas. */
+  portrait: PictureData;
   alt: string;
   face: PictureData;
-  /** Beats per minute shown in the hero; also drives the speed of the pulse mark. */
+  /** Beats per minute; sets the pace of the beating hearts. */
   pulse: number;
-  pulseNote: string;
   vitals: { temperature: Range | number; pulse: Range | number; breath: Range | number };
   /** What to do when a reading falls outside the range. */
   advice: string;
@@ -29,37 +27,31 @@ export const species: Species[] = [
   {
     id: 'dog',
     name: 'سگ',
-    photo: picture('photos/hero-dog'),
-    narrow: picture('photos/hero-dog-narrow'),
-    alt: 'دامپزشکی با روپوش آبی کنار سگ سیاه و قهوه‌ای روی میز معاینه نشسته و لبخند می‌زند',
+    portrait: picture('photos/portrait-dog'),
+    alt: 'سگ کورگی نارنجی و سفید نشسته و با دهان نیمه‌باز به چپ نگاه می‌کند',
     face: picture('faces/dog'),
     pulse: 120,
-    pulseNote: 'ضربه در دقیقه، سقف نبض طبیعی سگ در استراحت',
     vitals: { temperature: [37.5, 39.2], pulse: [70, 120], breath: [18, 34] },
-    advice: 'نبض سگ‌های بزرگ کندتره و سگ‌های کوچیک تندتر. مهم اینه که عدد همیشگی سگ خودتون رو بدونید.',
+    advice: 'قلب سگ‌های بزرگ آروم‌تر می‌زنه و قلب کوچولوها تندتر. مهم اینه که بدونید عدد همیشگی سگ خودتون چنده.',
   },
   {
     id: 'cat',
     name: 'گربه',
-    photo: picture('photos/hero-cat'),
-    narrow: picture('photos/hero-cat-narrow'),
-    alt: 'گربهٔ نارنجی با چشم‌های سبز کنار پرده لم داده و به دوربین نگاه می‌کند',
+    portrait: picture('photos/portrait-cat'),
+    alt: 'گربهٔ نارنجی و سفید نشسته و سرش را بالا گرفته است',
     face: picture('faces/cat'),
     pulse: 140,
-    pulseNote: 'ضربه در دقیقه، سقف نبض طبیعی گربه در استراحت',
     vitals: { temperature: [38.1, 39.2], pulse: [120, 140], breath: [16, 40] },
-    advice: 'گربه معمولاً با دهن باز نفس نمی‌کشه. اگه دیدید این کار رو می‌کنه، صبر نکنید و زنگ بزنید.',
+    advice: 'گربه معمولاً با دهن باز نفس نمی‌کشه. اگه دیدید داره این‌جوری نفس می‌کشه، صبر نکنید و زنگ بزنید.',
   },
   {
     id: 'bird',
     name: 'مرغ عشق',
-    photo: picture('photos/hero-bird'),
-    narrow: picture('photos/hero-bird-narrow'),
-    alt: 'مرغ عشق آبی با سر سفید، از نیم‌رخ',
+    portrait: picture('photos/portrait-bird'),
+    alt: 'مرغ عشق آبی با سر سفید، از روبه‌رو',
     face: picture('faces/bird'),
     pulse: 274,
-    pulseNote: 'ضربه در دقیقه، میانگین نبض مرغ عشق در استراحت',
     vitals: { temperature: 41.8, pulse: 274, breath: [60, 75] },
-    advice: 'پرنده رو برای این کارها دست نگیرید. فقط از دور نگاهش کنید و نفسش رو بشمارید.',
+    advice: 'لازم نیست پرنده رو بگیرید تو دستتون؛ می‌ترسه. از همون دور نگاهش کنید و نفسش رو بشمارید.',
   },
 ];

@@ -14,7 +14,7 @@ import { clinicSchema, JsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = {
   ...pageMetadata({ title: site.name, description: site.description, path: '/' }),
-  title: { absolute: `${site.name} | معاینه، واکسن و جراحی سگ، گربه و پرنده` },
+  title: { absolute: `${site.name} | نوبت آنلاین برای سگ، گربه و پرنده` },
 };
 
 export default function HomePage() {

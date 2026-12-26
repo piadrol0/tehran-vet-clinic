@@ -6,8 +6,8 @@ import { pageMetadata } from '@/lib/seo';
 import { picture } from '@/lib/pictures';
 
 export const metadata = pageMetadata({
-  title: 'پزشکان و متخصصان',
-  description: 'پزشکان کلینیک دامپزشکی طهران در بخش‌های داخلی، جراحی، دندان، تصویربرداری و پرنده و جونده. رزرو نوبت با همان بخشی که لازم دارید.',
+  title: 'دامپزشک‌های ما',
+  description: 'ببینید قراره رفیقتون رو دست کی بسپرید. دکتری که به کارتون می‌خوره رو پیدا کنید و برای همون بخش نوبت بگیرید.',
   path: '/doctors',
 });
 
@@ -15,8 +15,8 @@ export default function DoctorsPage() {
   return (
     <>
       <PageHead
-        title="دکترهای ما"
-        lead="هر بخش دکتر خودش رو داره. بخشی که کارتون بهش می‌خوره رو پیدا کنید و یه‌راست برای همون‌جا نوبت بگیرید."
+        title="کی قراره ببینتش؟"
+        lead="ببینید رفیقتون رو می‌دید دست کی. بخشی که به کارتون می‌خوره رو پیدا کنید و برای همون نوبت بگیرید."
         photo={{ src: picture('photos/page-doctors'), alt: 'دو دامپزشک با لبخند کنار میز معاینه و یک سگ کوچک', position: '54% 0%' }}
       >
         {doctors.map(({ id, department }) => (
@@ -35,7 +35,7 @@ export default function DoctorsPage() {
           ))}
           <li className="on-dark flex flex-col justify-center rounded-(--card) bg-azure px-6 py-10 text-white sm:px-10">
             <h2 className="title">نمی‌دونید کدوم بخش؟</h2>
-            <p className="mt-2 max-w-[26rem] text-lg text-pretty">لازم هم نیست بدونید. بنویسید چی شده، انتخاب دکترش با ما.</p>
+            <p className="mt-2 max-w-[26rem] text-lg text-pretty">اصلاً لازم نیست بدونید. فقط بنویسید چی شده؛ پیدا کردن دکترش کار ماست.</p>
             <div className="mt-6 flex flex-wrap gap-2.5">
               <ButtonLink href="/appointment" look="white">
                 نوبت بگیرید

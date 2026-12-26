@@ -9,8 +9,8 @@ import { pageMetadata } from '@/lib/seo';
 import { picture } from '@/lib/pictures';
 
 export const metadata = pageMetadata({
-  title: 'امکانات و گالری',
-  description: 'اتاق معاینه، سونوگرافی، آزمایشگاه و فضای انتظار جدا برای گربه و سگ در کلینیک دامپزشکی طهران، با عکس و توضیح هر بخش.',
+  title: 'عکس‌های کلینیک',
+  description: 'قبل از اینکه بیاید، با عکس یه چرخ تو کلینیک دامپزشکی طهران بزنید و ببینید تو هر اتاق چی کار می‌کنیم.',
   path: '/facilities',
 });
 
@@ -20,7 +20,7 @@ export default function FacilitiesPage() {
       <PageHead
         wide
         title="بیاید تو، نشونتون بدیم"
-        lead={'بهتره قبل از اینکه بیاید، بدونید حیوونتون قراره کجا بمونه و چی دور\u00a0و\u00a0برشه.'}
+        lead="آدم راحت‌تر میاد وقتی بدونه قراره کجا بره. یه نگاه به اتاق‌ها بندازید."
         photo={{ src: picture('photos/page-facilities'), alt: 'سالن انتظار روشن و سفید با صندلی‌های سرمه‌ای و میز چوبی', position: '50% 62%' }}
       />
 
@@ -31,7 +31,7 @@ export default function FacilitiesPage() {
               <h2 id="gallery-title" className="title">
                 اتاق به اتاق
               </h2>
-              <p className="lead mt-1">رو هر عکس بزنید تا بزرگ ببینیدش و بخونید اون‌جا چی کار می‌کنیم.</p>
+              <p className="lead mt-1">رو هر عکس بزنید تا بزرگ بشه و بخونید اون‌جا چی کار می‌کنیم.</p>
             </div>
             <SampleTag show={site.photosAreSamples}>عکس‌ها نمونه‌ان</SampleTag>
           </div>

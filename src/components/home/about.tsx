@@ -4,7 +4,7 @@ import { Photo } from '@/components/ui/photo';
 import { Steps } from '@/components/steps';
 import { picture } from '@/lib/pictures';
 
-const promises = ['هرچی ببینیم، نشونتون می‌دیم', 'قبل از هر کاری می‌گیم چقدر می‌شه', 'تا شما نگید باشه، دست به کار نمی‌شیم'];
+const promises = ['هرچی ببینیم، به زبون ساده براتون می‌گیم', 'هرچی تو دلتونه بپرسید، حتی اینکه چقدر می‌شه', 'تا شما نگید باشه، کاری نمی‌کنیم'];
 
 /** How we go about it, in our own words, then what the first visit looks like. */
 export const About = () => (
@@ -15,7 +15,7 @@ export const About = () => (
           اول یه کم نازش می‌کنیم
         </h2>
         <p className="lead mt-4">
-          حیوونی که ترسیده باشه رو نمی‌شه درست معاینه کرد. واسه همین عجله نداریم؛ می‌ذاریم اتاق رو بو کنه، خودش بیاد جلو، بعد شروع می‌کنیم.
+          بیشترشون یه کم از دامپزشکی می‌ترسن؛ بوی تازه، آدم‌های تازه، میز سرد. واسه همین اول می‌ذاریم اتاق رو بو بکشه و باهامون آشنا بشه. وقتی خیالش راحت شد، می‌ریم سراغ معاینه.
         </p>
         <CheckList items={promises} className="mt-6 space-y-3 text-lg font-medium" />
         <MoreLink href="/about" className="mt-5">

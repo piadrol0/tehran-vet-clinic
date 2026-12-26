@@ -6,8 +6,8 @@ import { picture } from '@/lib/pictures';
 import { faqSchema, JsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'پرسش‌های پرتکرار',
-  description: 'نوبت و هزینه، آمادگی پیش از مراجعه، واکسن، پرنده و جونده و فوریت‌ها؛ جواب کوتاه پرسش‌های پرتکرار در کلینیک دامپزشکی طهران.',
+  title: 'سؤال‌های پرتکرار',
+  description: 'دفعهٔ اول چی بیارم؟ واکسنش از کِی شروع می‌شه؟ از کجا بفهمم اورژانسیه؟ جواب کوتاه و ساده، از کلینیک دامپزشکی طهران.',
   path: '/faq',
 });
 

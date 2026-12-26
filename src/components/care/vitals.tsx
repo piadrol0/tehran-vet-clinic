@@ -10,9 +10,9 @@ import { rangeFa } from '@/lib/fa';
 type Reading = Species['vitals']['pulse'];
 
 const gauges: { key: keyof Species['vitals']; label: string; unit: string; scale: [number, number]; how: string }[] = [
-  { key: 'temperature', label: 'دما', unit: 'درجه', scale: [36, 43], how: 'با تب‌سنج دیجیتال از مقعد، با یه کم ژل. اگه نذاشت، ولش کنید؛ خودمون می‌گیریم.' },
-  { key: 'pulse', label: 'نبض', unit: 'بار در دقیقه', scale: [40, 300], how: 'دو تا انگشت بذارید داخل رونش، ۳۰ ثانیه بشمارید و دو برابرش کنید.' },
-  { key: 'breath', label: 'نفس', unit: 'بار در دقیقه', scale: [0, 85], how: 'وقتی خوابه بشمارید سینه‌ش تو ۱۵ ثانیه چند بار بالا میاد. ضرب‌در چهار، تموم.' },
+  { key: 'temperature', label: 'دما', unit: 'درجه', scale: [36, 43], how: 'تب‌سنج دیجیتال رو با یه کم ژل چرب کنید و آروم از مقعد بگیرید. اگه نذاشت، اصرار نکنید؛ بسپاریدش به ما.' },
+  { key: 'pulse', label: 'نبض', unit: 'بار در دقیقه', scale: [40, 300], how: 'دو تا انگشتتون رو بذارید قسمت داخلی رونش، ۳۰ ثانیه بشمارید و ضرب‌در دو کنید.' },
+  { key: 'breath', label: 'نفس', unit: 'بار در دقیقه', scale: [0, 85], how: 'وقتی خوابه، بشمارید سینه‌ش تو ۱۵ ثانیه چند بار بالا میاد و ضرب‌در چهار کنید.' },
 ];
 
 const first = species[0]!.id;
@@ -79,7 +79,7 @@ export const Vitals = ({ children, counter: Counter }: Props) => (
                   {how}
                 </span>
                 <span {...part('bird')} className="mt-4 block text-ink-2">
-                  تو خونه نگیرید. دست گرفتنش بهش فشار میاره.
+                  این یکی رو تو خونه نگیرید. پرنده تو دست آدم خیلی می‌ترسه.
                 </span>
               </>
             )}

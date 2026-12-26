@@ -3,20 +3,27 @@ import { toFa, toLatinDigits } from './fa.ts';
 
 export const DAYS_AHEAD = 14;
 
+/** Roughly when it suits people. `hint` can become real times, such as «۹ تا ۱۲», once the clinic has confirmed its hours. */
 export const windows = [
-  { id: 'morning', name: 'صبح', time: '۹ تا ۱۲' },
-  { id: 'noon', name: 'ظهر', time: '۱۲ تا ۱۶' },
-  { id: 'evening', name: 'عصر', time: '۱۶ تا ۲۰' },
+  { id: 'morning', name: 'صبح', hint: 'هرچی زودتر' },
+  { id: 'noon', name: 'ظهر', hint: 'وسط روز' },
+  { id: 'evening', name: 'عصر', hint: 'بعد از کار' },
 ] as const;
 
 type WindowId = (typeof windows)[number]['id'];
 
-/** Weekdays that differ from the full day (4 Thursday, 5 Friday). Keep in step with `hours` in content/site.ts. */
-const shortDays: Record<number, readonly WindowId[]> = { 4: ['morning', 'noon'], 5: [] };
+export type ShortDays = Readonly<Record<number, readonly WindowId[]>>;
+
+/**
+ * Weekdays on which not everything can be asked for: 0 Sunday … 4 Thursday, 5 Friday, 6 Saturday. Empty, because the
+ * clinic has not confirmed its hours; until then people may ask for any day, and the call settles it.
+ * With Thursday afternoon and Friday closed this would be `{ 4: ['morning', 'noon'], 5: [] }`.
+ */
+const shortDays: ShortDays = {};
 
 const allWindows = windows.map((item) => item.id);
 
-export const openWindows = (day: Pick<Day, 'weekdayIndex'>) => shortDays[day.weekdayIndex] ?? allWindows;
+export const openWindows = (day: Pick<Day, 'weekdayIndex'>, short = shortDays): readonly WindowId[] => short[day.weekdayIndex] ?? allWindows;
 
 export const pets = { cat: 'گربه', dog: 'سگ', bird: 'پرنده', small: 'خرگوش و جونده' } as const;
 
@@ -58,27 +65,27 @@ export const steps = [
   ['owner', 'phone', 'note'],
 ] as const satisfies readonly (readonly (keyof BookingFields)[])[];
 
-export function validateBooking(fields: BookingFields, serviceSlugs: readonly string[], now = new Date()): FieldErrors {
+export function validateBooking(fields: BookingFields, serviceSlugs: readonly string[], now = new Date(), short = shortDays): FieldErrors {
   const errors: FieldErrors = {};
 
   if (!Object.hasOwn(pets, fields.pet)) errors.pet = 'اول بگید کی رو میارید';
   if (fields.petName.length > 40) errors.petName = 'یه کم کوتاه‌ترش کنید';
-  if (!serviceSlugs.includes(fields.service)) errors.service = 'بگید برای چی میاید';
+  if (!serviceSlugs.includes(fields.service)) errors.service = 'بگید برای چی میاید؛ اگه مطمئن نیستید، چکاپ رو بزنید';
 
   const day = isIsoDate(fields.day) ? upcomingDays(DAYS_AHEAD, now).find((item) => item.iso === fields.day) : undefined;
   if (!fields.day) errors.day = 'یه روز رو انتخاب کنید';
   else if (!day) errors.day = 'این روز دیگه نمی‌شه. یه روز دیگه رو بزنید';
-  else if (!openWindows(day).length) errors.day = 'این روز آنلاین نوبت نمی‌دیم. یه روز دیگه رو بزنید';
+  else if (!openWindows(day, short).length) errors.day = 'این روز نیستیم. یه روز دیگه رو بزنید';
 
   const slot = windows.find((item) => item.id === fields.window);
   if (!slot) errors.window = 'یکی از این سه تا رو بزنید';
-  else if (day && openWindows(day).length && !openWindows(day).includes(slot.id)) errors.window = `${day.weekday} ${slot.name} تعطیله. یه وقت دیگه رو بزنید`;
+  else if (day && openWindows(day, short).length && !openWindows(day, short).includes(slot.id)) errors.window = `${day.weekday} ${slot.name} نیستیم. یه وقت دیگه رو بزنید`;
 
   const owner = fields.owner.trim();
   if (owner.length < 2) errors.owner = 'اسمتون رو بنویسید';
   else if (owner.length > 60) errors.owner = 'یه کم کوتاه‌ترش کنید';
 
-  if (!fields.phone.trim()) errors.phone = 'شماره‌تون رو بنویسید که بتونیم زنگ بزنیم';
+  if (!fields.phone.trim()) errors.phone = 'شماره‌تون رو بنویسید که بتونیم بهتون زنگ بزنیم';
   else if (!normalizePhone(fields.phone)) errors.phone = 'شماره باید ۱۱ رقم باشه و با ۰۹ شروع بشه';
 
   if (fields.note.length > 600) errors.note = 'یه کم کوتاه‌ترش کنید، تا ۶۰۰ حرف جا داره';
@@ -94,7 +101,7 @@ export function bookingText(fields: BookingFields, serviceTitle: string) {
     'سلام، یه نوبت می‌خواستم.',
     `حیوون: ${pet}${fields.petName.trim() ? `، ${fields.petName.trim()}` : ''}`,
     `برای: ${serviceTitle}`,
-    `کِی: ${dayLabel(fields.day)}، ${slot?.name} (${slot?.time})`,
+    `کِی: ${dayLabel(fields.day)}، ${slot?.name}`,
     `اسم: ${fields.owner.trim()}`,
     `موبایل: ${toFa(normalizePhone(fields.phone) ?? fields.phone)}`,
     fields.note.trim() && `توضیح: ${fields.note.trim()}`,

@@ -5,18 +5,20 @@ import { Link } from '@/components/ui/link';
 import { LogoMark } from '@/components/ui/logo';
 import { MoreLink } from '@/components/ui/more-link';
 import { Photo } from '@/components/ui/photo';
+import { SampleTag } from '@/components/ui/sample-tag';
 import { serviceBySlug, serviceName, services } from '@/content/services';
+import { site } from '@/content/site';
 import { only } from '@/lib/choices';
 
 /** What people say at the desk, and what we answer. Each one belongs to a department. */
 const reasons: { slug: string; said: string; answer: string; urgent?: boolean }[] = [
-  { slug: 'vaccination', said: 'وقت واکسنشه', answer: 'خوبه که یادتون بود. دفترچه‌ش رو بیارید، حتی اگه ناقصه؛ نوبت بعدی رو هم همون‌جا براتون می‌نویسیم.' },
-  { slug: 'checkup', said: 'غذا نمی‌خوره', answer: 'خیلی چیزها می‌تونه باشه، با یه معاینهٔ کامل شروع می‌کنیم. فقط اگه خرگوشه و چند ساعته چیزی نخورده، همین الان زنگ بزنید.' },
-  { slug: 'dentistry', said: 'دهنش بو می‌ده', answer: 'معمولاً از جرم دندون یا لثه‌ست. دهنش رو نگاه می‌کنیم و می‌گیم جرم‌گیری لازم داره یا نه.' },
-  { slug: 'laboratory', said: 'خودش رو می‌خارونه', answer: 'ممکنه انگل باشه یا قارچ. یه نمونهٔ کوچیک از پوستش می‌گیریم تا حدس نزنیم.' },
-  { slug: 'imaging', said: 'داره می‌لنگه', answer: 'اول پاش رو معاینه می‌کنیم. اگه لازم بود عکس می‌گیریم و کنار خودتون نگاهش می‌کنیم.' },
-  { slug: 'surgery', said: 'می‌خوام عقیمش کنم', answer: 'سن مناسبش به نژاد و جثه‌ش بستگی داره. اول معاینه و آزمایش خون، بعد عمل.' },
-  { slug: 'urgent-care', said: 'حالش خیلی بده', answer: 'معطل نکنید، اول زنگ بزنید. همون پشت تلفن می‌گیم تو راه چی کار کنید.', urgent: true },
+  { slug: 'vaccination', said: 'وقت واکسنشه', answer: 'چه خوب که حواستون بود. دفترچهٔ واکسنش رو بیارید؛ اگه ناقصه یا گم شده هم عیبی نداره، با هم مرتبش می‌کنیم.' },
+  { slug: 'checkup', said: 'غذا نمی‌خوره', answer: 'دلیلش می‌تونه خیلی ساده باشه، می‌تونه هم نباشه. بیاریدش ببینیمش. فقط اگه خرگوشه و چند ساعته لب به غذا نزده، صبر نکنید و همین الان زنگ بزنید.' },
+  { slug: 'dentistry', said: 'دهنش بو می‌ده', answer: 'بیشتر وقت‌ها کارِ جرم دندون یا لثه‌ست. یه نگاه به دهنش می‌ندازیم و می‌گیم جرم‌گیری می‌خواد یا نه.' },
+  { slug: 'laboratory', said: 'خودش رو می‌خارونه', answer: 'از کک و حساسیت گرفته تا قارچ، خیلی چیزها می‌تونه باشه. گاهی یه نمونهٔ کوچیک از پوستش جواب رو معلوم می‌کنه.' },
+  { slug: 'imaging', said: 'داره می‌لنگه', answer: 'تا ببینیمش، نذارید بپره یا از پله بالا بره. اول پاش رو معاینه می‌کنیم و اگه لازم باشه ازش عکس می‌گیریم.' },
+  { slug: 'surgery', said: 'می‌خوام عقیمش کنم', answer: 'کِی انجام بشه بهتره؟ بستگی به گونه، نژاد و جثه‌ش داره. بیاریدش معاینه‌ش کنیم و با هم یه وقت خوب براش پیدا کنیم.' },
+  { slug: 'urgent-care', said: 'حالش خیلی بده', answer: 'معطل نکنید، همین الان زنگ بزنید. بگید چی شده تا بگیم تو راه چی کار کنید.', urgent: true },
 ];
 
 const first = reasons[0]!.slug;
@@ -28,7 +30,7 @@ export const Services = () => (
         <h2 id="services-title" className="title">
           خب، چی شده؟
         </h2>
-        <p className="lead mx-auto mt-2 max-w-[44rem] text-balance">لازم نیست بدونید کارتون به کدوم بخش می‌خوره. بگید چی شده، بقیه‌ش با ما.</p>
+        <p className="lead mx-auto mt-2 max-w-[44rem] text-balance">لازم نیست اسمش رو بدونید یا بدونید کارتون به کدوم بخش می‌خوره. همون‌جوری که به یه دوست می‌گید، به ما هم بگید.</p>
       </div>
 
       <fieldset className="mt-6">
@@ -48,19 +50,22 @@ export const Services = () => (
           <LogoMark className="h-6 w-auto" />
         </span>
         <div className="min-w-0 grow">
-          {reasons.map(({ slug, answer, urgent }) => (
-            <div key={slug} {...only(slug, first)} className="bubble pop px-5 py-4 sm:px-6 sm:py-5">
-              <p className="text-lg">{answer}</p>
-              <p className="mt-1 flex flex-wrap gap-x-6">
-                {urgent ? (
-                  <MoreLink href="/contact">شمارهٔ کلینیک</MoreLink>
-                ) : (
-                  <MoreLink href={`/appointment?service=${slug}` as '/appointment'}>نوبت بگیرید</MoreLink>
-                )}
-                <MoreLink href={`/services/${slug}`}>{serviceName(serviceBySlug(slug)!)}</MoreLink>
-              </p>
-            </div>
-          ))}
+          {reasons.map(({ slug, answer, urgent }) => {
+            const service = serviceBySlug(slug)!;
+            return (
+              <div key={slug} {...only(slug, first)} className="bubble pop px-5 py-4 sm:px-6 sm:py-5">
+                <p className="text-lg">{answer}</p>
+                <p className="mt-1 flex flex-wrap gap-x-6">
+                  {urgent ? (
+                    <MoreLink href="/contact">شمارهٔ کلینیک</MoreLink>
+                  ) : (
+                    <MoreLink href={`/appointment?service=${slug}` as '/appointment'}>{service.book}</MoreLink>
+                  )}
+                  <MoreLink href={`/services/${slug}`}>بیشتر دربارهٔ {serviceName(service)}</MoreLink>
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -81,6 +86,9 @@ export const Services = () => (
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-center empty:hidden">
+        <SampleTag show={site.servicesAreSamples}>لیست خدمات نمونه‌ست</SampleTag>
+      </p>
     </Choices>
   </section>
 );

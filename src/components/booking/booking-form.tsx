@@ -32,7 +32,7 @@ import { toFa } from '@/lib/fa';
 import { BookingResult, type FinalStatus } from './booking-result';
 import { FieldError, RadioTile, TextField } from './fields';
 
-const stepNames = ['حیوونتون', 'روز و ساعت', 'اسم و شماره'];
+const stepNames = ['کی میاد', 'چه روزی', 'شماره‌تون'];
 
 export type BookingFormProps = {
   services: { slug: string; name: string }[];
@@ -218,7 +218,7 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
             <FieldError id="booking-pet-error">{errors.pet}</FieldError>
           </fieldset>
 
-          <TextField label={'اسمش چیه؟ (اگه\u00a0خواستید)'} autoComplete="off" maxLength={40} className="sm:max-w-[20rem]" {...bind('petName')} />
+          <TextField label={'اسمش چیه؟ (اگه\u00a0دوست\u00a0داشتید)'} autoComplete="off" maxLength={40} className="sm:max-w-[20rem]" {...bind('petName')} />
 
           <fieldset aria-describedby={errors.service ? 'booking-service-error' : undefined}>
             <legend className="subtitle mb-3.5">برای چی میاید؟</legend>
@@ -260,7 +260,7 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
                   >
                     <span className="text-xs">{day.weekday}</span>
                     <span className="my-1 text-[1.75rem] leading-tight font-extrabold">{day.day}</span>
-                    <span className="text-xs">{closed ? 'تعطیل' : day.month}</span>
+                    <span className="text-xs">{closed ? 'نیستیم' : day.month}</span>
                   </RadioTile>
                 );
               })}
@@ -269,7 +269,7 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
           </fieldset>
 
           <fieldset aria-describedby={errors.window ? 'booking-window-error' : undefined}>
-            <legend className="subtitle mb-3.5">صبح، ظهر یا عصر؟</legend>
+            <legend className="subtitle mb-3.5">چه موقع روز راحت‌ترید؟</legend>
             <div className="grid grid-cols-3 gap-2.5">
               {windows.map((item) => (
                 <RadioTile
@@ -282,7 +282,7 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
                   className="flex flex-col items-center px-2 py-4 text-center"
                 >
                   <span className="text-lg">{item.name}</span>
-                  <span className="text-xs">{item.time}</span>
+                  <span className="text-xs">{item.hint}</span>
                 </RadioTile>
               ))}
             </div>
@@ -304,7 +304,7 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
             <TextField label="اسم شما" autoComplete="name" maxLength={60} {...bind('owner')} />
             <TextField label="شمارهٔ موبایل" type="tel" inputMode="tel" autoComplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" dir="ltr" className="text-right" {...bind('phone')} />
           </div>
-          <TextField label={'چیزی هست که بهتره از قبل بدونیم؟ (اگه\u00a0خواستید)'} multiline maxLength={600} {...bind('note')} />
+          <TextField label={'چیزی هست که بهتره از قبل بدونیم؟ (اگه\u00a0دوست\u00a0داشتید)'} placeholder="مثلاً از دیشب غذا نخورده، یا از غریبه‌ها می‌ترسه." multiline maxLength={600} {...bind('note')} />
           <div aria-hidden="true" className="absolute -left-[999rem]">
             <label>
               وب‌سایت
@@ -331,7 +331,7 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
             </Button>
           )}
           <p className="basis-full pt-1 text-sm text-ink-3 sm:basis-auto sm:ps-3 sm:pt-0">
-            {step === 2 ? 'شماره‌تون فقط برای هماهنگی همین نوبته.' : 'ساعت دقیقش رو تلفنی با هم هماهنگ می‌کنیم.'}
+            {step === 2 ? 'شماره‌تون رو فقط برای همین نوبت می‌خوایم.' : 'ساعت دقیقش رو پشت تلفن با هم جور می‌کنیم.'}
           </p>
         </div>
       </div>

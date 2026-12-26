@@ -1,24 +1,52 @@
 {
   "faces/bird": {
-    "src": "/img/faces-bird-41478944",
+    "src": "/img/faces-bird-bcc316cd",
     "width": 320,
     "height": 320,
     "widths": [96, 128, 192],
-    "tint": "#666c70,#8a949d,#8d9ba3"
+    "tint": "#6e7372,#787e82,#607f8b"
   },
   "faces/cat": {
-    "src": "/img/faces-cat-36e59ee7",
+    "src": "/img/faces-cat-667017bb",
     "width": 320,
     "height": 320,
     "widths": [96, 128, 192],
-    "tint": "#79716e,#b4a194,#baa49a"
+    "tint": "#af7f43,#b79575,#ab977c"
+  },
+  "faces/doctor-birds": {
+    "src": "/img/faces-doctor-birds-3f87fb10",
+    "width": 320,
+    "height": 320,
+    "widths": [96, 128, 192],
+    "tint": "#dce2e9,#bbb5b7,#ccd9e4"
+  },
+  "faces/doctor-dental": {
+    "src": "/img/faces-doctor-dental-d2b123d2",
+    "width": 320,
+    "height": 320,
+    "widths": [96, 128, 192],
+    "tint": "#c3aba0,#bd9a8a,#beaeac"
+  },
+  "faces/doctor-imaging": {
+    "src": "/img/faces-doctor-imaging-6c568154",
+    "width": 320,
+    "height": 320,
+    "widths": [96, 128, 192],
+    "tint": "#747679,#938a88,#8b8d8f"
+  },
+  "faces/doctor-internal": {
+    "src": "/img/faces-doctor-internal-befdc113",
+    "width": 320,
+    "height": 320,
+    "widths": [96, 128, 192],
+    "tint": "#5d6269,#73777b,#7c8792"
   },
   "faces/dog": {
-    "src": "/img/faces-dog-aea20102",
+    "src": "/img/faces-dog-5e905bf3",
     "width": 320,
     "height": 320,
     "widths": [96, 128, 192],
-    "tint": "#a9907b,#97775c,#b79b7e"
+    "tint": "#e2c8ab,#caa377,#d6bba2"
   },
   "faces/small": {
     "src": "/img/faces-small-daf035db",
@@ -90,6 +118,18 @@
     "widths": [360, 540, 720, 960, 1280, 1600],
     "tint": "#9b9ba6,#706d74,#635d61"
   },
+  "photos/bird-flight": {
+    "src": "/img/photos-bird-flight-89f76c48",
+    "width": 1600,
+    "height": 286,
+    "widths": [360, 540, 720, 960, 1280, 1600]
+  },
+  "photos/bird-sitting": {
+    "src": "/img/photos-bird-sitting-c83d074e",
+    "width": 360,
+    "height": 261,
+    "widths": [360]
+  },
   "photos/booking": {
     "src": "/img/photos-booking-83906878",
     "width": 1600,
@@ -138,6 +178,13 @@
     "height": 1501,
     "widths": [360, 540, 720, 960, 1200],
     "tint": "#4b6a7d,#98b0c2,#adc0d3"
+  },
+  "photos/first-visit": {
+    "src": "/img/photos-first-visit-4aa9502e",
+    "width": 400,
+    "height": 645,
+    "widths": [360, 400],
+    "tint": "#9fa5a7,#6f828e,#80878c"
   },
   "photos/gallery-exam-room": {
     "src": "/img/photos-gallery-exam-room-dbdc7f1f",
@@ -209,48 +256,6 @@
     "widths": [360, 540, 720, 960, 1280, 1400],
     "tint": "#88a6a9,#6e8990,#4b646c"
   },
-  "photos/hero-bird-narrow": {
-    "src": "/img/photos-hero-bird-narrow-3473b03b",
-    "width": 1200,
-    "height": 1259,
-    "widths": [360, 540, 720, 960, 1200],
-    "tint": "#adb3b9,#9ba7af,#8396a9"
-  },
-  "photos/hero-bird": {
-    "src": "/img/photos-hero-bird-ad3742c8",
-    "width": 2400,
-    "height": 1601,
-    "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
-    "tint": "#aeb4ba,#9ea7b0,#92abb6"
-  },
-  "photos/hero-cat-narrow": {
-    "src": "/img/photos-hero-cat-narrow-c0a062a6",
-    "width": 1200,
-    "height": 1132,
-    "widths": [360, 540, 720, 960, 1200],
-    "tint": "#747372,#91867e,#8c6f5a"
-  },
-  "photos/hero-cat": {
-    "src": "/img/photos-hero-cat-8bcdf9b6",
-    "width": 2400,
-    "height": 1470,
-    "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
-    "tint": "#7c8082,#8d8986,#806f64"
-  },
-  "photos/hero-dog-narrow": {
-    "src": "/img/photos-hero-dog-narrow-edfd745d",
-    "width": 1200,
-    "height": 1127,
-    "widths": [360, 540, 720, 960, 1200],
-    "tint": "#98a5ab,#8297a4,#788690"
-  },
-  "photos/hero-dog": {
-    "src": "/img/photos-hero-dog-02ad0a3a",
-    "width": 2400,
-    "height": 1600,
-    "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
-    "tint": "#9baab0,#8da1ac,#7a8790"
-  },
   "photos/page-about": {
     "src": "/img/photos-page-about-04bfed60",
     "width": 1600,
@@ -299,6 +304,24 @@
     "height": 1504,
     "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
     "tint": "#9da8ae,#92a0ab,#748a95"
+  },
+  "photos/portrait-bird": {
+    "src": "/img/photos-portrait-bird-903f4924",
+    "width": 1800,
+    "height": 1800,
+    "widths": [360, 540, 720, 960, 1280, 1600, 1800]
+  },
+  "photos/portrait-cat": {
+    "src": "/img/photos-portrait-cat-a498833a",
+    "width": 1800,
+    "height": 1800,
+    "widths": [360, 540, 720, 960, 1280, 1600, 1800]
+  },
+  "photos/portrait-dog": {
+    "src": "/img/photos-portrait-dog-91ad521f",
+    "width": 1800,
+    "height": 1800,
+    "widths": [360, 540, 720, 960, 1280, 1600, 1800]
   },
   "photos/service-birds-and-small-pets": {
     "src": "/img/photos-service-birds-and-small-pets-66fd0db3",

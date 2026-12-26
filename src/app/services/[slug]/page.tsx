@@ -8,6 +8,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import * as icons from '@/components/ui/icons';
 import { Link } from '@/components/ui/link';
+import { SampleTag } from '@/components/ui/sample-tag';
 import { articleBySlug } from '@/content/articles';
 import { doctorByService } from '@/content/doctors';
 import { serviceBySlug, serviceName, services } from '@/content/services';
@@ -29,7 +30,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
   const service = serviceBySlug((await params).slug);
   if (!service) notFound();
 
-  const { slug, lead, photo, photoAlt, position, includes, prepare, callUs, urgent } = service;
+  const { slug, lead, book, photo, photoAlt, position, includes, prepare, callUs, urgent } = service;
   const name = serviceName(service);
   const doctor = doctorByService(slug);
   const article = articleBySlug(service.article);
@@ -38,20 +39,20 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
 
   return (
     <>
-      <JsonLd data={serviceSchema(service)} />
+      {!site.servicesAreSamples && <JsonLd data={serviceSchema(service)} />}
       <JsonLd data={breadcrumbSchema(trail, { label: name, path: `/services/${slug}` })} />
 
       <PageHead title={name} lead={lead} trail={trail} photo={{ src: photo, alt: photoAlt, position }}>
         {urgent ? (
           <>
-            <ButtonLink href={site.phone.href}>همین الان زنگ بزنید</ButtonLink>
+            <ButtonLink href={site.phone.href}>{book}</ButtonLink>
             <ButtonLink href="/contact" look="white">
               شماره و آدرس
             </ButtonLink>
           </>
         ) : (
           <>
-            <ButtonLink href={booking}>نوبت بگیرید</ButtonLink>
+            <ButtonLink href={booking}>{book}</ButtonLink>
             <ButtonLink href="/contact" look="white">
               شماره و آدرس
             </ButtonLink>
@@ -61,9 +62,12 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
 
       <div className="panel">
         <section aria-labelledby="includes-title" className="wrap py-(--section)">
-          <h2 id="includes-title" className="title">
-            چی کار می‌کنیم؟
-          </h2>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <h2 id="includes-title" className="title">
+              چی کار می‌کنیم؟
+            </h2>
+            <SampleTag show={site.servicesAreSamples}>لیست خدمات نمونه‌ست</SampleTag>
+          </div>
           <dl className="mt-[clamp(1.5rem,2.8vw,2.75rem)] grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
             {includes.map(({ title, text }) => (
               <div key={title} className="relative ps-[2.625rem] sm:ps-0">
@@ -88,7 +92,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
               <h2 id="prepare-title" className="subtitle text-2xl!">
                 {urgent ? 'تا برسید' : 'قبل از اومدن'}
               </h2>
-              {!urgent && <p className="text-ink-2">هر کدوم رو آماده کردید، تیک بزنید.</p>}
+              {!urgent && <p className="text-ink-2">هر کدوم آماده شد، تیکش رو بزنید.</p>}
               {urgent ? (
                 <ul className="dots mt-4 space-y-3 text-lg">
                   {prepare.map((item) => (
@@ -111,7 +115,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
 
             <section aria-labelledby="call-title" className="rounded-(--card) bg-peach p-5 text-[#5c2a19] sm:p-8">
               <h2 id="call-title" className="subtitle text-2xl!">
-                {urgent ? 'این‌ها صبر نمی‌کنه' : 'این‌ها رو دیدید؟ منتظر نوبت نمونید'}
+                {urgent ? 'برای این‌ها صبر نکنید' : 'این‌ها رو دیدید؟ منتظر نوبت نمونید'}
               </h2>
               <ul className="mt-4 space-y-3">
                 {callUs.map((item) => (
@@ -123,7 +127,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
               </ul>
               <a href={site.phone.href} className="btn btn-white btn-sm mt-6">
                 <Icon shape={icons.phone} size={18} />
-                زنگ بزنید
+                همین الان زنگ بزنید
               </a>
             </section>
           </div>

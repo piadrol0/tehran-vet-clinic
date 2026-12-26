@@ -57,8 +57,7 @@ export default async function ArticlePage({ params }: PageProps<'/care/[slug]'>)
               </h2>
               <CheckList items={article.summary} className="mt-4 space-y-3" />
               <p className="mt-5 border-t border-ink/10 pt-4 text-sm text-ink-2">
-                خوندن کاملش {toFa(article.minutes)} دقیقه وقت می‌بره. آخرین بار <span className="whitespace-nowrap">{dateLabel(article.checked)}</span> با منبع‌ها
-                چکش کردیم.
+                کاملش رو {toFa(article.minutes)} دقیقه‌ای می‌خونید. آخرین بار <span className="whitespace-nowrap">{dateLabel(article.checked)}</span> با منبع‌ها چکش کردیم.
               </p>
             </aside>
 
@@ -88,7 +87,7 @@ export default async function ArticlePage({ params }: PageProps<'/care/[slug]'>)
                 <div className="mt-1">
                   <SourceList sources={article.sources} />
                 </div>
-                <p className="mt-3 text-sm text-ink-2">این‌ها جای معاینه رو نمی‌گیره. اگه حالش نگرانتون کرده، زنگ بزنید.</p>
+                <p className="mt-3 text-sm text-ink-2">خوندن این‌ها جای معاینه رو نمی‌گیره. اگه حالش نگرانتون کرده، زنگ بزنید.</p>
               </div>
             </div>
           </div>
@@ -96,7 +95,7 @@ export default async function ArticlePage({ params }: PageProps<'/care/[slug]'>)
           <section aria-labelledby="more-title" className="wrap pb-(--section)">
             <div className="head">
               <h2 id="more-title" className="title">
-                اینا رو هم بخونید
+                این‌ها رو هم بخونید
               </h2>
               <MoreLink href="/care">همهٔ خوندنی‌ها</MoreLink>
             </div>

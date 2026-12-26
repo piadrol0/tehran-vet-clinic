@@ -41,7 +41,7 @@ export async function requestAppointment(input: BookingFields & { website: strin
         petLabel: pets[fields.pet as keyof typeof pets],
         serviceLabel: service.fullName,
         dayLabel: dayLabel(fields.day),
-        windowLabel: windows.find((item) => item.id === fields.window)?.time,
+        windowLabel: windows.find((item) => item.id === fields.window)?.name,
         text: bookingText(fields, serviceName(service)),
         receivedAt: new Date().toISOString(),
       }),

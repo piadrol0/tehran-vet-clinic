@@ -39,6 +39,24 @@
     margin-inline: auto;
   }
 
+  /* Under the mouse the button lifts a little. Turning lighter would make its white label harder to read. */
+  :is(main, footer) .btn-primary:hover {
+    background-position: right center;
+    box-shadow: var(--shadow-blue);
+  }
+
+  /* On the narrowest phones a long label takes a second line instead of pushing the page wide. */
+  @media (max-width: 22.49rem) {
+    main .btn {
+      gap: 0.75rem;
+      padding-inline-start: 1.25rem;
+      font-size: 1rem;
+      text-align: start;
+      text-wrap: balance;
+      white-space: normal;
+    }
+  }
+
   /* A coloured block inside the paper panel. It reaches further out than the text above and below it. */
   .block-card {
     --out: calc(var(--pad) - 0.625rem);
@@ -379,16 +397,25 @@
     text-decoration-color: rgb(58 91 109 / 0.5);
   }
 
-  /* ------------------------------------------------------ opening scene */
+  /* ------------------------------------------------------ opening scene
+
+     The chosen animal sits on misty ground with the name of the clinic behind it, and looks at what lies in front:
+     a white card with a raised tab that asks who is coming, and two panes of frosted glass beside it. */
 
   .hero {
+    --edge: 0.625rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: var(--header);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--edge);
+    padding: var(--header) var(--edge) var(--edge);
+    background:
+      radial-gradient(72% 34% at 50% 58%, rgb(233 248 254 / 0.95), rgb(233 248 254 / 0.6) 46%, rgb(233 248 254 / 0)),
+      linear-gradient(180deg, var(--color-mist) var(--header), #b9d3de 60%, #a5c4d2);
   }
 
   .hero-words {
-    padding: 0.25rem var(--pad) 0;
+    grid-column: 1 / -1;
+    padding: 0.25rem calc(var(--pad) - var(--edge)) 0;
   }
 
   .hero-title {
@@ -402,7 +429,9 @@
   }
 
   .hero-words > .lead {
+    max-width: 30rem;
     margin-top: 0.5rem;
+    text-wrap: balance;
   }
 
   @media (max-width: 39.99rem) {
@@ -412,175 +441,776 @@
     }
   }
 
-  .hero-photo {
+  /* The name and the animal. On wide screens they fill the whole stage and everything else lies on top. */
+  .hero-scene {
     position: relative;
-    margin: 1.25rem 0.625rem 0;
+    z-index: -1;
+    grid-column: 1 / -1;
+    height: clamp(12rem, 53vw, 30rem);
+    margin-inline: calc(-1 * var(--edge));
+    pointer-events: none;
   }
 
-  .hero-frame {
-    position: relative;
-    isolation: isolate;
-    aspect-ratio: 1.12;
-    overflow: clip;
-    border-radius: calc(var(--radius-stage) - 0.625rem);
-    background: #9fb4c2;
+  .hero-name {
+    --word-ink: linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.46) 46%, rgb(255 255 255 / 0) 96%);
+    position: absolute;
+    top: 0.75rem;
+    left: 50%;
+    width: 94%;
+    transform: translateX(-50%);
   }
 
-  .hero-frame > picture > img {
+  .hero-animal {
+    position: absolute;
+    bottom: -5rem;
+    left: 50%;
+    height: calc(100% + 5rem);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(#000 60%, transparent 95%);
+    mask-image: linear-gradient(#000 60%, transparent 95%);
+  }
+
+  /* One sinks away while the next one comes up in its place. */
+  .hero-animal img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 50% 26%;
+    transition:
+      opacity 520ms var(--ease-settle),
+      transform 900ms var(--ease-settle),
+      display 520ms allow-discrete;
   }
 
+  .hero-animal img[hidden] {
+    opacity: 0;
+    transform: translateY(6%);
+  }
 
-  .hero-card {
+  @starting-style {
+    [data-chosen] .hero-animal img {
+      opacity: 0;
+      transform: translateY(6%);
+    }
+  }
+
+  /* Who is coming? */
+  .hero-who {
+    --rise: 2.75rem;
     position: relative;
     z-index: 2;
-    margin: -1.75rem 0.625rem 0.625rem;
-    padding: 1.125rem;
-    border-radius: calc(var(--radius-stage) - 0.625rem);
+    grid-area: 3 / 1 / 4 / -1;
+    /* The corner cut out of the card would still catch fingers meant for what shows through it. */
+    pointer-events: none;
   }
 
-  /* A phone whose browser keeps its bars open: the question under the photograph still shows, and the dog's nose too. */
-  @media (max-width: 39.99rem) and (max-height: 44rem) {
-    .hero-frame {
-      aspect-ratio: 1.27;
+  .hero-card {
+    filter: drop-shadow(0 1rem 1.5rem rgb(var(--shade) / 0.2));
+  }
+
+  /* White paper with a raised tab at its start. The outline is a mask, and the tab keeps its shape at every width. */
+  .folder {
+    --tab: 4.25rem;
+    --curve: 4rem;
+    --r: 1.75rem;
+    --slope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 88' preserveAspectRatio='none'%3E%3Cpath d='M90 0C66 0 50 13 45 35L41 53C36 75 22 88 0 88H90Z'/%3E%3C/svg%3E");
+    /* Straight layers run past the box on purpose: the box draws the edge, so no layer can round to its own pixel. */
+    --outline:
+      linear-gradient(#000 0 0) right -4px top -4px / calc(var(--tab) + 5px) calc(var(--rise) + 5px) no-repeat,
+      var(--slope) right var(--tab) top 0 / var(--curve) calc(var(--rise) + 0.5px) no-repeat,
+      radial-gradient(circle at 100% 100%, #000 calc(var(--r) - 0.5px), transparent calc(var(--r) + 0.5px)) left 0 top var(--rise) /
+        var(--r) var(--r) no-repeat,
+      linear-gradient(#000 0 0) right -4px top var(--rise) / calc(100% - var(--r) + 5px) calc(var(--r) + 1px) no-repeat,
+      linear-gradient(#000 0 0) left -4px bottom -4px / calc(100% + 8px) calc(100% - var(--rise) - var(--r) + 4.5px) no-repeat;
+    position: relative;
+    padding: calc(var(--rise) + 1.625rem) 1.125rem 0.75rem;
+    border-radius: var(--r) var(--r) 0 0;
+    background: #fff;
+    -webkit-mask: var(--outline);
+    mask: var(--outline);
+  }
+
+  .folder > *,
+  .hero-actions > * {
+    pointer-events: auto;
+  }
+
+  .hero-face {
+    position: absolute;
+    top: 0.5rem;
+    inset-inline-start: 1rem;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .hero-face img {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    transition:
+      opacity 300ms var(--ease-settle),
+      transform 620ms var(--spring),
+      display 300ms allow-discrete;
+  }
+
+  .hero-face img[hidden] {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  @starting-style {
+    [data-chosen] .hero-face img {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  .hero-who .seg {
+    margin-top: 0.625rem;
+  }
+
+  .hero-who .seg > label {
+    min-height: 3rem;
+  }
+
+  .hero-bring {
+    min-height: 4.5rem;
+    padding-block: 0.625rem;
+    color: var(--color-ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 34.25rem) and (max-width: 47.99rem) {
+    .hero-bring {
+      min-height: 3rem;
+    }
+  }
+
+  .hero-go {
+    position: absolute;
+    top: calc(var(--rise) + 0.625rem);
+    left: 0.625rem;
+    border-radius: 999px;
+  }
+
+  /* A small bird comes in past the big name, turns and sits down on the white card. On phones it takes the tab and faces
+     left; on wider screens the whole flight is mirrored and ends on the edge beside the tab. */
+  .hero-bird {
+    --bird: 4rem;
+    --from: -92vw;
+    --turn: 3vw;
+    --height: -45vw;
+    --flight: 2300ms;
+    position: absolute;
+    top: calc(var(--bird) * -0.628);
+    right: 1.125rem;
+    width: var(--bird);
+    pointer-events: none;
+    transition:
+      opacity 240ms var(--ease-settle),
+      translate 420ms var(--ease-settle),
+      display 240ms allow-discrete;
+  }
+
+  .hero-bird:not([data-bird]),
+  [data-bird='sits'] > .bird-path {
+    display: none;
+  }
+
+  .hero-bird[hidden] {
+    opacity: 0;
+    translate: 0 -2rem;
+  }
+
+  .bird-sitting {
+    width: 100%;
+    height: auto;
+  }
+
+  .bird-path {
+    position: absolute;
+    top: calc(var(--bird) * -0.275);
+    left: calc(var(--bird) * -0.397);
+    width: calc(var(--bird) * 1.75);
+  }
+
+  .bird-view {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 320 / 286;
+  }
+
+  /* Five moments of a wingbeat side by side, the first one on the left. */
+  .bird-wings {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 500%;
+    max-width: none;
+    height: 100%;
+  }
+
+  [data-bird='flies'] > .bird-path {
+    animation: bird-across var(--flight) 300ms both;
+  }
+
+  [data-bird='flies'] .bird-view {
+    animation:
+      bird-down var(--flight) 300ms both,
+      bird-banks var(--flight) 300ms ease-in-out both,
+      bird-nears var(--flight) 300ms ease-in-out both;
+  }
+
+  [data-bird='flies'] .bird-wings {
+    animation: bird-beats 1184ms 300ms steps(5, jump-none) 2;
+  }
+
+  [data-bird='flies'] > picture > .bird-sitting {
+    animation: bird-lands 460ms calc(var(--flight) + 220ms) both;
+  }
+
+  @media (min-width: 48rem) {
+    .hero-bird {
+      --bird: 6.25rem;
+      --from: -84vw;
+      --turn: 26vw;
+      --height: -25rem;
+      top: calc(var(--rise) - var(--bird) * 0.628);
+      right: auto;
+      left: 1.75rem;
+      transform: scaleX(-1);
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .hero-bird {
+      --bird: 7.25rem;
+      --turn: 15vw;
+      --height: max(7rem - 62svh, -35rem);
+    }
+  }
+
+  @keyframes bird-across {
+    0% {
+      translate: var(--from) 0;
+      animation-timing-function: cubic-bezier(0.2, 0.5, 0.5, 1);
+    }
+    56% {
+      translate: var(--turn) 0;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+    }
+    96% {
+      opacity: 1;
+    }
+    100% {
+      translate: 0 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes bird-down {
+    0%,
+    24% {
+      translate: 0 var(--height);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.35, 1);
+    }
+    100% {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes bird-banks {
+    0%,
+    36% {
+      rotate: 2deg;
+    }
+    74% {
+      rotate: -32deg;
+    }
+    100% {
+      rotate: -14deg;
+    }
+  }
+
+  @keyframes bird-nears {
+    0% {
+      scale: 0.45;
+    }
+    84% {
+      scale: 1.1;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+
+  /* Eight wingbeats to a round. React listens for the end of every round, so each one costs the page some work. */
+  @keyframes bird-beats {
+    0%,
+    12.5%,
+    25%,
+    37.5%,
+    50%,
+    62.5%,
+    75%,
+    87.5%,
+    100% {
+      transform: translateX(0);
+    }
+    6.25%,
+    18.75%,
+    31.25%,
+    43.75%,
+    56.25%,
+    68.75%,
+    81.25%,
+    93.75% {
+      transform: translateX(-80%);
+    }
+  }
+
+  @keyframes bird-lands {
+    0% {
+      opacity: 0;
+      transform: translateY(-9%);
+    }
+    22% {
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(2.5%) scaleY(0.96);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  /* On phones the buttons are the lower half of the white card. */
+  .hero-actions {
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: 4 / 1 / 5 / -1;
+    gap: 0.625rem;
+    margin-top: -1px;
+    padding: 0 1.125rem 1.125rem;
+    border-radius: 0 0 1.75rem 1.75rem;
+    background: #fff;
+    pointer-events: none;
+  }
+
+  .hero-actions > .btn {
+    flex-grow: 1;
+  }
+
+  .hero-actions > .btn-primary {
+    justify-content: space-between;
+  }
+
+  .hero-actions > .btn-white {
+    box-shadow: inset 0 0 0 1px rgb(var(--shade) / 0.22);
+  }
+
+  /* Frosted glass. It only blurs where something lies behind it. */
+  .glass {
+    border: 1px solid rgb(255 255 255 / 0.8);
+    background: linear-gradient(155deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.38));
+  }
+
+  .corner {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    color: var(--color-ink-2);
+    background: rgb(255 255 255 / 0.6);
+    transition:
+      background-color 240ms var(--ease-settle),
+      color 240ms var(--ease-settle);
+  }
+
+  .corner-white {
+    background: #fff;
+    box-shadow: 0 0.375rem 1rem -0.25rem rgb(var(--shade) / 0.32);
+  }
+
+  .corner > .icon {
+    transition: transform 320ms var(--ease-settle);
+  }
+
+  a:hover > .corner,
+  a:focus-visible > .corner {
+    color: #fff;
+    background: var(--color-azure);
+  }
+
+  a:hover > .corner > .icon {
+    transform: translate(-2px, -2px);
+  }
+
+  .hero-tile {
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    grid-row: 5;
+    align-items: flex-end;
+    min-height: 13rem;
+    margin-top: var(--edge);
+    padding: 1rem;
+    border-radius: 1.75rem;
+  }
+
+  .hero-tile > .corner {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.625rem;
+  }
+
+  .hero-first img {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 4.25rem;
+    height: 4.5rem;
+    border-radius: 1.125rem;
+    object-fit: cover;
+    object-position: 50% 10%;
+  }
+
+  @container (min-width: 11.5rem) {
+    .hero-first > span:not(.corner) {
+      margin-inline-start: 42cqw;
     }
 
-    .hero-card {
-      margin-top: -0.875rem;
+    .hero-first img {
+      width: 40cqw;
+      height: calc(100% - 1.5rem);
     }
+  }
+
+  .hero-label {
+    display: inline-block;
+    padding: 0.125rem 0.75rem;
+    border: 1px solid rgb(var(--shade) / 0.3);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    white-space: nowrap;
+  }
+
+  .hero-tile-title {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.6;
+    text-wrap: balance;
   }
 
   /* The heart keeps the pace that the number says. */
-  .hero-pulse {
-    position: absolute;
-    z-index: 2;
-    bottom: 1.25rem;
-    left: 1.25rem;
-    display: none;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem 0.5rem 0.5rem 1rem;
-    border-radius: 1.125rem;
-    background: #fff;
-    box-shadow: var(--shadow-float);
-    line-height: 1.5;
-  }
-
   .heart {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
     display: grid;
-    flex: none;
     place-items: center;
-    width: 2.625rem;
-    height: 2.625rem;
-    border-radius: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.875rem;
     color: #a63f27;
     background: var(--color-peach);
   }
 
   .beat {
-    animation: beat var(--beat, 1s) linear var(--beats, 5);
+    fill: currentColor;
+    animation: beat calc(var(--beat, 1s) * 4) linear calc(var(--beats, 4) / 4);
   }
 
-  /* Pictures that take turns in one frame. The next one fades in over the last, which leaves once it is covered. */
-  .dissolve img {
+  .hero-figure {
+    display: flex;
+    align-items: baseline;
+    gap: 0.14em;
+    font-size: clamp(2.5rem, 25cqi, 4.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .hero-figure > small {
+    font-size: 0.36em;
+    font-weight: 400;
+  }
+
+  .hero-note {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-ink-2);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* The people who will see them. */
+  .hero-team {
+    position: relative;
     z-index: 1;
-    transition:
-      opacity 600ms var(--ease-settle),
-      display 600ms allow-discrete;
+    display: flex;
+    grid-area: 3 / 1 / 4 / -1;
+    align-items: center;
+    align-self: start;
+    justify-self: end;
+    gap: 0.5rem;
+    width: max-content;
+    margin-top: -0.375rem;
+    padding: 0.1875rem 0.1875rem 0.1875rem 0.875rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
-  .dissolve img[hidden] {
-    z-index: 0;
+  .hero-team-faces {
+    display: flex;
+    flex: none;
   }
 
-  @starting-style {
-    [data-chosen] .dissolve img {
-      opacity: 0;
+  .hero-team-faces img {
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: 999px;
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  .hero-team-faces > picture + picture > img {
+    margin-inline-start: -0.6875rem;
+  }
+
+  @media (max-width: 89.99rem) {
+    .hero-team-faces > picture:nth-child(4) {
+      display: none;
     }
   }
 
-  @media (min-width: 40rem) {
-    .hero-frame {
-      aspect-ratio: 1.55;
+  .hero-team-tag {
+    position: absolute;
+    top: -0.75rem;
+    left: 1rem;
+  }
+
+  /* The narrowest phones: less room between the pill and the tab of the card. */
+  @media (max-width: 22.49rem) {
+    .folder {
+      --curve: 3.25rem;
     }
 
-    .hero-card {
-      width: min(34rem, 100% - 2.5rem);
-      margin: -4rem 1.25rem 1.25rem;
-      padding: 1.5rem;
+    .hero-team {
+      gap: 0.375rem;
+      font-size: 0.8125rem;
     }
   }
 
-  @media (min-width: 64rem) {
+  @media (max-width: 20.99rem) {
+    .hero-team-faces > picture:nth-child(3) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .glass {
+      -webkit-backdrop-filter: blur(1.25rem) saturate(1.2);
+      backdrop-filter: blur(1.25rem) saturate(1.2);
+    }
+
+    .hero-scene {
+      container-type: size;
+      position: absolute;
+      inset: 0;
+      height: auto;
+      margin: 0;
+    }
+
+    .hero-animal {
+      width: var(--size);
+      height: var(--size);
+    }
+
+    .folder {
+      padding-bottom: 0.625rem;
+      border-radius: var(--r);
+    }
+  }
+
+  /* Tablets: words on one side, the animal on the other, the cards in a row in front of both. */
+  @media (min-width: 48rem) and (max-width: 79.99rem) {
     .hero {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      grid-template-rows: minmax(0, 1fr) auto;
-      min-height: min(calc(100svh - 2 * var(--gutter)), 58rem);
-      padding-bottom: 1rem;
-    }
-
-    .hero-words {
-      align-self: center;
-      padding: 0 var(--pad) 1.125rem 0;
+      --edge: 1.25rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr) minmax(0, 1fr);
+      column-gap: 0.75rem;
+      background:
+        radial-gradient(60% 46% at 30% 78%, rgb(236 249 255 / 0.95), rgb(232 247 254 / 0.62) 46%, rgb(228 244 251 / 0)),
+        linear-gradient(180deg, var(--color-mist) var(--header), #bad4df 56%, #a2c2d0);
     }
 
     .hero-title {
-      font-size: clamp(3.75rem, 6.5vw, 7.75rem);
+      font-size: clamp(4.25rem, min(9.4vw, 11.5svh), 6rem);
+      line-height: 1.2;
     }
 
     .hero-words > .lead {
-      margin-top: 1.25rem;
+      max-width: min(25rem, 47vw);
     }
 
-    .hero-photo {
-      grid-area: 1 / 2 / 3 / 3;
-      min-height: 32rem;
-      margin: 0 0 0 1rem;
+    .hero-actions {
+      grid-area: 2 / 1 / 3 / -1;
+      margin: 1.25rem calc(var(--pad) - var(--edge)) 0;
+      padding: 0;
+      background: none;
     }
 
-    .hero-frame {
-      aspect-ratio: auto;
-      height: 100%;
-      border-radius: calc(var(--radius-stage) - 1rem);
+    .hero-actions > .btn {
+      flex-grow: 0;
     }
 
-    /* Lies across the edge of the photograph. */
-    .hero-card {
-      width: auto;
-      margin: 0 var(--pad) clamp(1rem, 3vw, 2.75rem) -4.5rem;
-      padding: 1.625rem;
+    .hero-actions > .btn-white {
+      box-shadow: none;
+    }
+
+    .hero-name {
+      top: calc(var(--header) + 0.75rem);
+      left: 25%;
+      width: 45cqw;
+    }
+
+    .hero-animal {
+      --size: min(100cqh - var(--header) - 9rem, 58cqw);
+      bottom: 6rem;
+      left: 27%;
+    }
+
+    .hero-who {
+      grid-area: 3 / 2 / 4 / 3;
+      align-self: end;
+      margin-top: 2rem;
+    }
+
+    .hero-tile {
+      grid-row: 3;
+      align-self: end;
+      margin: 0;
     }
 
     .hero-pulse {
-      display: flex;
+      grid-column: 3;
+    }
+
+    .hero-team {
+      grid-area: 2 / 3 / 3 / 4;
+      align-self: end;
+      margin: 0;
     }
   }
 
-  /* A low window, as on a small laptop: everything up to the button still fits the first screen. */
-  @media (min-width: 64rem) and (max-height: 46rem) {
+  @media (min-width: 80rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr) minmax(0, 1.28fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto auto;
+      column-gap: 0.875rem;
+      min-height: min(calc(100svh - 2 * var(--gutter)), 58rem);
+      padding: var(--header) var(--pad) clamp(1.25rem, 2.7vw, 2.75rem);
+      background:
+        radial-gradient(46% 62% at 48% 104%, rgb(236 249 255 / 0.98), rgb(232 247 254 / 0.72) 42%, rgb(228 244 251 / 0)),
+        linear-gradient(180deg, var(--color-mist) var(--header), #bad4df 48%, #9fc0cf);
+    }
+
+    .hero-words {
+      grid-area: 1 / 1 / 4 / 2;
+      align-self: end;
+      margin-bottom: 5.5rem;
+      padding: 0;
+    }
+
     .hero-title {
-      font-size: clamp(3rem, min(6.5vw, 10svh), 7.75rem);
-      line-height: 1.18;
+      font-size: clamp(3.75rem, 5.4vw, 6.25rem);
     }
 
     .hero-words > .lead {
-      margin-top: 0.25rem;
+      margin-top: 0.75rem;
+    }
+
+    .hero-actions {
+      grid-area: 3 / 1 / 4 / 2;
+      flex-wrap: nowrap;
+      align-self: end;
+      margin: 0;
+      padding: 0;
+      background: none;
+    }
+
+    .hero-actions > .btn {
+      flex-grow: 0;
+    }
+
+    .hero-actions > .btn-white {
+      box-shadow: none;
+    }
+
+    .hero-name {
+      top: calc(var(--header) + 0.5rem);
+      width: min(90cqw, 132cqh);
+    }
+
+    .hero-animal {
+      --size: min(100cqh - var(--header) - 0.5rem, 51cqw);
+      bottom: 0;
+      -webkit-mask-image: linear-gradient(#000 62%, transparent 92%);
+      mask-image: linear-gradient(#000 62%, transparent 92%);
+    }
+
+    .hero-who {
+      grid-area: 1 / 3 / 4 / 4;
+      align-self: end;
+    }
+
+    .hero-tile {
+      grid-row: 3;
+      align-self: end;
+      min-height: 12.25rem;
+      margin: 0;
+    }
+
+    .hero-first {
+      grid-column: 2;
+    }
+
+    .hero-pulse {
+      grid-column: 4;
+    }
+
+    .hero-team {
+      grid-area: 2 / 4 / 3 / 5;
+      justify-self: end;
+      margin: 0 0 1rem;
+    }
+  }
+
+  /* A low window, as on a small laptop: the headline stays clear of the name behind it. */
+  @media (min-width: 80rem) and (max-height: 54rem) {
+    .hero-words {
+      margin-bottom: 4.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(3.25rem, min(5.4vw, 8.6svh), 6.25rem);
+      line-height: 1.2;
+    }
+
+    .hero-words > .lead {
+      margin-top: 0.375rem;
       font-size: 1.0625rem;
       line-height: 1.8;
-    }
-
-    .hero-photo {
-      min-height: 26rem;
-    }
-
-    .hero-card {
-      margin-bottom: 0.75rem;
-      padding: 1.125rem 1.25rem 1.25rem;
     }
   }
 
@@ -1048,6 +1678,7 @@
     height: 2px;
     border-radius: 2px;
     background: #d3e5ef;
+    pointer-events: none;
   }
 
   .field {
@@ -1129,22 +1760,35 @@
   .word {
     display: block;
     aspect-ratio: var(--word-ratio);
-    background: #b4cfda;
+    background: var(--word-ink, #b4cfda);
     -webkit-mask: var(--word) center / contain no-repeat;
     mask: var(--word) center / contain no-repeat;
   }
 }
 
+/* Four heartbeats to a round, for the same reason as the wingbeats. */
 @keyframes beat {
   0%,
-  46%,
+  11.5%,
+  25%,
+  36.5%,
+  50%,
+  61.5%,
+  75%,
+  86.5%,
   100% {
     transform: scale(1);
   }
-  14% {
+  3.5%,
+  28.5%,
+  53.5%,
+  78.5% {
     transform: scale(1.22);
   }
-  28% {
+  7%,
+  32%,
+  57%,
+  82% {
     transform: scale(0.96);
   }
 }

@@ -12,10 +12,10 @@ export const Doctors = () => (
         <h2 id="doctors-title" className="title">
           با دکترها آشنا بشید
         </h2>
-        <p className="lead mt-2 max-w-[36rem]">هر بخش دکتر خودش رو داره. موقع نوبت گرفتن بگید چی شده، وصلتون می‌کنیم به همون بخش.</p>
+        <p className="lead mt-2 max-w-[36rem]">آدم خیالش راحت‌تره وقتی بدونه رفیقش رو می‌ده دست کی. اینجا ببینید هر کدوم بیشتر با چی سروکار داره.</p>
       </div>
       <div className="flex flex-wrap items-center gap-x-5">
-        <SampleTag show={site.photosAreSamples}>نام‌ها و عکس‌ها نمونه‌ان</SampleTag>
+        <SampleTag show={site.photosAreSamples}>اسم‌ها، عکس‌ها و بخش‌ها نمونه‌ان</SampleTag>
         <MoreLink href="/doctors">همهٔ دکترها</MoreLink>
       </div>
     </div>

@@ -1,6 +1,6 @@
 # Tehran Veterinary Clinic · کلینیک دامپزشکی طهران
 
-![The opening of the site: a vet beside a dog on the exam table, next to the question حال رفیقتون چطوره؟](src/app/opengraph-image.jpg)
+![The opening of the site: a corgi watching a blue budgie fly past the big word طهران, next to the question حال رفیقتون چطوره؟](src/app/opengraph-image.jpg)
 
 A Persian, right-to-left website for a veterinary clinic: homepage, about, eight service pages, doctors, six pet-care articles, facilities, a three-step appointment form, FAQ and contact. Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. The only runtime dependencies are `next`, `react` and `react-dom`.
 
@@ -28,18 +28,20 @@ The site opens on http://localhost:3000.
 
 ## Before it goes live
 
-Nothing about the clinic was invented. Whatever is still missing is a placeholder, and most placeholders carry a small peach «نمونه» (sample) tag on the site.
+Nothing about the clinic was invented. What is still missing is a placeholder, and placeholders carry a small peach «نمونه» (sample) tag on the site.
 
 | What | Where | Note |
 | --- | --- | --- |
 | Phone, email, address, opening hours | `src/content/site.ts` | Replace the value and set `sample: false`. The tag disappears everywhere, and phone, email and address are added to the data search engines read. |
 | WhatsApp, maps (Google, Neshan, Balad), Instagram, Telegram | `src/content/site.ts` | Paste the links. Anything left empty is not shown; without a Google link the map button searches for the clinic by name. |
-| Bookable days and hours | `shortDays` and `windows` in `src/lib/booking.ts` | Keep them in step with the opening hours above. |
-| Doctors | `src/content/doctors.ts` | `name`, `licence` and `bio` are `null` and show as «نام پزشک» until they are filled in. Add a portrait too: the people in the pictures come from a stock library and do not work at the clinic. |
-| Comments from owners | `src/content/testimonials.ts` | Nobody has said these things yet. Put in real words, with permission, and set `sample: false`. With an empty list the section is not shown. |
+| Days and times people can ask for | `src/lib/booking.ts` | Every day can be chosen until the opening hours are known. Then list closed days and half days in `shortDays`, and put real times into the `hint` of each window. |
+| Services | `src/content/services.ts` | What clinics like this usually do. Remove what this one does not offer, then set `servicesAreSamples: false` in `site.ts`; until then the list has the tag and search engines do not get it. |
+| Animals | `src/content/species.ts`, `pets` in `src/lib/booking.ts` | The site welcomes dogs, cats, birds, rabbits and rodents. If that is not so, change it here, in the `description` in `site.ts` and in the service page for birds and small pets. |
+| Doctors | `src/content/doctors.ts` | `name`, `licence` and `bio` are `null` and show as «اسم دکتر» until they are filled in. The departments are samples too. Add portraits as well: the people in the pictures come from a stock library and do not work at the clinic. |
+| Comments from owners | `src/content/testimonials.ts` | Nobody has said anything yet, so each place holds a question instead. Put in real words, with permission, and set `sample: false`. With an empty list the section is not shown. |
+| FAQ, how a visit goes | `src/content/faq.ts`, `about.ts` | Answers that depend on this clinic (coming without an appointment, prices, which animals) are marked `sample: true`: they have the tag and stay out of the search data. Remove the mark once the clinic agrees. |
 | Photographs | `src/assets/photos` | Stock pictures (see [Pictures](#pictures)). After swapping them for the clinic's own, set `photosAreSamples: false` in `site.ts` and update the captions in `src/content/gallery.ts`. |
-| Services, FAQ, promises on the about page | `src/content/services.ts`, `faq.ts`, `about.ts` | Realistic sample wording without a tag. The clinic should confirm each one, above all what is said about prices and emergencies. |
-| Pet-care articles and vital signs | `src/content/articles.ts`, `species.ts` | Written from the sources linked under each one. Have one of the clinic's vets read them first. |
+| Pet-care articles and healthy numbers | `src/content/articles.ts`, `species.ts` | Written from the sources linked under each one. Have one of the clinic's vets read them first. |
 
 ## Appointment requests
 
@@ -66,7 +68,7 @@ Copy `.env.example` to `.env.local`, or set the same variables on your host:
   "petLabel": "گربه",
   "serviceLabel": "واکسن و انگل‌زدایی",
   "dayLabel": "شنبه ۵ دی",
-  "windowLabel": "۹ تا ۱۲",
+  "windowLabel": "صبح",
   "text": "سلام، یه نوبت می‌خواستم.\nحیوون: گربه، میشا\n…",
   "receivedAt": "2026-12-25T13:52:17.493Z"
 }
@@ -82,7 +84,7 @@ src/
   components/
     layout/     header, footer and page changes
     ui/         buttons, links, line icons, pictures, breadcrumbs, ticked lists
-    home/       the ten homepage sections
+    home/       the ten homepage sections, and the bird that flies in
     booking/    the three-step form and its result
     care/       healthy numbers and the breath counter
     gallery/    the photo grid and its viewer
@@ -105,7 +107,7 @@ To add a service or an article, add an entry to `services.ts` or `articles.ts`. 
 
 The script writes every size as AVIF and one WebP for older browsers. File names change with their content, so browsers may keep them for a year.
 
-The three opening pictures have a second cut for phones, called `hero-…-narrow`.
+The animals that open the homepage (`portrait-dog`, `portrait-cat`, `portrait-bird`) are cut out and stand on square, transparent canvases of the same size, so each fits the same place. `bird-flight` holds five moments of a wingbeat side by side; the styles play them forth and back.
 
 ## Design notes
 
@@ -113,13 +115,20 @@ The three opening pictures have a second cut for phones, called `hero-…-narrow
 - Pages lie on the pale blue wall in large rounded panels, and things inside them sit on soft white cards. Bright blue marks what can be pressed and the block that leads to an appointment. Peach means "sample" or "careful".
 - All text is set in Vazirmatn, served from the project: 400 to 600 for text and one heavy cut, 800, for headings. Latin letters are in a separate file that loads only where a page shows some.
 - Text meets WCAG AA contrast, including white on the blue blocks.
-- Movement is CSS only and switches off with the visitor's reduced-motion setting. Every page can be read without JavaScript.
+- The homepage opens with one scene: the clinic's name in large letters, the chosen animal in front of it, and frosted cards on top. Everything in it does something. The switch changes the animal, the advice, the pulse and where the buttons lead; the heart beats as fast as the number beside it says.
+- Movement is CSS only and switches off with the visitor's reduced-motion setting. The bird flies in once per visit and stays seated after that. Every page can be read without JavaScript.
 
 ## How it talks
 
-The site speaks the way someone at the front desk would: polite «شما», everyday spelling («می‌بینیمش», «همین‌جاست»), short sentences, no slogans. Say what happens and what to do, and stop there.
+The site speaks the way someone at the front desk would: polite «شما», everyday spelling («بیاریدش», «یه کم», «دندون»).
 
-Search titles, search descriptions and the descriptions of pictures stay in standard written Persian. In `services.ts` and `articles.ts` they are the fields `description`, `search` and `photoAlt`.
+- Begin with what worries the owner. Then say what happens here, then what they can do.
+- Write whole sentences, as in a conversation. No slogans, no strings of three, no exclamation marks.
+- Leave medical words out, or explain them right there.
+- A button says what it does and for whom: «برای گربه‌تون نوبت بگیرید», not «ادامه».
+- Promise nothing and praise nobody. What the clinic has not confirmed gets the «نمونه» tag.
+
+Search titles and descriptions are friendly too, but keep the words people search for (`fullName` in `services.ts`, `search` in `articles.ts`). Descriptions of pictures (`alt`, `photoAlt`) stay in standard written Persian, which screen readers pronounce better.
 
 ## What keeps it fast
 
@@ -127,15 +136,19 @@ Search titles, search descriptions and the descriptions of pictures stay in stan
 - Links are plain HTML. One small component (`layout/navigation.tsx`) changes the page without a reload and fetches the next one when someone points at a link.
 - All three animals and their numbers are already in the page and are only shown or hidden (`ui/choices.tsx`), so a choice made while the page is still loading counts too.
 - The booking form's code arrives when someone comes near the form, the gallery viewer's when someone reaches for a photo.
+- The bird's pictures, about 20 KB, are fetched after everything else on the page has loaded. With reduced motion the flight is not fetched at all.
 - `sizes` on every picture says how wide it is in the layout. When you change a layout, change it too: too small looks soft, too large costs weight.
 
 ## Credits
 
-- Vazirmatn and El Messiri: SIL Open Font License, texts in `src/fonts`. The word طهران at the foot of every page is drawn from El Messiri.
-- Photographs from [Pexels](https://www.pexels.com/license/), cropped and adjusted in colour:
-  [hero-dog](https://www.pexels.com/photo/6234633/),
-  [hero-cat](https://www.pexels.com/photo/41786092/),
-  [hero-bird](https://www.pexels.com/photo/28914194/),
+- Vazirmatn and El Messiri: SIL Open Font License, texts in `src/fonts`. The word طهران behind the opening scene and at the foot of every page is drawn from El Messiri.
+- The flying budgie (`bird-flight`): photograph by Klaus Sure, [Flugbild Sure 4](https://commons.wikimedia.org/wiki/File:Flugbild_Sure_4.JPG) on Wikimedia Commons, free for any use. Cut out, with the wings set in motion.
+- Photographs from [Pexels](https://www.pexels.com/license/), cropped, cut out or adjusted in colour:
+  [portrait-dog and `faces/dog`](https://www.pexels.com/photo/7524671/),
+  [portrait-cat and `faces/cat`](https://www.pexels.com/photo/20016476/),
+  [portrait-bird and `faces/bird`](https://www.pexels.com/photo/28914189/),
+  [bird-sitting](https://www.pexels.com/photo/236576/),
+  [first-visit](https://www.pexels.com/photo/6234633/),
   [about-calm](https://www.pexels.com/photo/7468980/),
   [about-talk](https://www.pexels.com/photo/6235124/),
   [about-visit](https://www.pexels.com/photo/6235107/),
@@ -177,7 +190,4 @@ Search titles, search descriptions and the descriptions of pictures stay in stan
   [page-lost](https://www.pexels.com/photo/3860313/),
   [booking](https://www.pexels.com/photo/6235008/),
   [city](https://www.pexels.com/photo/31468385/),
-  [`faces/cat`](https://www.pexels.com/photo/41786094/),
-  [`faces/dog`](https://www.pexels.com/photo/6235111/),
-  [`faces/bird`](https://www.pexels.com/photo/8838179/),
   [`faces/small`](https://www.pexels.com/photo/6845638/).

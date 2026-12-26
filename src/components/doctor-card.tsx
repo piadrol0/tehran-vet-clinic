@@ -21,12 +21,12 @@ export const DoctorCard = ({ doctor, sizes, heading: Heading = 'h3', tagged = tr
     </span>
     <div className="flex grow flex-col px-2.5 pt-3.5 pb-2.5">
       <Heading className="subtitle flex flex-wrap items-center gap-x-2">
-        {doctor.name ?? 'نام پزشک'}
+        {doctor.name ?? 'اسم دکتر'}
         <SampleTag show={tagged && !doctor.name} />
       </Heading>
       <p className="text-sm text-ink-2">{doctor.role}</p>
       <span className="more mt-auto pt-1 text-sm">
-        <span>معرفی</span>
+        <span>بیشتر آشنا بشید</span>
         <Icon shape={icons.chevron} size={16} />
       </span>
     </div>

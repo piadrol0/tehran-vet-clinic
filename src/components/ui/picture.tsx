@@ -3,8 +3,6 @@ import type { PictureData } from '@/lib/pictures';
 
 type Props = {
   src: PictureData;
-  /** Another cut for phones, where a tall frame would show only a strip of the wide picture. */
-  narrow?: { src: PictureData; sizes: string };
   alt: string;
   /** Width in the layout, as in the HTML attribute. The last entry is the one phones use. */
   sizes: string;
@@ -19,9 +17,8 @@ const forPhones = (sizes: string) =>
 const files = ({ src, widths }: PictureData) => widths.map((width) => `${src}-${width}.avif ${width}w`).join(', ');
 
 /** Every raster picture on the site. The browser picks the smallest file that is sharp enough. */
-export const Picture = ({ src, narrow, alt, sizes, lead, ...img }: Props) => (
+export const Picture = ({ src, alt, sizes, lead, ...img }: Props) => (
   <picture>
-    {narrow && <source media="(max-width: 639px)" type="image/avif" srcSet={files(narrow.src)} sizes={forPhones(narrow.sizes)} />}
     <source type="image/avif" srcSet={files(src)} sizes={forPhones(sizes)} />
     <img
       src={`${src.src}.webp`}

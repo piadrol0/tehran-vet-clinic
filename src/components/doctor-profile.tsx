@@ -6,6 +6,7 @@ import { Photo } from '@/components/ui/photo';
 import { SampleTag } from '@/components/ui/sample-tag';
 import type { Doctor } from '@/content/doctors';
 import { serviceBySlug, serviceName } from '@/content/services';
+import { cx } from '@/lib/cx';
 
 type Props = {
   doctor: Doctor;
@@ -27,16 +28,16 @@ export const DoctorProfile = ({ doctor, sizes, heading: Heading = 'h2', within }
         <div className="flex flex-col px-3 pt-5 pb-3 @[30rem]:px-6 @[30rem]:pt-4 @[30rem]:pb-4">
           <p className="font-semibold text-[#0062ba]">{doctor.department}</p>
           <Heading className="subtitle flex flex-wrap items-center gap-x-2.5 text-2xl!">
-            {doctor.name ?? 'نام پزشک'}
+            {doctor.name ?? 'اسم دکتر'}
             <SampleTag show={!doctor.name || !doctor.licence} />
           </Heading>
           <p className="text-ink-2">{doctor.role}</p>
           <p className="text-sm text-ink-3">نظام دامپزشکی: {doctor.licence ?? 'شمارهٔ عضویت'}</p>
-          {doctor.bio && <p className="mt-3 text-ink-2">{doctor.bio}</p>}
+          <p className={cx('mt-3', doctor.bio ? 'text-ink-2' : 'text-ink-3')}>{doctor.bio ?? 'اینجا خودش دو سه خط از خودش و کارش می‌گه.'}</p>
           <CheckList items={doctor.focus} className="mt-4 space-y-1.5" small />
           {covers.length > 0 && (
             <p className="mt-4 text-sm text-ink-2">
-              {within ? 'این‌ها هم با همین بخشه: ' : 'کارهای این بخش: '}
+              {within ? 'این‌ها هم با همین بخشه: ' : 'برای این‌ها بیاید پیشش: '}
               {covers.map((slug, index) => (
                 <Fragment key={slug}>
                   <span className="whitespace-nowrap">
@@ -51,7 +52,7 @@ export const DoctorProfile = ({ doctor, sizes, heading: Heading = 'h2', within }
           )}
           <div className="mt-auto pt-5">
             <ButtonLink href={`/appointment?service=${within ?? doctor.services[0]}`} look="line" small>
-              نوبت از همین بخش
+              برای همین بخش نوبت بگیرید
             </ButtonLink>
           </div>
         </div>

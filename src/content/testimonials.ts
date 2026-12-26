@@ -1,12 +1,11 @@
 /**
- * What owners say. Nobody has said these things yet: they show how a real answer will look, and carry a
- * «نمونه» tag until it arrives. Replace the text and the name, set `sample` to false, and the tag disappears.
- * With an empty list the section is not shown.
+ * What owners say. Nobody has said anything yet, and nobody's words are made up: until real ones arrive, each place
+ * holds a question we would like to hear about, with a «نمونه» tag. Put in the words and the name, with permission,
+ * and set `sample` to false. With an empty list the section is not shown.
  */
 export type Testimonial = {
   id: string;
-  /** Null until the owner has agreed to be named. The page then says «نام همراه». */
-  name: string | null;
+  name: string;
   /** What they came for. */
   visit: string;
   text: string;
@@ -15,24 +14,24 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    id: 'calm-cat',
-    name: null,
-    visit: 'با گربه‌ش اومده بود چکاپ',
-    text: 'گربه‌م همیشه ته باکس قایم می‌شه. این بار صبر کردن تا خودش بیاد بیرون، بعد شروع کردن. اصلاً چنگ نزد.',
+    id: 'first-visit',
+    name: 'اسم شما',
+    visit: 'و رفیقی که با خودتون آوردید',
+    text: 'دفعهٔ اولی که اومدید چطور گذشت؟ ترسیده بود یا زود باهامون دوست شد؟',
     sample: true,
   },
   {
-    id: 'surgery-dog',
-    name: null,
-    visit: 'سگش عمل داشت',
-    text: 'قبل عمل همه‌چی رو با قیمتش نوشتن دادن دستمون. عصرش هم زنگ زدن که بیدار شده و خوبه.',
+    id: 'good',
+    name: 'اسم شما',
+    visit: 'و اینکه برای چی اومده بودید',
+    text: 'چی به دلتون نشست؟ شاید یه توضیح ساده، شاید فقط یه برخورد خوب.',
     sample: true,
   },
   {
-    id: 'thin-bird',
-    name: null,
-    visit: 'مرغ عشقش رو آورده بود',
-    text: 'فکر می‌کردم فقط بی‌حوصله‌ست. وزنش کردن، گفتن غذاش باید عوض شه و یادم دادن چطوری.',
+    id: 'better',
+    name: 'اسم شما',
+    visit: 'اگه دوست داشتید، با یه عکس از خودش',
+    text: 'کجا می‌تونستیم بهتر باشیم؟ این یکی رو هم رک و راست بگید.',
     sample: true,
   },
 ];

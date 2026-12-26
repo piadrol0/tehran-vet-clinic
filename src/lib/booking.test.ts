@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bookingText, normalizePhone, validateBooking, type BookingFields } from './booking.ts';
+import { bookingText, normalizePhone, openWindows, validateBooking, type BookingFields, type ShortDays } from './booking.ts';
 import { dateLabel, dayLabel, todayInTehran, upcomingDays } from './calendar.ts';
 import { rangeFa, toFa, toLatinDigits } from './fa.ts';
 
@@ -54,9 +54,8 @@ test('every required field is reported', () => {
   assert.deepEqual(Object.keys(validateBooking(empty, services, now)).sort(), ['day', 'owner', 'pet', 'phone', 'service', 'window']);
 });
 
-test('Fridays, past days, far days and unknown values are refused', () => {
+test('past days, far days and unknown values are refused', () => {
   const day = (value: string) => validateBooking({ ...valid, day: value }, services, now).day;
-  assert.match(day('2027-01-01')!, /آنلاین نوبت نمی‌دیم/);
   assert.match(day('2026-12-25')!, /دیگه نمی‌شه/);
   assert.match(day('2027-03-01')!, /دیگه نمی‌شه/);
   assert.match(day('not-a-date')!, /دیگه نمی‌شه/);
@@ -65,13 +64,24 @@ test('Fridays, past days, far days and unknown values are refused', () => {
   assert.ok(validateBooking({ ...valid, note: 'ا'.repeat(601) }, services, now).note);
 });
 
-test('Thursday evening is closed, Thursday morning is open', () => {
-  assert.match(validateBooking({ ...valid, day: '2026-12-31', window: 'evening' }, services, now).window!, /پنج‌شنبه عصر تعطیله/);
-  assert.deepEqual(validateBooking({ ...valid, day: '2026-12-31' }, services, now), {});
+test('every day can be asked for until the clinic has confirmed its hours', () => {
+  for (const day of ['2026-12-31', '2027-01-01']) {
+    assert.deepEqual(validateBooking({ ...valid, day, window: 'evening' }, services, now), {});
+  }
+});
+
+test('days and times the clinic is closed are refused', () => {
+  const short: ShortDays = { 4: ['morning', 'noon'], 5: [] };
+  const check = (day: string, window: string) => validateBooking({ ...valid, day, window }, services, now, short);
+  assert.match(check('2027-01-01', 'morning').day!, /این روز نیستیم/);
+  assert.match(check('2026-12-31', 'evening').window!, /پنج‌شنبه عصر نیستیم/);
+  assert.deepEqual(check('2026-12-31', 'morning'), {});
+  assert.deepEqual(openWindows({ weekdayIndex: 4 }, short), ['morning', 'noon']);
 });
 
 test('the message contains everything the clinic needs', () => {
   const text = bookingText(valid, 'معاینه و چکاپ');
   for (const part of ['گربه، نبات', 'معاینه و چکاپ', 'شنبه ۵ دی', 'صبح', 'سارا', '۰۹۱۲۳۴۵۶۷۸۹']) assert.ok(text.includes(part), part);
   assert.ok(!text.includes('توضیح:'));
+  assert.ok(!/ تا [۰-۹]/.test(text), 'no hours the clinic has not confirmed');
 });

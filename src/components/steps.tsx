@@ -25,7 +25,7 @@ const Days = () => (
   </span>
 );
 
-/** The sheet people take home. */
+/** What there is to remember on the way home. */
 const Sheet = () => (
   <span className="card w-[min(13rem,86%)] rotate-[1.5deg] rounded-2xl! px-4 py-3 text-sm">
     {['قطرهٔ گوش، صبح و شب', 'تا یه هفته', 'شنبهٔ بعد دوباره ببینیمش'].map((line) => (
@@ -50,10 +50,10 @@ type Step = {
 
 /** What a first visit looks like, in order. */
 const visit: Step[] = [
-  { title: 'نوبت می‌گیرید', text: 'از همین‌جا یا تلفنی. ساعتش رو با هم هماهنگ می‌کنیم.', shown: <Days /> },
-  { title: 'با هم آشنا می‌شیم', text: 'چند دقیقه کاریش نداریم تا به اتاق و صدامون عادت کنه.', shown: shot('photos/page-faq', '40% 60%') },
-  { title: 'معاینه‌ش می‌کنیم', text: 'از نوک دماغش تا سر دمش، کنار خودتون. اگه آزمایش بخواد، می‌گیم چرا.', shown: shot('photos/page-services', '45% 55%') },
-  { title: 'برمی‌گردید خونه', text: 'با یه برگه که واقعاً می‌شه خوندش: چه دارویی، چند روز، کِی دوباره بیاید.', shown: <Sheet /> },
+  { title: 'نوبت می‌گیرید', text: 'از همین سایت یا با تلفن، هر کدوم راحت‌ترید. ساعتش رو با هم جور می‌کنیم.', shown: <Days /> },
+  { title: 'با هم آشنا می‌شیم', text: 'چند دقیقه کاری به کارش نداریم تا به اتاق و صدای ما عادت کنه. شما هم بگید چی نگرانتون کرده.', shown: shot('photos/page-faq', '40% 60%') },
+  { title: 'معاینه‌ش می‌کنیم', text: 'از نوک دماغ تا سر دم، پیش خودتون. هر جا چیزی دیدیم، همون‌جا توضیح می‌دیم.', shown: shot('photos/page-services', '45% 55%') },
+  { title: 'برمی‌گردید خونه', text: 'می‌دونید چی شده، چه دارویی بهش بدید و کِی دوباره بیاید. چیزی یادتون رفت؟ یه زنگ بزنید.', shown: <Sheet /> },
 ];
 
 type Props = { steps?: readonly Step[]; heading?: 'h3' | 'h4' };

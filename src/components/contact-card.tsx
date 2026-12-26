@@ -46,7 +46,7 @@ export const ContactCard = ({ children, page }: Props) => {
               {address.city}، {address.line}
             </address>
           </Row>
-          <Row icon={icons.phone} title="تلفن" heading={heading} sample={phone.sample}>
+          <Row icon={icons.phone} title="شماره" heading={heading} sample={phone.sample}>
             <a href={phone.href} className={cx('font-extrabold whitespace-nowrap', page ? 'text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-snug' : 'text-2xl')}>
               <bdi>{phone.label}</bdi>
             </a>
@@ -60,6 +60,7 @@ export const ContactCard = ({ children, page }: Props) => {
                 </div>
               ))}
             </dl>
+            <p className="mt-1 text-sm text-ink-3">قبل از راه افتادن یه زنگ بزنید که مطمئن بشید هستیم.</p>
           </Row>
           {page && (
             <Row icon={icons.mail} title="ایمیل" heading={heading} sample={email.sample}>

@@ -8,37 +8,37 @@ import type { Href } from '@/lib/links';
 import { clinicSchema, JsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'تماس و نشانی',
-  description: 'تلفن، نشانی، ساعت کاری و مسیر کلینیک دامپزشکی طهران. برای فوریت‌ها همین حالا تماس بگیرید و برای بقیه، آنلاین نوبت بگیرید.',
+  title: 'شماره و آدرس',
+  description: 'شماره، آدرس و ساعت‌های کلینیک دامپزشکی طهران. حالش بده؟ همین الان زنگ بزنید. بقیهٔ وقت‌ها هم می‌تونید آنلاین نوبت بگیرید.',
   path: '/contact',
 });
 
 const reasons: { title: string; text: string; action: string; href: Href; look: string }[] = [
   {
     title: 'حالش بده؟',
-    text: 'اول زنگ بزنید و بگید چی شده، که تا برسید آماده باشیم.',
+    text: 'همین الان زنگ بزنید و بگید چی شده. می‌گیم تا برسید چی کار کنید.',
     action: 'زنگ بزنید',
     href: site.phone.href,
     look: 'bg-peach text-[#5c2a19]',
   },
   {
     title: 'نوبت می‌خواید؟',
-    text: 'روزش رو انتخاب کنید، زنگ می‌زنیم و ساعتش رو با هم جور می‌کنیم.',
+    text: 'روزش رو انتخاب کنید؛ ما زنگ می‌زنیم و ساعتش رو با هم جور می‌کنیم.',
     action: 'نوبت بگیرید',
     href: '/appointment',
     look: 'on-dark bg-azure text-white',
   },
   site.whatsapp
     ? {
-        title: 'یه سؤال کوتاه دارید؟',
-        text: 'تو واتس‌اپ بنویسید. اگه عکس یا فیلم کوتاهی دارید، همون‌جا بفرستید.',
+        title: 'فقط یه سؤال دارید؟',
+        text: 'تو واتس‌اپ برامون بنویسید. اگه عکس یا فیلمی ازش دارید، اون رو هم بفرستید.',
         action: 'بنویسید',
         href: whatsappLink('سلام، یه سؤال دربارهٔ حیوونم داشتم: '),
         look: 'bg-white',
       }
     : {
-        title: 'یه سؤال کوتاه دارید؟',
-        text: 'شاید جوابش رو قبلاً نوشته باشیم. اگه نبود، زنگ بزنید.',
+        title: 'فقط یه سؤال دارید؟',
+        text: 'شاید جوابش رو قبلاً نوشته باشیم. اگه نبود، زنگ بزنید و بپرسید؛ سؤال بی‌خودی نداریم.',
         action: 'سؤال‌ها رو ببینید',
         href: '/faq',
         look: 'bg-white',
@@ -54,7 +54,7 @@ export default function ContactPage() {
           <h1 id="page-title" className="page-title">
             زنگ بزنید یا سر بزنید
           </h1>
-          <p className="lead mt-1 max-w-[46rem]">اگه عجله ندارید، نوبت بگیرید که معطل نشید. اگه دارید، اول زنگ بزنید.</p>
+          <p className="lead mt-1 max-w-[46rem]">کاری دارید، سؤالی دارید یا فقط دلتون شور می‌زنه؟ خوشحال می‌شیم صداتون رو بشنویم.</p>
         </div>
         <ContactCard page />
       </section>
@@ -62,7 +62,7 @@ export default function ContactPage() {
       <div className="panel">
         <section aria-labelledby="reasons-title" className="wrap pt-(--section) pb-[calc(var(--section)*0.75)]">
           <h2 id="reasons-title" className="title mb-[clamp(1.5rem,2.8vw,2.75rem)]">
-            چی لازم دارید؟
+            چطوری کمکتون کنیم؟
           </h2>
           <ul className="grid gap-3 md:grid-cols-3 md:gap-(--gap)">
             {reasons.map(({ title, text, action, href, look }) => (

@@ -14,7 +14,7 @@ export const site = {
   nameLatin: 'Tehran Veterinary Clinic',
   url: origin.replace(/\/+$/, ''),
   description:
-    'کلینیک دامپزشکی طهران؛ معاینه، واکسن، جراحی، دندان، آزمایش و تصویربرداری برای سگ، گربه، پرنده و جونده. رزرو آنلاین نوبت و راهنمای مراقبت در خانه.',
+    'کلینیک دامپزشکی طهران برای سگ، گربه، پرنده و خرگوش. بگید چی شده و چه روزی براتون خوبه؛ زنگ می‌زنیم و ساعتش رو با هم جور می‌کنیم.',
 
   phone: { label: '۰۲۱ ۰۰۰۰ ۰۰۰۰', href: 'tel:+982100000000', sample: true },
   email: { label: 'info@example.com', href: 'mailto:info@example.com', sample: true },
@@ -34,14 +34,18 @@ export const site = {
     telegram: '',
   },
 
+  /** Once these are real, set the days and times people can ask for in src/lib/booking.ts to match. */
   hours: {
     sample: true,
     rows: [
-      { days: 'شنبه تا چهارشنبه', time: '۹ تا ۲۰' },
-      { days: 'پنج‌شنبه', time: '۹ تا ۱۶' },
-      { days: 'جمعه و تعطیلات', time: 'فقط با هماهنگی' },
+      { days: 'شنبه تا چهارشنبه', time: '۰۰:۰۰ تا ۰۰:۰۰' },
+      { days: 'پنج‌شنبه', time: '۰۰:۰۰ تا ۰۰:۰۰' },
+      { days: 'جمعه و تعطیلات', time: '۰۰:۰۰ تا ۰۰:۰۰' },
     ],
   },
+
+  /** The services in content/services.ts are what clinics like this usually do. Set to false once this one has confirmed the list. */
+  servicesAreSamples: true,
 
   /** Photographs are stock pictures until the clinic's own are added in src/assets/photos. */
   photosAreSamples: true,

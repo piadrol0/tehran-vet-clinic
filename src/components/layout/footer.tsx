@@ -1,18 +1,14 @@
-import type { CSSProperties } from 'react';
-import tehran from '@/assets/tehran.svg';
 import { ButtonLink } from '@/components/ui/button';
 import { Link } from '@/components/ui/link';
 import { LogoMark } from '@/components/ui/logo';
 import { SampleTag } from '@/components/ui/sample-tag';
+import { Word } from '@/components/ui/word';
 import { mainNav } from '@/content/navigation';
 import { serviceName, services } from '@/content/services';
 import { site } from '@/content/site';
 
 const title = 'subtitle mb-2';
 const entry = 'inline-block py-1 text-ink-2 underline-offset-8 hover:text-ink hover:underline';
-
-/** طهران in the hand of the logo, drawn from El Messiri. A mask, so the stylesheet picks its colour. */
-const word = { '--word': `url(${tehran.src})`, '--word-ratio': `${tehran.width}/${tehran.height}` } as CSSProperties;
 
 /** The page ends on the same ground it opened with. */
 export function Footer() {
@@ -25,7 +21,7 @@ export function Footer() {
             <LogoMark className="h-10 w-auto text-white" />
             {name}
           </p>
-          <p className="lead mt-4 max-w-[26rem]">هر وقت دلتون شور زد، زنگ بزنید. بهتر از اینه که دو ساعت گوگل کنید.</p>
+          <p className="lead mt-4 max-w-[26rem]">دلتون شور می‌زنه؟ یه زنگ بزنید. از دو ساعت گشتن تو گوگل خیلی بهتره.</p>
           <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
             <a href={phone.href} className="text-2xl font-extrabold whitespace-nowrap">
               <bdi>{phone.label}</bdi>
@@ -44,7 +40,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="خدمات کلینیک">
-          <h2 className={title}>چه کارهایی می‌کنیم</h2>
+          <h2 className={title}>چه کاری از دستمون برمیاد؟</h2>
           <ul>
             {services.map((service) => (
               <li key={service.slug}>
@@ -74,7 +70,7 @@ export function Footer() {
         چیزهایی که اینجا نوشتیم جای معاینه رو نمی‌گیره. اگه حالش بده، زنگ بزنید یا برید نزدیک‌ترین مرکز شبانه‌روزی.
       </p>
       <div className="wrap py-[clamp(1.5rem,3.2vw,3rem)]">
-        <span aria-hidden="true" className="word" style={word} />
+        <Word />
       </div>
     </footer>
   );

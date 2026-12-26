@@ -12,7 +12,7 @@ export const Facilities = () => (
       </h2>
       <div className="flex flex-wrap items-center gap-x-5">
         <SampleTag show={site.photosAreSamples}>عکس‌ها نمونه‌ان</SampleTag>
-        <MoreLink href="/facilities">همهٔ اتاق‌ها</MoreLink>
+        <MoreLink href="/facilities">بقیهٔ عکس‌ها</MoreLink>
       </div>
     </div>
     <Gallery pictures={gallery.slice(0, 4)} />

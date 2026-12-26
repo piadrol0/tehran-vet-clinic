@@ -29,7 +29,7 @@ export const ArticleCard = ({ article, sizes, large, row }: Props) => (
     <div className={cx('flex grow flex-col px-3', row ? 'max-sm:justify-center max-sm:pe-1 sm:pt-4 sm:pb-3' : 'pt-4 pb-3')}>
       <h3 className={cx('subtitle text-balance', large && 'lg:text-2xl!')}>{article.title}</h3>
       <p className={cx('mt-1 text-pretty text-ink-2', row && 'max-sm:hidden')}>{article.excerpt}</p>
-      <p className={cx('text-sm text-ink-3', row ? 'max-sm:mt-1 sm:mt-auto sm:pt-3' : 'mt-auto pt-3')}>{toFa(article.minutes)} دقیقه وقت می‌بره</p>
+      <p className={cx('text-sm text-ink-3', row ? 'max-sm:mt-1 sm:mt-auto sm:pt-3' : 'mt-auto pt-3')}>{toFa(article.minutes)} دقیقه‌ای می‌خونیدش</p>
     </div>
   </Link>
 );

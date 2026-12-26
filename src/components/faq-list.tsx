@@ -1,5 +1,6 @@
 import { Icon } from '@/components/ui/icon';
 import { Link } from '@/components/ui/link';
+import { SampleTag } from '@/components/ui/sample-tag';
 import type { Question } from '@/content/faq';
 
 const down = 'm7 10 5 5 5-5';
@@ -17,6 +18,9 @@ export const FaqList = ({ items, name }: { items: Question[]; name?: string }) =
         </summary>
         <div className="ps-5 pe-6 pb-6 text-ink-2 sm:ps-7 sm:pe-16">
           <p>{item.answer}</p>
+          <SampleTag show={item.sample} className="mt-3 me-4">
+            این جواب نمونه‌ست
+          </SampleTag>
           {item.link && (
             <Link href={item.link.href} className="link mt-2 inline-block py-1 font-semibold text-[#0062ba]">
               {item.link.label}

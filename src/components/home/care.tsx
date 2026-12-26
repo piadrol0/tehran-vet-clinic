@@ -15,7 +15,7 @@ export const Care = () => (
             از کجا بفهمم حالش خوبه؟
           </h2>
           <p className="lead mt-2 max-w-[36rem]">
-            این سه تا عدد رو وقتی سرحاله بگیرید و یه جا بنویسید. روزی که حالش بد بشه، خیلی به دردمون می‌خوره.
+            این سه تا عدد رو یه روز که سرحاله بگیرید و یه جا بنویسید. اگه یه روز حالش بد شد، همین یه یادداشت کلی کمکمون می‌کنه.
           </p>
         </Vitals>
       </div>
@@ -24,7 +24,7 @@ export const Care = () => (
     <section aria-labelledby="articles-title" className="wrap py-(--section)">
       <div className="head">
         <h2 id="articles-title" className="title">
-          چند تا چیز که به درد می‌خوره
+          چیزهایی که کاش زودتر می‌دونستیم
         </h2>
         <MoreLink href="/care">بقیه‌ش رو هم بخونید</MoreLink>
       </div>

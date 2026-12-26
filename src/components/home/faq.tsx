@@ -10,7 +10,7 @@ export const Faq = () => (
       </h2>
       <FaqList items={homeQuestions} name="home-faq" />
       <p className="mt-6 flex flex-wrap items-center justify-center gap-x-5 text-center text-ink-2">
-        جواب سؤالتون اینجا نیست؟
+        سؤالتون اینجا نبود؟
         <MoreLink href="/faq">بقیهٔ سؤال‌ها</MoreLink>
       </p>
     </div>
