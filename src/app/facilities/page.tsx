@@ -10,8 +10,8 @@ import { pageMetadata } from '@/lib/seo';
 import { picture } from '@/lib/pictures';
 
 export const metadata = pageMetadata({
-  title: 'عکس‌های کلینیک',
-  description: 'قبل از اینکه بیاید، با عکس یه چرخ تو کلینیک دامپزشکی طهران بزنید و ببینید تو هر اتاق چی کار می‌کنیم.',
+  title: 'عکس‌های بیمارستان',
+  description: 'قبل از اینکه بیاید، با عکس یه چرخ تو بیمارستان دامپزشکی تهران بزنید و ببینید تو هر اتاق چی کار می‌کنیم.',
   path: '/facilities',
 });
 

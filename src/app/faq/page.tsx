@@ -7,7 +7,7 @@ import { faqSchema, JsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'سؤال‌های پرتکرار',
-  description: 'دفعهٔ اول چی بیارم؟ واکسنش از کِی شروع می‌شه؟ از کجا بفهمم اورژانسیه؟ جواب کوتاه و ساده، از کلینیک دامپزشکی طهران.',
+  description: 'دفعهٔ اول چی بیارم؟ واکسنش از کِی شروع می‌شه؟ از کجا بفهمم اورژانسیه؟ جواب کوتاه و ساده، از بیمارستان دامپزشکی تهران.',
   path: '/faq',
 });
 
@@ -18,7 +18,7 @@ export default function FaqPage() {
       <PageHead
         title="سؤالی دارید؟"
         lead="این‌ها رو زیاد می‌پرسن، ما هم جوابشون رو کوتاه نوشتیم. سؤال شما اینجا نبود؟ زنگ بزنید؛ احتمالاً نفر بعدی هم همون رو می‌پرسه."
-        photo={{ src: picture('photos/page-faq'), alt: 'دامپزشک به حرف‌های همراه یک سگ کوچک گوش می‌دهد', position: '67% 0%' }}
+        photo={{ src: picture('photos/page-faq'), alt: 'توله‌سگ سیاهی که سرش را کج کرده و نگاه می‌کند', position: '58% 30%' }}
       />
       <div className="panel">
         <div className="wrap space-y-[clamp(1.75rem,3.2vw,3rem)] py-(--section)">

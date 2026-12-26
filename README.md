@@ -1,8 +1,8 @@
-# Tehran Veterinary Clinic · کلینیک دامپزشکی طهران
+# Tehran Pet Hospital · بیمارستان دامپزشکی تهران
 
 ![The opening of the site: a blue Persian cat in front of the large word خدمات, next to the title پیشگیری و درمان](src/app/opengraph-image.jpg)
 
-A Persian, right-to-left website for a veterinary clinic: homepage, about, eight service pages, doctors, six pet-care articles, facilities, a three-step appointment form, FAQ and contact. Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. The only runtime dependencies are `next`, `react` and `react-dom`.
+A Persian, right-to-left website for an animal hospital with two branches that never closes: homepage, about, eight service pages, doctors, six pet-care articles, facilities, a three-step appointment form, FAQ and contact. Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. The only runtime dependencies are `next`, `react` and `react-dom`.
 
 ## Run it
 
@@ -26,22 +26,21 @@ The site opens on http://localhost:3000.
 | `npm run typecheck` | Types, including a check that every internal link points to a real page |
 | `npm test` | Booking rules, phone numbers and calendar |
 
-## Before it goes live
+## What is real, and what is still missing
 
-Nothing about the clinic was invented. What is still missing is a placeholder, and placeholders carry a small peach «نمونه» (sample) tag on the site.
+The name, phone numbers, addresses, e-mail, hours, departments and doctors are the hospital's own, as it publishes them on [tehranpet.com](https://www.tehranpet.com/) (read in December 2026). Nothing was invented. Where something is not known yet, the site says so or leaves it out; a small peach «نمونه» (sample) tag marks what only stands in for the real thing.
 
 | What | Where | Note |
 | --- | --- | --- |
-| Phone, email, address, opening hours | `src/content/site.ts` | Replace the value and set `sample: false`. The tag disappears everywhere, and phone, email and address are added to the data search engines read. |
-| WhatsApp, maps (Google, Neshan, Balad), Instagram, Telegram | `src/content/site.ts` | Paste the links. Anything left empty is not shown; without a Google link the map button searches for the clinic by name. |
-| Days and times people can ask for | `src/lib/booking.ts` | Every day can be chosen until the opening hours are known. Then list closed days and half days in `shortDays`, and put real times into the `hint` of each window. |
-| Services | `src/content/services.ts` | What clinics like this usually do. Remove what this one does not offer, then set `servicesAreSamples: false` in `site.ts`; until then the list has the tag and search engines do not get it. |
-| Animals | `src/content/species.ts`, `pets` in `src/lib/booking.ts` | The site welcomes dogs, cats, birds, rabbits and rodents. If that is not so, change it here, in the `description` in `site.ts` and in the service page for birds and small pets. |
-| Doctors | `src/content/doctors.ts` | `name`, `licence` and `bio` are `null` and show as «اسم دکتر» until they are filled in. The departments are samples too. Add portraits as well: the people in the pictures come from a stock library and do not work at the clinic. |
+| Phone, e-mail, Instagram, hours | `site` in `src/content/site.ts` | Real. WhatsApp is still empty: WhatsApp then opens with the text ready and asks who to send it to. |
+| Branches | `branches` in `src/content/site.ts` | Real: phone, address and map links of Kamranieh and Sattari. The first one stands for the hospital wherever there is room for only one address. Search engines get both. |
+| Services | `src/content/services.ts` | Eight pages after the hospital's departments, and `extras` for what else is under the same roof: boarding, grooming, shop, pharmacy, ambulance, travel certificate. |
+| Doctors | `src/content/doctors.ts` | The teams the hospital names itself. The source has no date, so have somebody there read the list. **Missing: the names in surgery and dentistry.** Their `team` is empty; fill it in, and the names also appear on the page of the service. |
+| Photographs | `src/assets/photos` | Stock pictures (see [Pictures](#pictures)), so no face stands next to a doctor's name. After swapping them for the hospital's own, set `photosAreSamples: false` in `site.ts` and update the captions in `src/content/gallery.ts`. |
+| Appointment requests | `APPOINTMENT_WEBHOOK_URL` | Not connected yet, see below. Until then the form says so and hands the visitor the text to send. |
+| Days people can ask for | `src/lib/booking.ts` | Every day, because both branches are open day and night. Closed days would go into `shortDays`. |
 | Comments from owners | `src/content/testimonials.ts` | Nobody has said anything yet, so the list is empty and the homepage leaves the section out. It comes back with the first entry. Real words only, with permission. |
-| FAQ, how a visit goes | `src/content/faq.ts`, `about.ts` | Answers that depend on this clinic (coming without an appointment, prices, which animals) are marked `sample: true`: they have the tag and stay out of the search data. Remove the mark once the clinic agrees. |
-| Photographs | `src/assets/photos` | Stock pictures (see [Pictures](#pictures)). After swapping them for the clinic's own, set `photosAreSamples: false` in `site.ts` and update the captions in `src/content/gallery.ts`. |
-| Pet-care articles and healthy numbers | `src/content/articles.ts`, `species.ts` | Written from the sources linked under each one. Have one of the clinic's vets read them first. |
+| Pet-care articles and healthy numbers | `src/content/articles.ts`, `species.ts` | Written from the sources linked under each one. Have one of the vets read them first. |
 
 ## Appointment requests
 
@@ -89,7 +88,7 @@ src/
     care/       healthy numbers and the breath counter
     gallery/    the photo grid and its viewer
     …           what several pages share: page heads, cards, questions, sources
-  content/      clinic details, services, doctors, articles, comments and FAQ, as typed data
+  content/      details and branches, services, doctors, articles, comments and FAQ, as typed data
   lib/          booking rules, Persian calendar and digits, SEO helpers
   assets/       original pictures
   fonts/        Vazirmatn, cut down to Persian and Latin letters, figures and punctuation
@@ -97,7 +96,7 @@ scripts/        prepares the pictures
 public/img/     the prepared pictures; written by the script, not by hand
 ```
 
-To add a service or an article, add an entry to `services.ts` or `articles.ts`. Its page, links, sitemap entry and structured data follow from it.
+To add a service or an article, add an entry to `services.ts` or `articles.ts`. Its page, links, sitemap entry and structured data follow from it. A new branch is one more entry in `branches`.
 
 ## Pictures
 
@@ -111,7 +110,7 @@ The script writes every size as AVIF and one WebP for older browsers. File names
 
 ## Design notes
 
-- The header is finished. Its files are `layout/header.tsx`, `main-nav.tsx`, `navigation.tsx` and the parts of `ui/` they use, styled in `src/app/globals.css` together with the colours, type sizes and spacing. Everything below the header is styled in `src/app/site.css`, so work there leaves the header alone.
+- The header is finished, and keeps the old spelling «طهران» with its cat-shaped «ط»; everywhere else the hospital goes by its full name. Its files are `layout/header.tsx`, `main-nav.tsx`, `navigation.tsx` and the parts of `ui/` they use, styled in `src/app/globals.css` together with the colours, type sizes and spacing. Everything below the header is styled in `src/app/site.css`, so work there leaves the header alone.
 - Pages lie on the pale blue wall in large rounded panels, and things inside them sit on soft white cards. Bright blue marks what can be pressed and the block that leads to an appointment. Peach means "sample" or "careful".
 - All text is set in Vazirmatn, served from the project: 400 to 600 for text and one heavy cut, 800, for headings. Latin letters are in a separate file that loads only where a page shows some.
 - Text meets WCAG AA contrast, including white on the blue blocks.
@@ -131,13 +130,13 @@ The site speaks the way someone at the front desk would: polite «شما», ever
 - Write whole sentences, as in a conversation. No slogans, no strings of three, no exclamation marks.
 - Leave medical words out, or explain them right there.
 - A button says what it does and for whom: «برای گربه‌تون نوبت بگیرید», not «ادامه».
-- Promise nothing and praise nobody. What the clinic has not confirmed gets the «نمونه» tag.
+- Promise nothing and praise nobody. Say only what the hospital has published or confirmed.
 
 Search titles and descriptions are friendly too, but keep the words people search for (`fullName` in `services.ts`, `search` in `articles.ts`). Descriptions of pictures (`alt`, `photoAlt`) stay in standard written Persian, which screen readers pronounce better.
 
 ## Reviewing the interface with Claude Code
 
-`.claude/skills/ui-ux-pro-max` holds the [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill (version 2.15.0, MIT, without its own tests). Claude Code picks it up in this folder. The site follows its rules for contrast, touch areas, type, spacing, movement and forms. The colours, fonts and styles it suggests are not used, because the clinic has its own. Nothing from it ends up on the website.
+`.claude/skills/ui-ux-pro-max` holds the [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill (version 2.15.0, MIT, without its own tests). Claude Code picks it up in this folder. The site follows its rules for contrast, touch areas, type, spacing, movement and forms. The colours, fonts and styles it suggests are not used, because the site has its own. Nothing from it ends up on the website.
 
 ## What keeps it fast
 
@@ -155,44 +154,45 @@ Search titles and descriptions are friendly too, but keep the words people searc
   [`faces/dog`](https://www.pexels.com/photo/7524671/),
   [`faces/cat`](https://www.pexels.com/photo/20016476/),
   [`faces/bird`](https://www.pexels.com/photo/28914189/),
-  [about-calm](https://www.pexels.com/photo/7468980/),
-  [about-visit](https://www.pexels.com/photo/6235107/),
+  [about-calm](https://www.pexels.com/photo/7469229/),
+  [about-visit](https://www.pexels.com/photo/9341729/),
   [service-checkup](https://www.pexels.com/photo/6816858/),
   [service-vaccination](https://www.pexels.com/photo/6816869/),
   [service-surgery](https://www.pexels.com/photo/6291297/),
   [service-dentistry](https://www.pexels.com/photo/6235113/),
   [service-laboratory](https://www.pexels.com/photo/5721687/),
-  [service-imaging](https://www.pexels.com/photo/6234610/),
+  [service-imaging](https://www.pexels.com/photo/6235053/),
   [service-birds-and-small-pets](https://www.pexels.com/photo/6845635/),
   [service-urgent-care](https://www.pexels.com/photo/6235007/),
-  [doctor-internal](https://www.pexels.com/photo/6234609/),
+  [doctor-internal](https://www.pexels.com/photo/6235018/),
   [doctor-surgery](https://www.pexels.com/photo/6291302/),
-  [doctor-dental](https://www.pexels.com/photo/39550296/),
-  [doctor-imaging](https://www.pexels.com/photo/6234600/),
-  [doctor-birds](https://www.pexels.com/photo/34605570/),
+  [doctor-dental](https://www.pexels.com/photo/1576193/),
+  [doctor-laboratory](https://www.pexels.com/photo/8539727/),
+  [doctor-imaging](https://www.pexels.com/photo/6235234/),
+  [doctor-birds](https://www.pexels.com/photo/17566601/),
   [article-first-year-vaccines](https://www.pexels.com/photo/39550279/),
   [article-toxic-foods](https://www.pexels.com/photo/16234652/),
   [article-when-to-rush](https://www.pexels.com/photo/7421920/),
   [article-polluted-days](https://www.pexels.com/photo/23534154/),
   [article-persian-cat-care](https://www.pexels.com/photo/39550301/),
   [article-bird-signs](https://www.pexels.com/photo/28914195/),
-  [gallery-exam-room](https://www.pexels.com/photo/6235114/),
+  [gallery-exam-room](https://www.pexels.com/photo/6816861/),
   [gallery-ultrasound](https://www.pexels.com/photo/6235660/),
   [gallery-lab](https://www.pexels.com/photo/39550288/),
   [gallery-surgery-room](https://www.pexels.com/photo/39550304/),
-  [gallery-scan](https://www.pexels.com/photo/6235240/),
+  [gallery-scan](https://www.pexels.com/photo/6235232/),
   [gallery-eye](https://www.pexels.com/photo/39550281/),
   [gallery-grooming](https://www.pexels.com/photo/6816853/),
   [gallery-samples](https://www.pexels.com/photo/3735770/),
   [gallery-exam](https://www.pexels.com/photo/6235241/),
   [gallery-waiting](https://www.pexels.com/photo/34002026/),
   [page-about](https://www.pexels.com/photo/31373722/),
-  [page-services](https://www.pexels.com/photo/6235108/),
-  [page-doctors](https://www.pexels.com/photo/6234612/),
-  [page-care](https://www.pexels.com/photo/6589021/),
+  [page-services](https://www.pexels.com/photo/10559203/),
+  [page-doctors](https://www.pexels.com/photo/6816851/),
+  [page-care](https://www.pexels.com/photo/35746326/),
   [page-facilities](https://www.pexels.com/photo/8459996/),
-  [page-faq](https://www.pexels.com/photo/6235118/),
+  [page-faq](https://www.pexels.com/photo/15175664/),
   [page-lost](https://www.pexels.com/photo/3860313/),
-  [booking](https://www.pexels.com/photo/6235008/),
+  [booking](https://www.pexels.com/photo/15102345/),
   [city](https://www.pexels.com/photo/31468385/),
   [`faces/small`](https://www.pexels.com/photo/6845638/).

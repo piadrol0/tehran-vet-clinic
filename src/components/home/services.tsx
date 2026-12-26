@@ -1,9 +1,7 @@
 import { ButtonLink } from '@/components/ui/button';
 import { Picture } from '@/components/ui/picture';
-import { SampleTag } from '@/components/ui/sample-tag';
 import { Word } from '@/components/ui/word';
 import { services } from '@/content/services';
-import { site } from '@/content/site';
 import { picture } from '@/lib/pictures';
 
 const count = ['یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه', 'ده'][services.length - 1];
@@ -29,16 +27,13 @@ export const Services = () => (
         </span>
       </h1>
       <p className="scene-text">
-        {/* On small phones the header has no room for the name, so it is said here. */}
-        <span className="block min-[420px]:hidden">اینجا کلینیک دامپزشکی طهرانه. </span>
-        {count} بخش، یه پرونده. از هر جا شروع کنید، سابقهٔ رفیقتون همراهش می‌مونه.
+        اینجا بیمارستان دامپزشکی تهرانه و شب و روز بازه. {count} بخش، یه پرونده. از هر جا شروع کنید، سابقهٔ رفیقتون همراهش می‌مونه.
       </p>
     </div>
     <div className="scene-go on-dark">
       <ButtonLink href="/services" look="white">
         همهٔ خدمات رو ببینید
       </ButtonLink>
-      <SampleTag show={site.servicesAreSamples}>لیست خدمات نمونه‌ست</SampleTag>
     </div>
   </section>
 );

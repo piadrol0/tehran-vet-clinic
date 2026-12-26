@@ -39,7 +39,7 @@ export const Booking = ({ form: Form, page }: Props) => {
           <Heading id="booking-title" className="title text-(length:--title-m)!">
             چه روزی میاید؟
           </Heading>
-          <p className="mt-3 max-w-[26rem] text-lg text-white">بگید کی رو میارید و چه روزی براتون خوبه. زنگ می‌زنیم و ساعتش رو با هم جور می‌کنیم.</p>
+          <p className="mt-3 max-w-[26rem] text-lg text-white">بگید کی رو میارید و چه روزی براتون خوبه. زنگ می‌زنیم و ساعت و شعبه‌ش رو با هم جور می‌کنیم.</p>
           <a href={site.phone.href} className="btn btn-white btn-sm mt-5 self-start">
             <Icon shape={icons.phone} size={18} />
             عجله دارید؟ زنگ بزنید
@@ -47,10 +47,10 @@ export const Booking = ({ form: Form, page }: Props) => {
           <div className="shot mt-8 min-h-[18rem] grow rounded-[1.75rem]! max-lg:hidden">
             <Photo
               src={picture('photos/booking')}
-              alt="زنی با کلاه خردلی سگ پامرانینش را در اتاق معاینه بغل کرده است"
+              alt="زنی با روسری قهوه‌ای گربه‌اش را بغل کرده و لبخند می‌زند"
               sizes="32vw"
               heights="26rem"
-              position="50% 32%"
+              position="50% 15%"
               lead={page}
             />
           </div>

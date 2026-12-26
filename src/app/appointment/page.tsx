@@ -15,11 +15,11 @@ export const metadata = pageMetadata({
 
 const after = [
   'می‌بینیم کی رو میارید، چی شده و چه روزی براتون خوبه.',
-  'زنگ می‌زنیم و ساعت دقیقش رو با هم می‌ذاریم. اگه سؤالی هم دارید، همون‌جا بپرسید.',
+  'زنگ می‌زنیم و ساعت دقیق و شعبه‌ش رو با هم می‌ذاریم. اگه سؤالی هم دارید، همون‌جا بپرسید.',
   'اگه باید ناشتا باشه یا چیزی با خودتون بیارید، همون پشت تلفن می‌گیم.',
 ];
 
-const questions = ['walk-in', 'price', 'first-visit', 'after-hours'].map((id) => allQuestions.find((item) => item.id === id)!);
+const questions = ['walk-in', 'branch', 'price', 'first-visit', 'after-hours'].map((id) => allQuestions.find((item) => item.id === id)!);
 
 export default function AppointmentPage() {
   return (

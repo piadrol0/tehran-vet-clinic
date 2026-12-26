@@ -3,7 +3,7 @@ import { toFa, toLatinDigits } from './fa.ts';
 
 export const DAYS_AHEAD = 14;
 
-/** Roughly when it suits people. `hint` can become real times, such as «۹ تا ۱۲», once the clinic has confirmed its hours. */
+/** Roughly when it suits people. We are open day and night, so these are wishes; the call settles the hour. */
 export const windows = [
   { id: 'morning', name: 'صبح', hint: 'هرچی زودتر' },
   { id: 'noon', name: 'ظهر', hint: 'وسط روز' },
@@ -15,9 +15,8 @@ type WindowId = (typeof windows)[number]['id'];
 export type ShortDays = Readonly<Record<number, readonly WindowId[]>>;
 
 /**
- * Weekdays on which not everything can be asked for: 0 Sunday … 4 Thursday, 5 Friday, 6 Saturday. Empty, because the
- * clinic has not confirmed its hours; until then people may ask for any day, and the call settles it.
- * With Thursday afternoon and Friday closed this would be `{ 4: ['morning', 'noon'], 5: [] }`.
+ * Weekdays on which not everything can be asked for: 0 Sunday … 4 Thursday, 5 Friday, 6 Saturday. Empty, because both
+ * branches are open every day. With Thursday afternoon and Friday closed this would be `{ 4: ['morning', 'noon'], 5: [] }`.
  */
 const shortDays: ShortDays = {};
 

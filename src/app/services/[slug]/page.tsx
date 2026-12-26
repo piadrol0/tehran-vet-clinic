@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BookingBanner } from '@/components/booking-banner';
-import { DoctorProfile } from '@/components/doctor-profile';
+import { DepartmentTeam } from '@/components/department-team';
 import { PageHead } from '@/components/page-head';
 import { ButtonLink } from '@/components/ui/button';
 import { Fold } from '@/components/ui/fold';
@@ -10,9 +10,8 @@ import * as icons from '@/components/ui/icons';
 import { Link } from '@/components/ui/link';
 import { Photo } from '@/components/ui/photo';
 import { RowLink } from '@/components/ui/row-link';
-import { SampleTag } from '@/components/ui/sample-tag';
 import { articleBySlug } from '@/content/articles';
-import { doctorByService } from '@/content/doctors';
+import { departmentByService } from '@/content/doctors';
 import { serviceBySlug, serviceName, services } from '@/content/services';
 import { site } from '@/content/site';
 import { toFa } from '@/lib/fa';
@@ -34,7 +33,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
 
   const { slug, lead, book, photo, photoAlt, position, includes, prepare, callUs, urgent } = service;
   const name = serviceName(service);
-  const doctor = doctorByService(slug);
+  const department = departmentByService(slug);
   const article = articleBySlug(service.article);
   const trail = [{ label: 'خدمات', href: '/services' as const }];
   const booking = `/appointment?service=${slug}` as const;
@@ -62,7 +61,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
 
   return (
     <>
-      {!site.servicesAreSamples && <JsonLd data={serviceSchema(service)} />}
+      <JsonLd data={serviceSchema(service)} />
       <JsonLd data={breadcrumbSchema(trail, { label: name, path: `/services/${slug}` })} />
 
       <PageHead title={name} lead={lead} trail={trail} photo={{ src: photo, alt: photoAlt, position }}>
@@ -87,9 +86,6 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         <div className="wrap grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-6 py-(--section) lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div className="lg:sticky lg:top-28">
             <h2 className="title">{urgent ? 'اول این‌ها رو بخونید' : 'چی خوبه بدونید؟'}</h2>
-            <SampleTag show={site.servicesAreSamples} className="mt-2">
-              لیست خدمات نمونه‌ست
-            </SampleTag>
           </div>
 
           <div className="space-y-2">
@@ -128,9 +124,9 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
               )}
             </Fold>
             {!urgent && calls}
-            {doctor && (
+            {department && department.team.length > 0 && (
               <Fold heading="h3" title="کدوم دکتر می‌بینتش؟">
-                <DoctorProfile doctor={doctor} within={slug} />
+                <DepartmentTeam department={department} within />
               </Fold>
             )}
             <Fold heading="h3" title="کار دیگه‌ای دارید؟">

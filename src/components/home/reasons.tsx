@@ -52,7 +52,7 @@ export const Reasons = () => (
                 <p className="text-lg">{answer}</p>
                 <p className="mt-1 flex flex-wrap gap-x-6 gap-y-2">
                   {urgent ? (
-                    <MoreLink href="/contact">شمارهٔ کلینیک</MoreLink>
+                    <MoreLink href="/contact">شماره و آدرس</MoreLink>
                   ) : (
                     <MoreLink href={`/appointment?service=${slug}` as '/appointment'}>{service.book}</MoreLink>
                   )}

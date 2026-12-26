@@ -64,13 +64,13 @@ test('past days, far days and unknown values are refused', () => {
   assert.ok(validateBooking({ ...valid, note: 'ا'.repeat(601) }, services, now).note);
 });
 
-test('every day can be asked for until the clinic has confirmed its hours', () => {
+test('every day can be asked for, Thursdays and Fridays as well', () => {
   for (const day of ['2026-12-31', '2027-01-01']) {
     assert.deepEqual(validateBooking({ ...valid, day, window: 'evening' }, services, now), {});
   }
 });
 
-test('days and times the clinic is closed are refused', () => {
+test('days and times we are closed are refused, should there ever be any', () => {
   const short: ShortDays = { 4: ['morning', 'noon'], 5: [] };
   const check = (day: string, window: string) => validateBooking({ ...valid, day, window }, services, now, short);
   assert.match(check('2027-01-01', 'morning').day!, /این روز نیستیم/);
@@ -79,9 +79,9 @@ test('days and times the clinic is closed are refused', () => {
   assert.deepEqual(openWindows({ weekdayIndex: 4 }, short), ['morning', 'noon']);
 });
 
-test('the message contains everything the clinic needs', () => {
+test('the message contains everything we need to call back', () => {
   const text = bookingText(valid, 'معاینه و چکاپ');
   for (const part of ['گربه، نبات', 'معاینه و چکاپ', 'شنبه ۵ دی', 'صبح', 'سارا', '۰۹۱۲۳۴۵۶۷۸۹']) assert.ok(text.includes(part), part);
   assert.ok(!text.includes('توضیح:'));
-  assert.ok(!/ تا [۰-۹]/.test(text), 'no hours the clinic has not confirmed');
+  assert.ok(!/ تا [۰-۹]/.test(text), 'no hour before the call');
 });

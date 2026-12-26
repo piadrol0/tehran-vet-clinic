@@ -3,8 +3,8 @@ import { site } from '@/content/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: site.name,
-    short_name: 'طهران',
+    name: site.fullName,
+    short_name: 'دامپزشکی تهران',
     description: site.description,
     lang: 'fa',
     dir: 'rtl',

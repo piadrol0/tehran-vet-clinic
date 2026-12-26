@@ -12,8 +12,8 @@ import { site } from '@/content/site';
 import { clinicSchema, JsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = {
-  ...pageMetadata({ title: site.name, description: site.description, path: '/' }),
-  title: { absolute: `${site.name} | نوبت آنلاین برای سگ، گربه و پرنده` },
+  ...pageMetadata({ title: site.fullName, description: site.description, path: '/' }),
+  title: { absolute: `${site.fullName} | نوبت آنلاین برای سگ، گربه و پرنده` },
 };
 
 export default function HomePage() {

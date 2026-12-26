@@ -8,7 +8,7 @@ import { fonts } from './style';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s | ${site.name}` },
+  title: { default: site.fullName, template: `%s | ${site.fullName}` },
   description: site.description,
 };
 

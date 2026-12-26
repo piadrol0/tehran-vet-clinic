@@ -1,4 +1,4 @@
-/** What people worry about before they come, and how we answer. The clinic should be able to stand behind every line. */
+/** What people worry about before they come, and how we answer. The hospital should be able to stand behind every line. */
 export const worries = [
   {
     worry: 'نکنه یه عالمه کار اضافه بندازید گردنم؟',
