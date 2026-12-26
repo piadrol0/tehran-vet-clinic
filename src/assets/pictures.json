@@ -257,12 +257,6 @@
     "height": 1640,
     "widths": [360, 540, 720, 960, 1280, 1600, 1800]
   },
-  "photos/scene-dog": {
-    "src": "/img/photos-scene-dog-91ad521f",
-    "width": 1800,
-    "height": 1800,
-    "widths": [360, 540, 720, 960, 1280, 1600, 1800]
-  },
   "photos/service-birds-and-small-pets": {
     "src": "/img/photos-service-birds-and-small-pets-66fd0db3",
     "width": 1600,

@@ -107,7 +107,7 @@ To add a service or an article, add an entry to `services.ts` or `articles.ts`. 
 
 The script writes every size as AVIF and one WebP for older browsers. File names change with their content, so browsers may keep them for a year.
 
-Two animals are cut out on transparent ground: `scene-cat` opens the homepage and `scene-dog` sits in the footer. The cat stays as it is: no filter, no new colours, no other crop.
+`scene-cat`, the cat that opens the homepage, is cut out on transparent ground. It stays as it is: no filter, no new colours, no other crop.
 
 ## Design notes
 
@@ -117,7 +117,8 @@ Two animals are cut out on transparent ground: `scene-cat` opens the homepage an
 - Text meets WCAG AA contrast, including white on the blue blocks.
 - Pages stay short. What somebody needs first is always visible; whatever is long lies folded behind its title (`ui/fold.tsx`). A row whose arrow points down opens in place, one whose arrow points onward (`ui/row-link.tsx`) leads to another page. Folds are the browser's own `<details>`: they need no JavaScript, search engines read them, and a link to the `id` of one opens it. Before adding a section to a page, see whether a fold would do.
 - On phones the booking form starts with one question and unfolds with the first answer.
-- The homepage opens with the services (`home/services.tsx`): the blue cat in the mist, the word خدمات behind it, a title and one button. The footer answers it at dusk: the word طهران, the corgi, when to call, the number and the pages. Large lettering and cut-out animals belong to these two, so keep everything between them quiet.
+- The homepage opens with the services (`home/services.tsx`): the blue cat in the mist, the word خدمات behind it, a title and one button. Large lettering and cut-out animals belong there only, so keep everything after it quiet.
+- The footer is low, without a picture: when to call and the number, and under a thin line the pages, the name and the small print.
 - Title sizes and speeds have names at the top of `site.css` (`--title-s` to `--title-l`, `--quick` to `--far`). Use those instead of new numbers.
 - Below the header, whatever can be pressed answers on at least 44 by 44 pixels. `.tap` gives a small link that much room without changing how it looks.
 - Movement is CSS only and switches off with the visitor's reduced-motion setting. Nothing moves in a loop. Every page can be read without JavaScript.
@@ -148,10 +149,10 @@ Search titles and descriptions are friendly too, but keep the words people searc
 
 ## Credits
 
-- Vazirmatn and El Messiri: SIL Open Font License, texts in `src/fonts`. The large words طهران and خدمات are drawn from El Messiri.
+- Vazirmatn and El Messiri: SIL Open Font License, texts in `src/fonts`. The large word خدمات is drawn from El Messiri.
 - The blue cat that opens the homepage (`scene-cat`) is a generated picture, not a photograph of a real animal.
 - Photographs from [Pexels](https://www.pexels.com/license/), cropped, cut out or adjusted in colour:
-  [scene-dog and `faces/dog`](https://www.pexels.com/photo/7524671/),
+  [`faces/dog`](https://www.pexels.com/photo/7524671/),
   [`faces/cat`](https://www.pexels.com/photo/20016476/),
   [`faces/bird`](https://www.pexels.com/photo/28914189/),
   [about-calm](https://www.pexels.com/photo/7468980/),

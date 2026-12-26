@@ -11,7 +11,7 @@ const count = ['یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', '
 /** Opens the homepage, right under the header: a cat in the mist, the word «خدمات» behind it, and the way to everything we do. */
 export const Services = () => (
   <section aria-labelledby="services-title" className="stage scene">
-    <Word name="services" className="scene-word" />
+    <Word className="scene-word" />
     <div className="scene-animal">
       <Picture
         src={picture('photos/scene-cat')}
