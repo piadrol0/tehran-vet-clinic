@@ -14,7 +14,7 @@ export const Breadcrumbs = ({ trail, current, className }: Props) => (
     <ol className="flex flex-wrap items-center gap-x-2">
       {trail.map(({ label, href }) => (
         <li key={href} className="flex items-center gap-2">
-          <Link href={href} className="link">
+          <Link href={href} className="link tap">
             {label}
           </Link>
           <Icon shape={icons.chevron} size={16} />

@@ -10,8 +10,24 @@
   --shadow-card: 0 1px 2px rgb(var(--shade) / 0.05), 0 1rem 2.25rem -1.25rem rgb(var(--shade) / 0.26);
   --shadow-float: 0 1px 2px rgb(var(--shade) / 0.06), 0 2rem 3.75rem -1.75rem rgb(var(--shade) / 0.46);
   --shadow-blue: 0 0.75rem 1.5rem -0.75rem rgb(0 99 235 / 0.55);
-  --spring: linear(0, 0.42 12%, 0.93 26%, 1.07 38%, 1.08 44%, 1.02 62%, 0.996 78%, 1);
   --section: clamp(2.75rem, 5vw, 5rem);
+
+  /* Text you can press, the pale blue behind small marks, and dark brown on peach. */
+  --link: #0062ba;
+  --tint: #e2eff6;
+  --warn: #5c2a19;
+
+  /* Titles come in three sizes. Everything smaller uses the text sizes of globals.css. */
+  --title-s: clamp(1.875rem, 1.3rem + 2.1vw, 3.25rem);
+  --title-m: clamp(2rem, 1.35rem + 2.6vw, 3.75rem);
+  --title-l: clamp(2.5rem, 1.5rem + 3.6vw, 5rem);
+
+  /* How long things take: an answer to the finger, a change of state, something that moves, something that travels far. */
+  --quick: 200ms;
+  --calm: 320ms;
+  --move: 480ms;
+  --far: 700ms;
+  --spring: linear(0, 0.42 12%, 0.93 26%, 1.07 38%, 1.08 44%, 1.02 62%, 0.996 78%, 1);
 }
 
 @layer components {
@@ -39,15 +55,24 @@
     margin-inline: auto;
   }
 
+  /* The light end of the blue stays clear of the label, however long it is. */
+  :is(main, footer) .btn-primary {
+    background-size: 148% 100%;
+  }
+
   /* Under the mouse the button lifts a little. Turning lighter would make its white label harder to read. */
   :is(main, footer) .btn-primary:hover {
     background-position: right center;
     box-shadow: var(--shadow-blue);
   }
 
+  :is(main, footer) .btn > svg {
+    flex: none;
+  }
+
   /* On the narrowest phones a long label takes a second line instead of pushing the page wide. */
   @media (max-width: 22.49rem) {
-    main .btn {
+    :is(main, footer) .btn {
       gap: 0.75rem;
       padding-inline-start: 1.25rem;
       font-size: 1rem;
@@ -87,10 +112,10 @@
   /* A card you can press: it comes a little closer, and gives way under the finger. */
   .lift {
     transition:
-      transform 480ms var(--ease-settle),
-      box-shadow 480ms var(--ease-settle),
-      background-color 320ms var(--ease-settle),
-      color 320ms var(--ease-settle);
+      transform var(--move) var(--ease-settle),
+      box-shadow var(--move) var(--ease-settle),
+      background-color var(--calm) var(--ease-settle),
+      color var(--calm) var(--ease-settle);
   }
 
   .lift:active {
@@ -124,13 +149,13 @@
   .shot > picture > img {
     position: absolute;
     inset: 0;
-    transition: transform 900ms var(--ease-settle);
+    transition: transform var(--far) var(--ease-settle);
   }
 
   /* ---------------------------------------------------------------- type */
 
   .title {
-    font-size: clamp(1.875rem, 1.3rem + 2.1vw, 3.25rem);
+    font-size: var(--title-s);
     font-weight: 800;
     line-height: 1.36;
   }
@@ -142,7 +167,7 @@
   }
 
   .lead {
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    font-size: var(--text-lg);
     line-height: 1.9;
     text-wrap: pretty;
     color: var(--color-ink-2);
@@ -164,11 +189,11 @@
     gap: 0.375rem;
     min-height: 2.75rem;
     font-weight: 600;
-    color: #0062ba;
+    color: var(--link);
   }
 
   .more > svg {
-    transition: transform 360ms var(--spring);
+    transition: transform var(--calm) var(--spring);
   }
 
   .more:hover > svg {
@@ -179,6 +204,20 @@
     text-decoration: underline;
     text-underline-offset: 0.45em;
     text-decoration-thickness: 1px;
+  }
+
+  /* A short link in a line of text. The thumb gets 44 pixels, the line stays as it is. */
+  .tap {
+    position: relative;
+  }
+
+  .tap::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    inset-inline: min(0px, (100% - 2.75rem) / 2);
+    height: 2.75rem;
+    translate: 0 -50%;
   }
 
   /* ------------------------------------------------- choosing one of a few */
@@ -192,7 +231,7 @@
     grid-auto-flow: column;
     padding: 0.3125rem;
     border-radius: 1.25rem;
-    background: #e2eff6;
+    background: var(--tint);
   }
 
   .seg::before {
@@ -206,7 +245,7 @@
     background: var(--color-azure);
     box-shadow: var(--shadow-blue);
     transform: translateX(calc(var(--at, 0) * -100%));
-    transition: transform 620ms var(--spring);
+    transition: transform var(--far) var(--spring);
   }
 
   .seg:has(label:nth-of-type(2) :checked) {
@@ -227,7 +266,7 @@
     border-radius: 0.9375rem;
     font-weight: 600;
     white-space: nowrap;
-    transition: color 240ms var(--ease-settle);
+    transition: color var(--quick) var(--ease-settle);
   }
 
   .seg > label:has(:checked) {
@@ -244,7 +283,7 @@
     height: 2.375rem;
     border-radius: 999px;
     object-fit: cover;
-    transition: transform 520ms var(--spring);
+    transition: transform var(--move) var(--spring);
   }
 
   @media (max-width: 29.99rem) {
@@ -292,10 +331,10 @@
     font-weight: 500;
     white-space: nowrap;
     transition:
-      background-color 240ms var(--ease-settle),
-      box-shadow 240ms var(--ease-settle),
-      color 240ms var(--ease-settle),
-      transform 420ms var(--spring);
+      background-color var(--quick) var(--ease-settle),
+      box-shadow var(--quick) var(--ease-settle),
+      color var(--quick) var(--ease-settle),
+      transform var(--move) var(--spring);
   }
 
   .chip:hover {
@@ -326,7 +365,7 @@
   }
 
   .pop {
-    animation: pop 520ms var(--spring) backwards;
+    animation: pop var(--move) var(--spring) backwards;
   }
 
   /* A plain list. The dots take their size and place from the text. */
@@ -363,9 +402,9 @@
     background: #fff center / 1.125rem no-repeat;
     appearance: none;
     transition:
-      background-color 200ms var(--ease-settle),
-      border-color 200ms var(--ease-settle),
-      transform 420ms var(--spring);
+      background-color var(--quick) var(--ease-settle),
+      border-color var(--quick) var(--ease-settle),
+      transform var(--move) var(--spring);
   }
 
   .tick:hover > input {
@@ -388,820 +427,142 @@
     text-decoration-color: rgb(58 91 109 / 0.5);
   }
 
-  /* ------------------------------------------------------ opening scene
+  /* ------------------------------------------------------- opening scene
 
-     The chosen animal sits on misty ground with the name of the clinic behind it, and looks at what lies in front:
-     a white card with a raised tab that asks who is coming, and two panes of frosted glass beside it. */
+     A cat in the mist with the word «خدمات» behind it, right under the header. The shade that carries the white text
+     rises from below on narrow screens, and comes out of the corner on wide ones, where the light stays in the middle. */
 
-  .hero {
-    --edge: 0.625rem;
+  .scene {
+    /* What the header takes from the top. */
+    --clear: 3.75rem;
+    --indent: clamp(2.25rem, 3.6vw, 4rem);
+    --stage-shade: linear-gradient(
+      180deg,
+      rgb(66 113 134 / 0) calc(var(--clear) + 6.5rem),
+      rgb(66 113 134 / 0.96) calc(var(--clear) + clamp(15.5rem, 76vw - 5.5rem, 27.5rem)),
+      rgb(66 113 134 / 0.96) calc(100% - 3rem),
+      rgb(74 120 141 / 0.95) 100%
+    );
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--edge);
-    padding: var(--header) var(--edge) var(--edge);
-    background:
-      radial-gradient(72% 34% at 50% 58%, rgb(233 248 254 / 0.95), rgb(233 248 254 / 0.6) 46%, rgb(233 248 254 / 0)),
-      linear-gradient(180deg, var(--color-mist) var(--header), #b9d3de 60%, #a5c4d2);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    margin-top: var(--gutter);
+    padding: calc(var(--clear) + 0.5rem) var(--pad) calc(var(--pad) + 0.375rem);
   }
 
-  .hero-words {
-    grid-column: 1 / -1;
-    padding: 0.25rem calc(var(--pad) - var(--edge)) 0;
+  .scene-word {
+    --word-ink: linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.4) 44%, rgb(255 255 255 / 0) 96%);
+    position: absolute;
+    z-index: -2;
+    top: calc(var(--clear) + 1.5rem);
+    left: 50%;
+    width: min(92%, 34rem);
+    translate: -50% 0;
   }
 
-  .hero-title {
-    font-size: clamp(2.75rem, 13.6vw, 6rem);
-    font-weight: 800;
-    line-height: 1.24;
-  }
-
-  .hero-title > span {
-    display: block;
-  }
-
-  .hero-words > .lead {
-    max-width: 30rem;
-    margin-top: 0.5rem;
-    text-wrap: balance;
-  }
-
-  @media (max-width: 39.99rem) {
-    .hero-words > .lead {
-      font-size: 1rem;
-      line-height: 1.8;
-    }
-  }
-
-  /* The name and the animal. On wide screens they fill the whole stage and everything else lies on top. */
-  .hero-scene {
-    position: relative;
+  .scene-animal {
     z-index: -1;
-    grid-column: 1 / -1;
-    height: clamp(12rem, 53vw, 30rem);
-    margin-inline: calc(-1 * var(--edge));
+    display: grid;
+    grid-template: 100% / 100%;
+    justify-items: center;
+    height: min(82vw, 34rem);
+    margin: 0 calc(-1 * var(--pad)) clamp(-9rem, -20vw, -5rem);
+    -webkit-mask-image: linear-gradient(#000 60%, transparent 97%);
+    mask-image: linear-gradient(#000 60%, transparent 97%);
     pointer-events: none;
   }
 
-  .hero-name {
-    --word-ink: linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.46) 46%, rgb(255 255 255 / 0) 96%);
-    position: absolute;
-    top: 0.75rem;
-    left: 50%;
-    width: 94%;
-    transform: translateX(-50%);
-  }
-
-  .hero-animal {
-    position: absolute;
-    bottom: -5rem;
-    left: 50%;
-    height: calc(100% + 5rem);
-    aspect-ratio: 1;
-    transform: translateX(-50%);
-    -webkit-mask-image: linear-gradient(#000 60%, transparent 95%);
-    mask-image: linear-gradient(#000 60%, transparent 95%);
-  }
-
-  /* One sinks away while the next one comes up in its place. */
-  .hero-animal img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transition:
-      opacity 520ms var(--ease-settle),
-      transform 900ms var(--ease-settle),
-      display 520ms allow-discrete;
-  }
-
-  .hero-animal img[hidden] {
-    opacity: 0;
-    transform: translateY(6%);
-  }
-
-  @starting-style {
-    [data-chosen] .hero-animal img {
-      opacity: 0;
-      transform: translateY(6%);
-    }
-  }
-
-  /* Who is coming? */
-  .hero-who {
-    --rise: 2.75rem;
-    position: relative;
-    z-index: 2;
-    grid-area: 3 / 1 / 4 / -1;
-    /* The corner cut out of the card would still catch fingers meant for what shows through it. */
-    pointer-events: none;
-  }
-
-  .hero-card {
-    filter: drop-shadow(0 1rem 1.5rem rgb(var(--shade) / 0.2));
-  }
-
-  /* White paper with a raised tab at its start. The outline is a mask, and the tab keeps its shape at every width. */
-  .folder {
-    --tab: 4.25rem;
-    --curve: 4rem;
-    --r: 1.75rem;
-    --slope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 88' preserveAspectRatio='none'%3E%3Cpath d='M90 0C66 0 50 13 45 35L41 53C36 75 22 88 0 88H90Z'/%3E%3C/svg%3E");
-    /* Straight layers run past the box on purpose: the box draws the edge, so no layer can round to its own pixel. */
-    --outline:
-      linear-gradient(#000 0 0) right -4px top -4px / calc(var(--tab) + 5px) calc(var(--rise) + 5px) no-repeat,
-      var(--slope) right var(--tab) top 0 / var(--curve) calc(var(--rise) + 0.5px) no-repeat,
-      radial-gradient(circle at 100% 100%, #000 calc(var(--r) - 0.5px), transparent calc(var(--r) + 0.5px)) left 0 top var(--rise) /
-        var(--r) var(--r) no-repeat,
-      linear-gradient(#000 0 0) right -4px top var(--rise) / calc(100% - var(--r) + 5px) calc(var(--r) + 1px) no-repeat,
-      linear-gradient(#000 0 0) left -4px bottom -4px / calc(100% + 8px) calc(100% - var(--rise) - var(--r) + 4.5px) no-repeat;
-    position: relative;
-    padding: calc(var(--rise) + 1.625rem) 1.125rem 0.75rem;
-    border-radius: var(--r) var(--r) 0 0;
-    background: #fff;
-    -webkit-mask: var(--outline);
-    mask: var(--outline);
-  }
-
-  .folder > *,
-  .hero-actions > * {
-    pointer-events: auto;
-  }
-
-  .hero-face {
-    position: absolute;
-    top: 0.5rem;
-    inset-inline-start: 1rem;
-    width: 3.5rem;
-    height: 3.5rem;
-  }
-
-  .hero-face img {
-    position: absolute;
-    inset: 0;
-    border-radius: 999px;
-    transition:
-      opacity 300ms var(--ease-settle),
-      transform 620ms var(--spring),
-      display 300ms allow-discrete;
-  }
-
-  .hero-face img[hidden] {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-
-  @starting-style {
-    [data-chosen] .hero-face img {
-      opacity: 0;
-      transform: scale(0.6);
-    }
-  }
-
-  .hero-who .seg {
-    margin-top: 0.625rem;
-  }
-
-  .hero-who .seg > label {
-    min-height: 3rem;
-  }
-
-  .hero-bring {
-    min-height: 4.5rem;
-    padding-block: 0.625rem;
-    color: var(--color-ink-2);
-    font-size: 0.9375rem;
-    line-height: 1.7;
-  }
-
-  @media (min-width: 34.25rem) and (max-width: 47.99rem) {
-    .hero-bring {
-      min-height: 3rem;
-    }
-  }
-
-  .hero-go {
-    position: absolute;
-    top: calc(var(--rise) + 0.625rem);
-    left: 0.625rem;
-    border-radius: 999px;
-  }
-
-  /* A small bird comes in past the big name, turns and sits down on the white card. On phones it takes the tab and faces
-     left; on wider screens the whole flight is mirrored and ends on the edge beside the tab. */
-  .hero-bird {
-    --bird: 4rem;
-    --from: -92vw;
-    --turn: 3vw;
-    --height: -45vw;
-    --flight: 2300ms;
-    position: absolute;
-    top: calc(var(--bird) * -0.628);
-    right: 1.125rem;
-    width: var(--bird);
-    pointer-events: none;
-    transition:
-      opacity 240ms var(--ease-settle),
-      translate 420ms var(--ease-settle),
-      display 240ms allow-discrete;
-  }
-
-  .hero-bird:not([data-bird]),
-  [data-bird='sits'] > .bird-path {
-    display: none;
-  }
-
-  .hero-bird[hidden] {
-    opacity: 0;
-    translate: 0 -2rem;
-  }
-
-  .bird-sitting {
-    width: 100%;
-    height: auto;
-  }
-
-  .bird-path {
-    position: absolute;
-    top: calc(var(--bird) * -0.275);
-    left: calc(var(--bird) * -0.397);
-    width: calc(var(--bird) * 1.75);
-  }
-
-  .bird-view {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    aspect-ratio: 320 / 286;
-  }
-
-  /* Five moments of a wingbeat side by side, the first one on the left. */
-  .bird-wings {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 500%;
+  .scene-animal img {
+    width: auto;
     max-width: none;
     height: 100%;
   }
 
-  [data-bird='flies'] > .bird-path {
-    animation: bird-across var(--flight) 300ms both;
+  .scene-words {
+    position: relative;
+    color: #fff;
   }
 
-  [data-bird='flies'] .bird-view {
-    animation:
-      bird-down var(--flight) 300ms both,
-      bird-banks var(--flight) 300ms ease-in-out both,
-      bird-nears var(--flight) 300ms ease-in-out both;
+  .scene-title {
+    font-size: var(--title-l);
+    font-weight: 800;
+    line-height: 1.32;
   }
 
-  [data-bird='flies'] .bird-wings {
-    animation: bird-beats 1184ms 300ms steps(5, jump-none) 2;
+  .scene-title > span {
+    display: block;
   }
 
-  [data-bird='flies'] > picture > .bird-sitting {
-    animation: bird-lands 460ms calc(var(--flight) + 220ms) both;
+  .scene-title > span + span,
+  .scene-text,
+  .scene-go {
+    padding-inline-start: var(--indent);
   }
 
-  @media (min-width: 48rem) {
-    .hero-bird {
-      --bird: 6.25rem;
-      --from: -84vw;
-      --turn: 26vw;
-      --height: -25rem;
-      top: calc(var(--rise) - var(--bird) * 0.628);
-      right: auto;
-      left: 1.75rem;
-      transform: scaleX(-1);
-    }
+  .scene-title > span > span {
+    color: #c3dbe6;
   }
 
-  @media (min-width: 80rem) {
-    .hero-bird {
-      --bird: 7.25rem;
-      --turn: 15vw;
-      --height: max(7rem - 62svh, -35rem);
-    }
+  .scene-text {
+    max-width: calc(21.5rem + var(--indent));
+    margin-top: 0.75rem;
+    font-size: var(--text-lg);
+    line-height: 1.85;
   }
 
-  @keyframes bird-across {
-    0% {
-      translate: var(--from) 0;
-      animation-timing-function: cubic-bezier(0.2, 0.5, 0.5, 1);
-    }
-    56% {
-      translate: var(--turn) 0;
-      animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
-    }
-    96% {
-      opacity: 1;
-    }
-    100% {
-      translate: 0 0;
-      opacity: 0;
-    }
-  }
-
-  @keyframes bird-down {
-    0%,
-    24% {
-      translate: 0 var(--height);
-      animation-timing-function: cubic-bezier(0.5, 0, 0.35, 1);
-    }
-    100% {
-      translate: 0 0;
-    }
-  }
-
-  @keyframes bird-banks {
-    0%,
-    36% {
-      rotate: 2deg;
-    }
-    74% {
-      rotate: -32deg;
-    }
-    100% {
-      rotate: -14deg;
-    }
-  }
-
-  @keyframes bird-nears {
-    0% {
-      scale: 0.45;
-    }
-    84% {
-      scale: 1.1;
-    }
-    100% {
-      scale: 1;
-    }
-  }
-
-  /* Eight wingbeats to a round. React listens for the end of every round, so each one costs the page some work. */
-  @keyframes bird-beats {
-    0%,
-    12.5%,
-    25%,
-    37.5%,
-    50%,
-    62.5%,
-    75%,
-    87.5%,
-    100% {
-      transform: translateX(0);
-    }
-    6.25%,
-    18.75%,
-    31.25%,
-    43.75%,
-    56.25%,
-    68.75%,
-    81.25%,
-    93.75% {
-      transform: translateX(-80%);
-    }
-  }
-
-  @keyframes bird-lands {
-    0% {
-      opacity: 0;
-      transform: translateY(-9%);
-    }
-    22% {
-      opacity: 1;
-    }
-    50% {
-      transform: translateY(2.5%) scaleY(0.96);
-    }
-    100% {
-      transform: none;
-    }
-  }
-
-  /* On phones the buttons are the lower half of the white card. */
-  .hero-actions {
-    z-index: 3;
+  .scene-go {
     display: flex;
     flex-wrap: wrap;
-    grid-area: 4 / 1 / 5 / -1;
-    gap: 0.625rem;
-    margin-top: -1px;
-    padding: 0 1.125rem 1.125rem;
-    border-radius: 0 0 1.75rem 1.75rem;
-    background: #fff;
-    pointer-events: none;
-  }
-
-  .hero-actions > .btn {
-    flex-grow: 1;
-  }
-
-  .hero-actions > .btn-primary {
-    justify-content: space-between;
-  }
-
-  .hero-actions > .btn-white {
-    box-shadow: inset 0 0 0 1px rgb(var(--shade) / 0.22);
-  }
-
-  /* Frosted glass. It only blurs where something lies behind it. */
-  .glass {
-    border: 1px solid rgb(255 255 255 / 0.8);
-    background: linear-gradient(155deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.38));
-  }
-
-  .corner {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 999px;
-    color: var(--color-ink-2);
-    background: rgb(255 255 255 / 0.6);
-    transition:
-      background-color 240ms var(--ease-settle),
-      color 240ms var(--ease-settle);
-  }
-
-  .corner-white {
-    background: #fff;
-    box-shadow: 0 0.375rem 1rem -0.25rem rgb(var(--shade) / 0.32);
-  }
-
-  .corner > .icon {
-    transition: transform 320ms var(--ease-settle);
-  }
-
-  a:hover > .corner,
-  a:focus-visible > .corner {
-    color: #fff;
-    background: var(--color-azure);
-  }
-
-  a:hover > .corner > .icon {
-    transform: translate(-2px, -2px);
-  }
-
-  .hero-tile {
-    container-type: inline-size;
-    position: relative;
-    display: flex;
-    grid-row: 5;
-    align-items: flex-end;
-    min-height: 13rem;
-    margin-top: var(--edge);
-    padding: 1rem;
-    border-radius: 1.75rem;
-  }
-
-  .hero-tile > .corner {
-    position: absolute;
-    top: 0.625rem;
-    left: 0.625rem;
-  }
-
-  .hero-first img {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    width: 4.25rem;
-    height: 4.5rem;
-    border-radius: 1.125rem;
-    object-fit: cover;
-    object-position: 50% 10%;
-  }
-
-  @container (min-width: 11.5rem) {
-    .hero-first > span:not(.corner) {
-      margin-inline-start: 42cqw;
-    }
-
-    .hero-first img {
-      width: 40cqw;
-      height: calc(100% - 1.5rem);
-    }
-  }
-
-  .hero-label {
-    display: inline-block;
-    padding: 0.125rem 0.75rem;
-    border: 1px solid rgb(var(--shade) / 0.3);
-    border-radius: 999px;
-    font-size: 0.8125rem;
-    line-height: 1.7;
-    white-space: nowrap;
-  }
-
-  .hero-tile-title {
-    display: block;
-    margin-top: 0.375rem;
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.6;
-    text-wrap: balance;
-  }
-
-  /* The heart keeps the pace that the number says. */
-  .heart {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.875rem;
-    color: #a63f27;
-    background: var(--color-peach);
-  }
-
-  .beat {
-    fill: currentColor;
-    animation: beat calc(var(--beat, 1s) * 4) linear calc(var(--beats, 4) / 4);
-  }
-
-  .hero-figure {
-    display: flex;
-    align-items: baseline;
-    gap: 0.14em;
-    font-size: clamp(2.5rem, 25cqi, 4.5rem);
-    font-weight: 300;
-    line-height: 1.15;
-    white-space: nowrap;
-  }
-
-  .hero-figure > small {
-    font-size: 0.36em;
-    font-weight: 400;
-  }
-
-  .hero-note {
-    display: block;
-    margin-top: 0.25rem;
-    color: var(--color-ink-2);
-    font-size: 0.875rem;
-    line-height: 1.7;
-  }
-
-  /* The people who will see them. */
-  .hero-team {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    grid-area: 3 / 1 / 4 / -1;
     align-items: center;
-    align-self: start;
-    justify-self: end;
-    gap: 0.5rem;
-    width: max-content;
-    margin-top: -0.375rem;
-    padding: 0.1875rem 0.1875rem 0.1875rem 0.875rem;
-    border-radius: 999px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    white-space: nowrap;
+    gap: 0.75rem 1rem;
+    margin-top: 1.25rem;
   }
 
-  .hero-team-faces {
-    display: flex;
-    flex: none;
-  }
-
-  .hero-team-faces img {
-    width: 2.125rem;
-    height: 2.125rem;
-    border-radius: 999px;
-    box-shadow: 0 0 0 2px #fff;
-  }
-
-  .hero-team-faces > picture + picture > img {
-    margin-inline-start: -0.6875rem;
-  }
-
-  @media (max-width: 89.99rem) {
-    .hero-team-faces > picture:nth-child(4) {
-      display: none;
-    }
-  }
-
-  .hero-team-tag {
-    position: absolute;
-    top: -0.75rem;
-    left: 1rem;
-  }
-
-  /* The narrowest phones: less room between the pill and the tab of the card. */
-  @media (max-width: 22.49rem) {
-    .folder {
-      --curve: 3.25rem;
+  /* Phones held sideways are wide enough as well, and too low for anything else. */
+  @media (min-width: 64rem), (min-width: 40rem) and (max-height: 30rem) {
+    .scene {
+      --clear: 4rem;
+      --corner: rgb(84 126 146 / 0.6) 0%, rgb(92 134 153 / 0.36) 42%, rgb(106 143 162 / 0.12) 76%, rgb(116 154 171 / 0) 100%;
+      --stage-shade: radial-gradient(34% 62% at 100% 100%, var(--corner)), radial-gradient(34% 62% at 0% 100%, var(--corner));
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      /* Fills the first screen, unless that would make it too tall for its width. */
+      min-height: min(max(38.5rem, 54vw), 100svh - 2 * var(--gutter), 58rem);
+      padding-block: calc(var(--header) + 1rem) var(--pad);
     }
 
-    .hero-team {
-      gap: 0.375rem;
-      font-size: 0.8125rem;
-    }
-  }
-
-  @media (max-width: 20.99rem) {
-    .hero-team-faces > picture:nth-child(3) {
-      display: none;
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .glass {
-      -webkit-backdrop-filter: blur(1.25rem) saturate(1.2);
-      backdrop-filter: blur(1.25rem) saturate(1.2);
+    .scene-word {
+      top: calc(var(--header) + 2rem);
+      width: min(82%, 78rem);
     }
 
-    .hero-scene {
-      container-type: size;
+    .scene-animal {
       position: absolute;
-      inset: 0;
+      inset: var(--clear) 0 0;
       height: auto;
       margin: 0;
+      -webkit-mask-image: linear-gradient(#000 78%, transparent 104%);
+      mask-image: linear-gradient(#000 78%, transparent 104%);
     }
 
-    .hero-animal {
-      width: var(--size);
-      height: var(--size);
-    }
-
-    .folder {
-      padding-bottom: 0.625rem;
-      border-radius: var(--r);
-    }
-  }
-
-  /* Tablets: words on one side, the animal on the other, the cards in a row in front of both. */
-  @media (min-width: 48rem) and (max-width: 79.99rem) {
-    .hero {
-      --edge: 1.25rem;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr) minmax(0, 1fr);
-      column-gap: 0.75rem;
-      background:
-        radial-gradient(60% 46% at 30% 78%, rgb(236 249 255 / 0.95), rgb(232 247 254 / 0.62) 46%, rgb(228 244 251 / 0)),
-        linear-gradient(180deg, var(--color-mist) var(--header), #bad4df 56%, #a2c2d0);
-    }
-
-    .hero-title {
-      font-size: clamp(4.25rem, min(9.4vw, 11.5svh), 6rem);
-      line-height: 1.2;
-    }
-
-    .hero-words > .lead {
-      max-width: min(25rem, 47vw);
-    }
-
-    .hero-actions {
-      grid-area: 2 / 1 / 3 / -1;
-      margin: 1.25rem calc(var(--pad) - var(--edge)) 0;
-      padding: 0;
-      background: none;
-    }
-
-    .hero-actions > .btn {
-      flex-grow: 0;
-    }
-
-    .hero-actions > .btn-white {
-      box-shadow: none;
-    }
-
-    .hero-name {
-      top: calc(var(--header) + 0.75rem);
-      left: 25%;
-      width: 45cqw;
-    }
-
-    .hero-animal {
-      --size: min(100cqh - var(--header) - 9rem, 58cqw);
-      bottom: 6rem;
-      left: 27%;
-    }
-
-    .hero-who {
-      grid-area: 3 / 2 / 4 / 3;
-      align-self: end;
-      margin-top: 2rem;
-    }
-
-    .hero-tile {
-      grid-row: 3;
-      align-self: end;
-      margin: 0;
-    }
-
-    .hero-pulse {
-      grid-column: 3;
-    }
-
-    .hero-team {
-      grid-area: 2 / 3 / 3 / 4;
-      align-self: end;
-      margin: 0;
-    }
-  }
-
-  @media (min-width: 80rem) {
-    .hero {
-      grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr) minmax(0, 1.28fr) minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) auto auto;
-      column-gap: 0.875rem;
-      min-height: min(calc(100svh - 2 * var(--gutter)), 58rem);
-      padding: var(--header) var(--pad) clamp(1.25rem, 2.7vw, 2.75rem);
-      background:
-        radial-gradient(46% 62% at 48% 104%, rgb(236 249 255 / 0.98), rgb(232 247 254 / 0.72) 42%, rgb(228 244 251 / 0)),
-        linear-gradient(180deg, var(--color-mist) var(--header), #bad4df 48%, #9fc0cf);
-    }
-
-    .hero-words {
-      grid-area: 1 / 1 / 4 / 2;
-      align-self: end;
-      margin-bottom: 5.5rem;
-      padding: 0;
-    }
-
-    .hero-title {
-      font-size: clamp(3.75rem, 5.4vw, 6.25rem);
-    }
-
-    .hero-words > .lead {
-      margin-top: 0.75rem;
-    }
-
-    .hero-actions {
-      grid-area: 3 / 1 / 4 / 2;
-      flex-wrap: nowrap;
-      align-self: end;
+    /* In the corner opposite the text, which reads from right to left. */
+    .scene-go {
+      flex-direction: row-reverse;
       margin: 0;
       padding: 0;
-      background: none;
     }
 
-    .hero-actions > .btn {
-      flex-grow: 0;
-    }
-
-    .hero-actions > .btn-white {
-      box-shadow: none;
-    }
-
-    .hero-name {
-      top: calc(var(--header) + 0.5rem);
-      width: min(90cqw, 132cqh);
-    }
-
-    .hero-animal {
-      --size: min(100cqh - var(--header) - 0.5rem, 51cqw);
-      bottom: 0;
-      -webkit-mask-image: linear-gradient(#000 62%, transparent 92%);
-      mask-image: linear-gradient(#000 62%, transparent 92%);
-    }
-
-    .hero-who {
-      grid-area: 1 / 3 / 4 / 4;
-      align-self: end;
-    }
-
-    .hero-tile {
-      grid-row: 3;
-      align-self: end;
-      min-height: 12.25rem;
-      margin: 0;
-    }
-
-    .hero-first {
-      grid-column: 2;
-    }
-
-    .hero-pulse {
-      grid-column: 4;
-    }
-
-    .hero-team {
-      grid-area: 2 / 4 / 3 / 5;
-      justify-self: end;
-      margin: 0 0 1rem;
-    }
-  }
-
-  /* A low window, as on a small laptop: the headline stays clear of the name behind it. */
-  @media (min-width: 80rem) and (max-height: 54rem) {
-    .hero-words {
-      margin-bottom: 4.75rem;
-    }
-
-    .hero-title {
-      font-size: clamp(3.25rem, min(5.4vw, 8.6svh), 6.25rem);
-      line-height: 1.2;
-    }
-
-    .hero-words > .lead {
-      margin-top: 0.375rem;
-      font-size: 1.0625rem;
-      line-height: 1.8;
+    /* An ellipse out of the corner, tied to the text: the first line is short, the lines below it reach further. */
+    .scene-words::before {
+      --fall: #000 64%, rgb(0 0 0 / 0.94) 69%, rgb(0 0 0 / 0.72) 77%, rgb(0 0 0 / 0.42) 85%, rgb(0 0 0 / 0.16) 93%, transparent 100%;
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: calc(-1 * min(10rem, 22svh)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * min(23rem, 25.6vw));
+      background: rgb(72 113 132 / 0.95);
+      -webkit-mask-image: radial-gradient(100% 100% at 100% 100%, var(--fall));
+      mask-image: radial-gradient(100% 100% at 100% 100%, var(--fall));
+      pointer-events: none;
     }
   }
 
@@ -1220,13 +581,13 @@
   }
 
   .page-title {
-    font-size: clamp(2.625rem, 1.6rem + 4.1vw, 5.5rem);
+    font-size: var(--title-l);
     font-weight: 800;
     line-height: 1.28;
   }
 
   .page-title-long {
-    font-size: clamp(2rem, 1.35rem + 2.5vw, 3.75rem);
+    font-size: var(--title-m);
     line-height: 1.4;
   }
 
@@ -1291,143 +652,10 @@
     }
   }
 
-  /* ------------------------------------------------------- services scene
-
-     A cat in the mist with the word «خدمات» behind it. The shade that carries the white text rises from below on narrow
-     screens, and comes out of the corner on wide ones, where the light stays in the middle. */
-
-  .scene {
-    --indent: clamp(2.25rem, 3.6vw, 4rem);
-    --stage-shade: linear-gradient(
-      180deg,
-      rgb(66 113 134 / 0) 6.5rem,
-      rgb(66 113 134 / 0.96) clamp(15.5rem, 76vw - 5.5rem, 27.5rem),
-      rgb(66 113 134 / 0.96) calc(100% - 3rem),
-      rgb(74 120 141 / 0.95) 100%
-    );
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: end;
-    margin-top: var(--gutter);
-    padding: 0.5rem var(--pad) calc(var(--pad) + 0.375rem);
-  }
-
-  .scene-word {
-    --word-ink: linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.4) 44%, rgb(255 255 255 / 0) 96%);
-    position: absolute;
-    z-index: -2;
-    top: 1.5rem;
-    left: 50%;
-    width: min(92%, 34rem);
-    translate: -50% 0;
-  }
-
-  .scene-animal {
-    z-index: -1;
-    display: grid;
-    grid-template: 100% / 100%;
-    justify-items: center;
-    height: clamp(16.5rem, 82vw, 34rem);
-    margin-bottom: clamp(-9rem, -20vw, -5rem);
-    -webkit-mask-image: linear-gradient(#000 60%, transparent 97%);
-    mask-image: linear-gradient(#000 60%, transparent 97%);
-    pointer-events: none;
-  }
-
-  .scene-animal img {
-    width: auto;
-    max-width: none;
-    height: 100%;
-  }
-
-  .scene-words {
-    position: relative;
-    color: #fff;
-  }
-
-  .scene-title {
-    font-size: clamp(2.5rem, 1.5rem + 3.6vw, 5rem);
-    font-weight: 800;
-    line-height: 1.32;
-  }
-
-  .scene-title > span {
-    display: block;
-  }
-
-  .scene-title > span + span,
-  .scene-text,
-  .scene-go {
-    padding-inline-start: var(--indent);
-  }
-
-  .scene-title > span > span {
-    color: #c3dbe6;
-  }
-
-  .scene-text {
-    max-width: calc(21.5rem + var(--indent));
-    margin-top: 0.75rem;
-    font-size: var(--text-lg);
-    line-height: 1.85;
-  }
-
-  .scene-go {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1rem;
-    margin-top: 1.25rem;
-  }
-
-  @media (min-width: 64rem) {
-    .scene {
-      --corner: rgb(84 126 146 / 0.6) 0%, rgb(92 134 153 / 0.36) 42%, rgb(106 143 162 / 0.12) 76%, rgb(116 154 171 / 0) 100%;
-      --stage-shade: radial-gradient(34% 62% at 100% 100%, var(--corner)), radial-gradient(34% 62% at 0% 100%, var(--corner));
-      grid-template-columns: auto auto;
-      justify-content: space-between;
-      min-height: clamp(32rem, 47.5vw, 46rem);
-      padding-block: var(--pad);
-    }
-
-    .scene-word {
-      top: 6%;
-      width: min(82%, 78rem);
-    }
-
-    .scene-animal {
-      position: absolute;
-      inset: auto 0 0;
-      height: 101%;
-      margin: 0;
-      -webkit-mask-image: linear-gradient(#000 78%, transparent 104%);
-      mask-image: linear-gradient(#000 78%, transparent 104%);
-    }
-
-    /* In the corner opposite the text, which reads from right to left. */
-    .scene-go {
-      flex-direction: row-reverse;
-      margin: 0;
-      padding: 0;
-    }
-
-    /* An ellipse out of the corner, tied to the text: the first line is short, the lines below it reach further. */
-    .scene-words::before {
-      --fall: #000 64%, rgb(0 0 0 / 0.94) 69%, rgb(0 0 0 / 0.72) 77%, rgb(0 0 0 / 0.42) 85%, rgb(0 0 0 / 0.16) 93%, transparent 100%;
-      content: '';
-      position: absolute;
-      z-index: -1;
-      inset: -10rem calc(-1 * var(--pad)) calc(-1 * var(--pad)) -23rem;
-      background: rgb(72 113 132 / 0.95);
-      -webkit-mask-image: radial-gradient(100% 100% at 100% 100%, var(--fall));
-      mask-image: radial-gradient(100% 100% at 100% 100%, var(--fall));
-      pointer-events: none;
-    }
-  }
-
   /* -------------------------------------------------------------- reading */
 
   .reading {
+    max-width: 41rem;
     font-size: var(--text-lg);
     line-height: 1.95;
   }
@@ -1453,7 +681,7 @@
     inset: 0;
     background: var(--color-azure);
     clip-path: var(--dog);
-    transition: clip-path 700ms var(--ease-settle);
+    transition: clip-path var(--far) var(--ease-settle);
   }
 
   [data-chosen='cat'] .gauge {
@@ -1507,7 +735,7 @@
     border-radius: 999px;
     color: var(--color-ink);
     background: #fff;
-    transition: background-color 200ms var(--ease-settle);
+    transition: background-color var(--quick) var(--ease-settle);
   }
 
   .round:hover {
@@ -1534,7 +762,7 @@
 
   .row > .subtitle {
     grid-area: title;
-    font-size: clamp(1.0625rem, 1.02rem + 0.22vw, 1.25rem);
+    font-size: var(--text-lg);
     line-height: 1.6;
     text-wrap: pretty;
   }
@@ -1559,12 +787,12 @@
     height: 2.25rem;
     margin-inline-start: 0.875rem;
     border-radius: 999px;
-    color: #0062ba;
-    background: #e2eff6;
+    color: var(--link);
+    background: var(--tint);
     transition:
-      transform 520ms var(--spring),
-      background-color 240ms var(--ease-settle),
-      color 240ms var(--ease-settle);
+      transform var(--move) var(--spring),
+      background-color var(--quick) var(--ease-settle),
+      color var(--quick) var(--ease-settle);
   }
 
   .row-mark {
@@ -1581,13 +809,13 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 999px;
-    color: #0062ba;
-    background: #e2eff6;
-    font-size: 1.125rem;
+    color: var(--link);
+    background: var(--tint);
+    font-size: var(--text-lg);
     font-weight: 800;
     transition:
-      background-color 240ms var(--ease-settle),
-      color 240ms var(--ease-settle);
+      background-color var(--quick) var(--ease-settle),
+      color var(--quick) var(--ease-settle);
   }
 
   .row-icon {
@@ -1605,7 +833,7 @@
   .fold {
     position: relative;
     interpolate-size: allow-keywords;
-    transition: box-shadow 320ms var(--ease-settle);
+    transition: box-shadow var(--calm) var(--ease-settle);
   }
 
   .fold:hover,
@@ -1628,7 +856,7 @@
   }
 
   .fold-body {
-    padding: 0.25rem 1.125rem 1.25rem;
+    padding: 0.5rem 1.125rem 1.25rem;
     color: var(--color-ink-2);
   }
 
@@ -1639,27 +867,29 @@
   }
 
   .fold-body > p {
-    max-width: 44rem;
+    max-width: 36rem;
   }
 
   .fold::details-content {
     height: 0;
     overflow: clip;
     opacity: 0;
+    /* Closing takes less time than opening. */
     transition:
-      height 480ms var(--ease-settle),
-      opacity 320ms var(--ease-settle),
-      content-visibility 480ms allow-discrete;
+      height var(--calm) var(--ease-settle),
+      opacity var(--quick) var(--ease-settle),
+      content-visibility var(--calm) allow-discrete;
   }
 
   .fold[open]::details-content {
     height: auto;
     opacity: 1;
+    transition-duration: var(--move), var(--calm), var(--move);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .fold::details-content {
-      transition: none;
+      transition: none !important;
     }
   }
 
@@ -1669,7 +899,7 @@
       height: auto;
       opacity: 1;
       content-visibility: visible;
-      transition: none;
+      transition: none !important;
     }
 
     .fold > .row > .row-knob {
@@ -1680,7 +910,7 @@
   /* When to worry: peach, the colour that says "careful". */
   .fold-alert,
   .fold-alert .fold-body {
-    color: #5c2a19;
+    color: var(--warn);
   }
 
   .fold-alert {
@@ -1692,7 +922,7 @@
   }
 
   .fold.fold-alert > .row > .row-knob {
-    color: #5c2a19;
+    color: var(--warn);
     background: rgb(255 255 255 / 0.6);
   }
 
@@ -1714,7 +944,7 @@
     }
 
     .fold-body {
-      padding: 0.25rem 1.5rem 1.5rem;
+      padding: 0.5rem 1.5rem 1.5rem;
     }
   }
 
@@ -1762,13 +992,13 @@
     height: 2.25rem;
     border-radius: 999px;
     color: var(--color-ink-2);
-    background: #e2eff6;
+    background: var(--tint);
     font-size: 1rem;
     font-weight: 800;
     transition:
-      background-color 320ms var(--ease-settle),
-      color 320ms var(--ease-settle),
-      transform 520ms var(--spring);
+      background-color var(--calm) var(--ease-settle),
+      color var(--calm) var(--ease-settle),
+      transform var(--move) var(--spring);
   }
 
   .booking-tabs > li:not(.booking-tab) > [aria-current='step'] {
@@ -1797,8 +1027,8 @@
   @media (max-width: 39.99rem) {
     .first-step > :not(:first-child) {
       transition:
-        opacity 320ms var(--ease-settle),
-        translate 480ms var(--ease-settle);
+        opacity var(--calm) var(--ease-settle),
+        translate var(--move) var(--ease-settle);
 
       @starting-style {
         opacity: 0;
@@ -1820,8 +1050,8 @@
     color: var(--color-ink);
     background: #fff;
     transition:
-      border-color 160ms var(--ease-settle),
-      box-shadow 160ms var(--ease-settle);
+      border-color var(--quick) var(--ease-settle),
+      box-shadow var(--quick) var(--ease-settle);
   }
 
   .field::placeholder {
@@ -1851,10 +1081,10 @@
     box-shadow: inset 0 0 0 1.5px #cfe0ea;
     cursor: pointer;
     transition:
-      background-color 240ms var(--ease-settle),
-      box-shadow 240ms var(--ease-settle),
-      color 240ms var(--ease-settle),
-      transform 420ms var(--spring);
+      background-color var(--quick) var(--ease-settle),
+      box-shadow var(--quick) var(--ease-settle),
+      color var(--quick) var(--ease-settle),
+      transform var(--move) var(--spring);
   }
 
   .tile:hover {
@@ -1884,13 +1114,191 @@
     cursor: not-allowed;
   }
 
-  /* ------------------------------------------------------------- footer */
+  /* ------------------------------------------------------------- footer
 
-  /* The old spelling of the city, once, sinking into the ground it stands on. */
+     The page closes the way it opens: an animal in front of a large word, light in the middle and shade around the
+     text. Only later in the day. The dog sits on the ledge that holds the small print. */
+
+  .foot {
+    --indent: clamp(1.75rem, 3vw, 3.25rem);
+    margin-bottom: var(--gutter);
+    color: #fff;
+    background: linear-gradient(180deg, #578499, #42708a 48%, #3b667b);
+  }
+
+  .foot-scene {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 2rem var(--pad) 1rem;
+    background: radial-gradient(100% 78% at 100% 0%, rgb(34 70 89 / 0.94) 38%, rgb(34 70 89 / 0.6) 68%, rgb(34 70 89 / 0));
+  }
+
   .foot-word {
-    overflow: clip;
-    height: clamp(3.25rem, 9.5vw, 9rem);
-    margin: 1rem var(--pad) 0;
+    --word-ink: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.12) 46%, rgb(255 255 255 / 0) 92%);
+    position: absolute;
+    z-index: -2;
+    top: 1.25rem;
+    left: 50%;
+    width: min(92%, 78rem);
+    translate: -50% 0;
+  }
+
+  /* On phones the title would cover most of it. */
+  @media (max-width: 39.99rem) {
+    .foot > * > .foot-word {
+      display: none;
+    }
+  }
+
+  .foot-animal {
+    position: absolute;
+    isolation: isolate;
+    bottom: 0;
+    left: -0.75rem;
+    /* As large as the links beside it allow. With very large text they need the room, and the dog makes way. */
+    width: clamp(0rem, (100vw - 2 * var(--gutter) - var(--pad) - 10rem) / 0.77, min(52vw, 24rem));
+    pointer-events: none;
+  }
+
+  /* The dog's shade on the ground. */
+  .foot-animal::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 14% 0 -2%;
+    height: 9%;
+    background: radial-gradient(50% 100% at 50% 100%, rgb(18 44 58 / 0.62), rgb(18 44 58 / 0));
+  }
+
+  .foot-words,
+  .foot-pages {
+    position: relative;
+  }
+
+  .foot-title {
+    font-size: var(--title-m);
+    font-weight: 800;
+    line-height: 1.34;
+  }
+
+  .foot-title > span {
+    display: block;
+  }
+
+  .foot-title > span + span,
+  .foot-text {
+    padding-inline-start: var(--indent);
+  }
+
+  .foot-text {
+    margin-top: 0.5rem;
+    font-size: var(--text-lg);
+  }
+
+  .foot-call {
+    margin-top: 1.25rem;
+    margin-inline-start: var(--indent);
+    font-weight: 600;
+  }
+
+  /* Very large text on a phone leaves no room for steps, or for the tag beside the number. */
+  @media (max-width: 19rem) {
+    .foot {
+      --indent: 0rem;
+    }
+
+    .foot-call {
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-block: 0.5rem;
+    }
+  }
+
+  .foot-pages > ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, auto);
+    column-gap: 2rem;
+    justify-content: start;
+  }
+
+  .foot-pages a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+    text-underline-offset: 0.5em;
+    text-decoration-thickness: 1px;
+  }
+
+  .foot-pages a:hover {
+    text-decoration-line: underline;
+  }
+
+  .foot-ledge {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 3rem;
+    padding: 1.25rem var(--pad);
+    background: var(--color-ink-2);
+  }
+
+  .foot-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+  }
+
+  .foot-note {
+    font-size: var(--text-sm);
+    line-height: 1.8;
+    color: #d3e4ec;
+  }
+
+  @media (min-width: 64rem) {
+    .foot-scene {
+      grid-template-columns: auto auto;
+      align-items: end;
+      justify-content: space-between;
+      min-height: 27.5rem;
+      padding-bottom: 2.5rem;
+      background:
+        radial-gradient(48% 108% at 100% 100%, rgb(34 70 89 / 0.94) 46%, rgb(34 70 89 / 0.62) 70%, rgb(34 70 89 / 0)),
+        radial-gradient(30% 80% at 0% 100%, rgb(34 70 89 / 0.7) 20%, rgb(34 70 89 / 0)),
+        radial-gradient(26% 62% at 45% 100%, rgb(173 200 211 / 0.7), rgb(173 200 211 / 0));
+    }
+
+    .foot-word {
+      top: 1.5rem;
+      width: min(82%, 78rem);
+    }
+
+    .foot-animal {
+      left: 44%;
+      width: 26.5rem;
+      translate: -50% 0;
+    }
+
+    .foot-pages > ul {
+      column-gap: 3rem;
+      font-size: var(--text-lg);
+    }
+
+    .foot-ledge {
+      flex-wrap: nowrap;
+      min-height: var(--header);
+      padding-block: 0.75rem;
+    }
+
+    .foot-name {
+      flex: none;
+    }
   }
 
   .word {
@@ -1902,40 +1310,6 @@
   }
 }
 
-/* Four heartbeats to a round, for the same reason as the wingbeats. */
-@keyframes beat {
-  0%,
-  11.5%,
-  25%,
-  36.5%,
-  50%,
-  61.5%,
-  75%,
-  86.5%,
-  100% {
-    transform: scale(1);
-  }
-  3.5%,
-  28.5%,
-  53.5%,
-  78.5% {
-    transform: scale(1.22);
-  }
-  7%,
-  32%,
-  57%,
-  82% {
-    transform: scale(0.96);
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
-}
-
 @keyframes pop {
   from {
     opacity: 0;
@@ -1944,10 +1318,6 @@
 }
 
 @layer utilities {
-  .in-appear {
-    animation: appear 900ms var(--ease-settle) var(--at, 0ms) backwards;
-  }
-
   /* Cards come up a little while they enter the screen. Tied to the scroll itself, so it needs no script, and they are
      never invisible: whoever prints the page or takes a picture of it gets all of it. */
   @media (prefers-reduced-motion: no-preference) {
@@ -1998,5 +1368,27 @@
       flex: 0 0 var(--stop, 72%);
       scroll-snap-align: start;
     }
+  }
+}
+
+/* Paper leaves out the dark grounds, so what is white on them turns to ink, and the footer keeps to its words. */
+@media print {
+  :is(main, footer) .btn,
+  :is(.scene-words, .on-dark),
+  :is(.scene-words, .on-dark) * {
+    color: var(--color-ink);
+  }
+
+  .scene > .scene-animal {
+    margin-bottom: 0;
+  }
+
+  .foot :is(.foot-word, .foot-animal, .foot-pages) {
+    display: none;
+  }
+
+  .foot-scene {
+    min-height: 0;
+    padding-block: 1rem 0;
   }
 }

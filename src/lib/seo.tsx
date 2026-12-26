@@ -7,7 +7,7 @@ import { site } from '@/content/site';
 
 export const absolute = (path: string) => `${site.url}${path === '/' ? '' : path}`;
 
-const socialImage = { url: '/opengraph-image.jpg', width: 1200, height: 630, alt: `${site.name}؛ حال رفیقتون چطوره؟` };
+const socialImage = { url: '/opengraph-image.jpg', width: 1200, height: 630, alt: `${site.name}؛ پیشگیری و درمان` };
 
 /** Title, description, canonical and social tags for one page. */
 export const pageMetadata = ({ title, description, path }: { title: string; description: string; path: string }): Metadata => ({

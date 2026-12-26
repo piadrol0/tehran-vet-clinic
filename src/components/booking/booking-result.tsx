@@ -48,12 +48,12 @@ export function BookingResult({ heading: Heading, status, text, onBack }: Props)
 
   return (
     <div className="p-[clamp(1.5rem,3.4vw,3rem)]">
-      <Heading ref={title} tabIndex={-1} className="title text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)]! outline-none">
+      <Heading ref={title} tabIndex={-1} className="title outline-none">
         {message.title}
       </Heading>
       <p className="mt-2 max-w-[34rem] text-ink-2">{message.text}</p>
 
-      <p className="mt-6 rounded-2xl bg-paper px-6 py-5 whitespace-pre-line text-ink-2">{text}</p>
+      <p className="mt-6 rounded-2xl bg-paper px-6 py-5 wrap-anywhere whitespace-pre-line text-ink-2">{text}</p>
 
       <div className="mt-6 flex flex-wrap gap-3">
         {status !== 'sent' && (

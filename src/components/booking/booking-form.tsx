@@ -101,7 +101,11 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
       }
       return next;
     });
-    setErrors(({ [name]: _cleared, ...rest }) => rest);
+    // A message stays until the answer is right, and says what is still missing.
+    setErrors(({ [name]: problem, ...rest }) => {
+      const left = problem && validateBooking({ ...fields, [name]: value }, slugs)[name];
+      return left ? { ...rest, [name]: left } : rest;
+    });
   };
 
   const bind = (name: keyof BookingFields) => ({

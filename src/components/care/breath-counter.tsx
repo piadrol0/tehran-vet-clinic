@@ -64,7 +64,7 @@ export function BreathCounter({ species, range }: Props) {
         disabled={done}
         className={cx(
           'relative mx-auto mt-7 grid size-[14rem] touch-manipulation place-items-center rounded-full text-center md:row-span-2 md:mt-0 transition-[background-color,color,transform,box-shadow] duration-200 select-none enabled:active:scale-[0.96] sm:size-[16rem]',
-          done ? 'bg-[#e2eff6] text-ink' : 'bg-azure text-white shadow-(--shadow-blue) enabled:hover:bg-cobalt',
+          done ? 'bg-(--tint) text-ink' : 'bg-azure text-white shadow-(--shadow-blue) enabled:hover:bg-cobalt',
         )}
       >
         <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full -rotate-90">

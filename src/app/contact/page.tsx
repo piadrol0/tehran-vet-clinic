@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 });
 
 const reasons: { title: string; text: string; href: Href; icon: string; look: string }[] = [
-  { title: 'حالش بده؟', text: 'همین الان زنگ بزنید و بگید چی شده.', href: site.phone.href, icon: icons.phone, look: 'bg-peach text-[#5c2a19]' },
+  { title: 'حالش بده؟', text: 'همین الان زنگ بزنید و بگید چی شده.', href: site.phone.href, icon: icons.phone, look: 'bg-peach text-(--warn)' },
   { title: 'نوبت می‌خواید؟', text: 'روزش رو انتخاب کنید، زنگ می‌زنیم.', href: '/appointment', icon: icons.calendar, look: 'bg-azure text-white' },
   site.whatsapp
     ? {
@@ -22,9 +22,9 @@ const reasons: { title: string; text: string; href: Href; icon: string; look: st
         text: 'تو واتس‌اپ بنویسید. عکس و فیلمش رو هم بفرستید.',
         href: whatsappLink('سلام، یه سؤال دربارهٔ حیوونم داشتم: '),
         icon: icons.chat,
-        look: 'bg-[#e2eff6] text-[#0062ba]',
+        look: 'bg-(--tint) text-(--link)',
       }
-    : { title: 'فقط یه سؤال دارید؟', text: 'شاید جوابش رو قبلاً نوشته باشیم.', href: '/faq', icon: icons.chat, look: 'bg-[#e2eff6] text-[#0062ba]' },
+    : { title: 'فقط یه سؤال دارید؟', text: 'شاید جوابش رو قبلاً نوشته باشیم.', href: '/faq', icon: icons.chat, look: 'bg-(--tint) text-(--link)' },
 ];
 
 export default function ContactPage() {

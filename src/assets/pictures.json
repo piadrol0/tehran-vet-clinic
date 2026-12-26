@@ -13,34 +13,6 @@
     "widths": [96, 128, 192],
     "tint": "#af7f43,#b79575,#ab977c"
   },
-  "faces/doctor-birds": {
-    "src": "/img/faces-doctor-birds-3f87fb10",
-    "width": 320,
-    "height": 320,
-    "widths": [96, 128, 192],
-    "tint": "#dce2e9,#bbb5b7,#ccd9e4"
-  },
-  "faces/doctor-dental": {
-    "src": "/img/faces-doctor-dental-d2b123d2",
-    "width": 320,
-    "height": 320,
-    "widths": [96, 128, 192],
-    "tint": "#c3aba0,#bd9a8a,#beaeac"
-  },
-  "faces/doctor-imaging": {
-    "src": "/img/faces-doctor-imaging-6c568154",
-    "width": 320,
-    "height": 320,
-    "widths": [96, 128, 192],
-    "tint": "#747679,#938a88,#8b8d8f"
-  },
-  "faces/doctor-internal": {
-    "src": "/img/faces-doctor-internal-befdc113",
-    "width": 320,
-    "height": 320,
-    "widths": [96, 128, 192],
-    "tint": "#5d6269,#73777b,#7c8792"
-  },
   "faces/dog": {
     "src": "/img/faces-dog-5e905bf3",
     "width": 320,
@@ -111,18 +83,6 @@
     "widths": [360, 540, 720, 960, 1280, 1600],
     "tint": "#9b9ba6,#706d74,#635d61"
   },
-  "photos/bird-flight": {
-    "src": "/img/photos-bird-flight-89f76c48",
-    "width": 1600,
-    "height": 286,
-    "widths": [360, 540, 720, 960, 1280, 1600]
-  },
-  "photos/bird-sitting": {
-    "src": "/img/photos-bird-sitting-c83d074e",
-    "width": 360,
-    "height": 261,
-    "widths": [360]
-  },
   "photos/booking": {
     "src": "/img/photos-booking-83906878",
     "width": 1600,
@@ -171,13 +131,6 @@
     "height": 1501,
     "widths": [360, 540, 720, 960, 1200],
     "tint": "#4b6a7d,#98b0c2,#adc0d3"
-  },
-  "photos/first-visit": {
-    "src": "/img/photos-first-visit-4aa9502e",
-    "width": 400,
-    "height": 645,
-    "widths": [360, 400],
-    "tint": "#9fa5a7,#6f828e,#80878c"
   },
   "photos/gallery-exam-room": {
     "src": "/img/photos-gallery-exam-room-dbdc7f1f",
@@ -298,28 +251,16 @@
     "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
     "tint": "#9da8ae,#92a0ab,#748a95"
   },
-  "photos/portrait-bird": {
-    "src": "/img/photos-portrait-bird-903f4924",
-    "width": 1800,
-    "height": 1800,
-    "widths": [360, 540, 720, 960, 1280, 1600, 1800]
-  },
-  "photos/portrait-cat": {
-    "src": "/img/photos-portrait-cat-a498833a",
-    "width": 1800,
-    "height": 1800,
-    "widths": [360, 540, 720, 960, 1280, 1600, 1800]
-  },
-  "photos/portrait-dog": {
-    "src": "/img/photos-portrait-dog-91ad521f",
-    "width": 1800,
-    "height": 1800,
-    "widths": [360, 540, 720, 960, 1280, 1600, 1800]
-  },
   "photos/scene-cat": {
     "src": "/img/photos-scene-cat-cc74bf06",
     "width": 1800,
     "height": 1640,
+    "widths": [360, 540, 720, 960, 1280, 1600, 1800]
+  },
+  "photos/scene-dog": {
+    "src": "/img/photos-scene-dog-91ad521f",
+    "width": 1800,
+    "height": 1800,
     "widths": [360, 540, 720, 960, 1280, 1600, 1800]
   },
   "photos/service-birds-and-small-pets": {

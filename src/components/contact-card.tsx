@@ -12,7 +12,7 @@ type RowProps = { icon: string; title: string; heading: 'h2' | 'h3'; sample?: bo
 
 const Row = ({ icon, title, heading: Heading, sample, children }: RowProps) => (
   <div className="flex gap-4">
-    <span className="grid size-12 flex-none place-items-center rounded-2xl bg-[#e2eff6] text-[#0062ba]">
+    <span className="grid size-12 flex-none place-items-center rounded-2xl bg-(--tint) text-(--link)">
       <Icon shape={icon} size={22} />
     </span>
     <div className="min-w-0 grow">
@@ -47,7 +47,7 @@ export const ContactCard = ({ children, page }: Props) => {
             </address>
           </Row>
           <Row icon={icons.phone} title="شماره" heading={heading} sample={phone.sample}>
-            <a href={phone.href} className={cx('font-extrabold whitespace-nowrap', page ? 'text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-snug' : 'text-2xl')}>
+            <a href={phone.href} className={cx('inline-flex min-h-11 items-center font-extrabold whitespace-nowrap', page ? 'text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-snug' : 'text-2xl')}>
               <bdi>{phone.label}</bdi>
             </a>
           </Row>
@@ -64,7 +64,7 @@ export const ContactCard = ({ children, page }: Props) => {
           </Row>
           {page && (
             <Row icon={icons.mail} title="ایمیل" heading={heading} sample={email.sample}>
-              <a href={email.href} className="link inline-block py-1 font-semibold">
+              <a href={email.href} className="link inline-flex min-h-11 items-center font-semibold">
                 <bdi>{email.label}</bdi>
               </a>
             </Row>

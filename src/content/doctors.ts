@@ -22,8 +22,6 @@ export type Doctor = {
   photoAlt: string;
   /** Focal point for tall crops. */
   position: string;
-  /** A close crop for the small round pictures. Left out where a mask hides the face. */
-  face?: PictureData;
 };
 
 export const doctors: Doctor[] = [
@@ -39,7 +37,6 @@ export const doctors: Doctor[] = [
     photo: picture('photos/doctor-internal'),
     photoAlt: 'دامپزشک با روپوش سفید کنار سگ پامرانین نشسته و لبخند می‌زند',
     position: '50% 40%',
-    face: picture('faces/doctor-internal'),
   },
   {
     id: 'surgery',
@@ -66,7 +63,6 @@ export const doctors: Doctor[] = [
     photo: picture('photos/doctor-dental'),
     photoAlt: 'دامپزشک با روپوش بنفش بچه‌گربه‌ای را در آغوش گرفته است',
     position: '50% 40%',
-    face: picture('faces/doctor-dental'),
   },
   {
     id: 'imaging',
@@ -80,7 +76,6 @@ export const doctors: Doctor[] = [
     photo: picture('photos/doctor-imaging'),
     photoAlt: 'دامپزشک با روپوش سرمه‌ای و گوشی پزشکی دور گردن',
     position: '50% 35%',
-    face: picture('faces/doctor-imaging'),
   },
   {
     id: 'birds',
@@ -94,7 +89,6 @@ export const doctors: Doctor[] = [
     photo: picture('photos/doctor-birds'),
     photoAlt: 'دامپزشک با روسری سفید و روپوش آبی، دست‌به‌سینه',
     position: '50% 40%',
-    face: picture('faces/doctor-birds'),
   },
 ];
 

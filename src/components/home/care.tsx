@@ -5,7 +5,7 @@ import { articleBySlug } from '@/content/articles';
 const picks = ['toxic-foods', 'first-year-vaccines', 'when-to-rush'].map((slug) => articleBySlug(slug)!);
 
 export const Care = () => (
-  <section aria-labelledby="articles-title" className="wrap py-(--section)">
+  <section aria-labelledby="articles-title" className="wrap pb-(--section)">
     <div className="head">
       <h2 id="articles-title" className="title">
         چیزهایی که کاش زودتر می‌دونستیم

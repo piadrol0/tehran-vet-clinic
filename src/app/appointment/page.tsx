@@ -39,7 +39,7 @@ export default function AppointmentPage() {
               <ol className="space-y-2">
                 {after.map((text, index) => (
                   <li key={text} className="flex gap-3">
-                    <span className="font-extrabold text-[#0062ba]">{toFa(index + 1)}</span>
+                    <span className="font-extrabold text-(--link)">{toFa(index + 1)}</span>
                     {text}
                   </li>
                 ))}

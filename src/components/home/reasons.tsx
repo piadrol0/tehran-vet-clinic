@@ -50,7 +50,7 @@ export const Reasons = () => (
             return (
               <div key={slug} {...only(slug, first)} className="bubble pop px-5 py-4 sm:px-6 sm:py-5">
                 <p className="text-lg">{answer}</p>
-                <p className="mt-1 flex flex-wrap gap-x-6">
+                <p className="mt-1 flex flex-wrap gap-x-6 gap-y-2">
                   {urgent ? (
                     <MoreLink href="/contact">شمارهٔ کلینیک</MoreLink>
                   ) : (

@@ -1,5 +1,5 @@
 import { Fold } from '@/components/ui/fold';
-import { Link } from '@/components/ui/link';
+import { MoreLink } from '@/components/ui/more-link';
 import { SampleTag } from '@/components/ui/sample-tag';
 import type { Question } from '@/content/faq';
 
@@ -12,9 +12,9 @@ export const FaqList = ({ items }: { items: Question[] }) => (
           این جواب نمونه‌ست
         </SampleTag>
         {link && (
-          <Link href={link.href} className="link mt-2 inline-block py-1 font-semibold text-[#0062ba]">
+          <MoreLink href={link.href} className="mt-1">
             {link.label}
-          </Link>
+          </MoreLink>
         )}
       </Fold>
     ))}

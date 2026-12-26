@@ -38,7 +38,7 @@ export function Viewer({ pictures, start }: { pictures: GalleryItem[]; start: nu
       className="sheet m-auto max-h-none w-[min(94vw,70rem)] max-w-none overflow-visible bg-transparent text-ink backdrop:bg-[rgb(23_72_104/0.6)] backdrop:backdrop-blur-md"
     >
       <figure className="card-float rounded-[2rem]! p-2">
-        <div className="relative h-[min(70svh,46rem)] overflow-clip rounded-3xl bg-[#e2eff6]">
+        <div className="relative h-[min(70svh,46rem)] overflow-clip rounded-3xl bg-(--tint)">
           <Picture
             key={current.id}
             src={current.photo}
@@ -58,7 +58,7 @@ export function Viewer({ pictures, start }: { pictures: GalleryItem[]; start: nu
             <span className="me-2 text-ink-2 tabular-nums">
               {toFa(index + 1)} از {toFa(pictures.length)}
             </span>
-            <button type="button" onClick={() => step(-1)} aria-label="عکس قبلی" className="round bg-[#e2eff6]!">
+            <button type="button" onClick={() => step(-1)} aria-label="عکس قبلی" className="round bg-(--tint)!">
               <Icon shape={icons.chevron} className="rotate-180" />
             </button>
             <button type="button" onClick={() => step(1)} aria-label="عکس بعدی" className="round bg-azure! text-white! hover:bg-cobalt!">

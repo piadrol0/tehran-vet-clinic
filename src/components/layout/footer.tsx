@@ -1,48 +1,55 @@
+import { ButtonLink } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
+import * as icons from '@/components/ui/icons';
 import { Link } from '@/components/ui/link';
 import { LogoMark } from '@/components/ui/logo';
+import { Picture } from '@/components/ui/picture';
 import { SampleTag } from '@/components/ui/sample-tag';
 import { Word } from '@/components/ui/word';
 import { mainNav } from '@/content/navigation';
 import { site } from '@/content/site';
+import { picture } from '@/lib/pictures';
 
-/** The page ends on the ground it opened with: who we are, one number to call, and the way to every page. */
+const pages = [...mainNav.slice(1), { label: 'رزرو نوبت', href: '/appointment' as const }];
+
+/** Every page closes the way the homepage opens: an animal in front of a large word. It sits on the ledge that holds the small print. */
 export const Footer = () => {
   const { name, phone } = site;
   return (
-    <footer className="panel panel-mist mb-(--gutter)">
-      <div className="wrap grid gap-x-[clamp(2rem,5vw,5rem)] gap-y-4 pt-[clamp(1.75rem,3.2vw,3rem)] lg:grid-cols-2">
-        <div>
-          <p className="flex items-center gap-3 text-lg font-extrabold">
-            <LogoMark className="h-8 w-auto text-white" />
-            {name}
-          </p>
-          <p className="mt-3 text-pretty text-ink-2">دلتون شور می‌زنه؟ یه زنگ بزنید. از دو ساعت گشتن تو گوگل خیلی بهتره.</p>
-          <p className="mt-2 flex flex-wrap items-center gap-x-3">
-            <a href={phone.href} className="py-1 text-2xl font-extrabold whitespace-nowrap">
-              <bdi>{phone.label}</bdi>
-            </a>
+    <footer className="panel foot on-dark">
+      <div className="foot-scene">
+        <Word className="foot-word" />
+        <div className="foot-animal">
+          <Picture src={picture('photos/scene-dog')} alt="" sizes="(min-width: 64rem) 27rem, min(52vw, 24rem)" draggable={false} />
+        </div>
+        <div className="foot-words">
+          <h2 className="foot-title">
+            <span>دلتون شور می‌زنه؟ </span>
+            <span>یه زنگ بزنید.</span>
+          </h2>
+          <p className="foot-text">از دو ساعت گشتن تو گوگل خیلی بهتره.</p>
+          <ButtonLink href={phone.href} look="white" className="foot-call">
+            <Icon shape={icons.phone} />
+            <bdi className="whitespace-nowrap">{phone.label}</bdi>
             <SampleTag show={phone.sample} />
-          </p>
+          </ButtonLink>
         </div>
-        <div className="flex flex-col justify-between gap-y-3">
-          <nav aria-label="صفحه‌های سایت">
-            <ul className="flex flex-wrap gap-x-6 sm:gap-x-8">
-              {mainNav.slice(1).map(({ label, href }) => (
-                <li key={href}>
-                  <Link href={href} className="inline-flex min-h-10 items-center font-medium underline-offset-8 hover:underline">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <p className="text-sm text-balance text-ink-2">
-            چیزهایی که اینجا نوشتیم جای معاینه رو نمی‌گیره. اگه حالش بده، زنگ بزنید یا برید نزدیک‌ترین مرکز شبانه‌روزی.
-          </p>
-        </div>
+        <nav aria-label="صفحه‌های سایت" className="foot-pages">
+          <ul>
+            {pages.map(({ label, href }) => (
+              <li key={href}>
+                <Link href={href}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-      <div className="foot-word">
-        <Word />
+      <div className="foot-ledge">
+        <p className="foot-name">
+          <LogoMark className="h-7 w-auto flex-none" />
+          {name}
+        </p>
+        <p className="foot-note">چیزهایی که اینجا نوشتیم جای معاینه رو نمی‌گیره. اگه حالش بده، زنگ بزنید یا برید نزدیک‌ترین مرکز شبانه‌روزی.</p>
       </div>
     </footer>
   );

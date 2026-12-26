@@ -1,6 +1,6 @@
 # Tehran Veterinary Clinic · کلینیک دامپزشکی طهران
 
-![The opening of the site: a corgi watching a blue budgie fly past the big word طهران, next to the question حال رفیقتون چطوره؟](src/app/opengraph-image.jpg)
+![The opening of the site: a blue Persian cat in front of the large word خدمات, next to the title پیشگیری و درمان](src/app/opengraph-image.jpg)
 
 A Persian, right-to-left website for a veterinary clinic: homepage, about, eight service pages, doctors, six pet-care articles, facilities, a three-step appointment form, FAQ and contact. Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. The only runtime dependencies are `next`, `react` and `react-dom`.
 
@@ -84,7 +84,7 @@ src/
   components/
     layout/     header, footer and page changes
     ui/         buttons, links, line icons, pictures, breadcrumbs, ticked lists, folds and rows
-    home/       the homepage sections, and the bird that flies in
+    home/       the homepage sections
     booking/    the three-step form and its result
     care/       healthy numbers and the breath counter
     gallery/    the photo grid and its viewer
@@ -107,7 +107,7 @@ To add a service or an article, add an entry to `services.ts` or `articles.ts`. 
 
 The script writes every size as AVIF and one WebP for older browsers. File names change with their content, so browsers may keep them for a year.
 
-The animals that open the homepage (`portrait-dog`, `portrait-cat`, `portrait-bird`) are cut out and stand on square, transparent canvases of the same size, so each fits the same place. `bird-flight` holds five moments of a wingbeat side by side; the styles play them forth and back.
+Two animals are cut out on transparent ground: `scene-cat` opens the homepage and `scene-dog` sits in the footer. The cat stays as it is: no filter, no new colours, no other crop.
 
 ## Design notes
 
@@ -117,9 +117,10 @@ The animals that open the homepage (`portrait-dog`, `portrait-cat`, `portrait-bi
 - Text meets WCAG AA contrast, including white on the blue blocks.
 - Pages stay short. What somebody needs first is always visible; whatever is long lies folded behind its title (`ui/fold.tsx`). A row whose arrow points down opens in place, one whose arrow points onward (`ui/row-link.tsx`) leads to another page. Folds are the browser's own `<details>`: they need no JavaScript, search engines read them, and a link to the `id` of one opens it. Before adding a section to a page, see whether a fold would do.
 - On phones the booking form starts with one question and unfolds with the first answer.
-- The homepage opens with one scene: the clinic's name in large letters, the chosen animal in front of it, and frosted cards on top. Everything in it does something. The switch changes the animal, the advice, the pulse and where the buttons lead; the heart beats as fast as the number beside it says.
-- The services have a scene of their own further down (`home/services.tsx`): the blue cat in front of the word خدمات. It is the one other place with large lettering, so keep new sections quiet.
-- Movement is CSS only and switches off with the visitor's reduced-motion setting. The bird flies in once per visit and stays seated after that. Every page can be read without JavaScript.
+- The homepage opens with the services (`home/services.tsx`): the blue cat in the mist, the word خدمات behind it, a title and one button. The footer answers it at dusk: the word طهران, the corgi, when to call, the number and the pages. Large lettering and cut-out animals belong to these two, so keep everything between them quiet.
+- Title sizes and speeds have names at the top of `site.css` (`--title-s` to `--title-l`, `--quick` to `--far`). Use those instead of new numbers.
+- Below the header, whatever can be pressed answers on at least 44 by 44 pixels. `.tap` gives a small link that much room without changing how it looks.
+- Movement is CSS only and switches off with the visitor's reduced-motion setting. Nothing moves in a loop. Every page can be read without JavaScript.
 
 ## How it talks
 
@@ -133,26 +134,26 @@ The site speaks the way someone at the front desk would: polite «شما», ever
 
 Search titles and descriptions are friendly too, but keep the words people search for (`fullName` in `services.ts`, `search` in `articles.ts`). Descriptions of pictures (`alt`, `photoAlt`) stay in standard written Persian, which screen readers pronounce better.
 
+## Reviewing the interface with Claude Code
+
+`.claude/skills/ui-ux-pro-max` holds the [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill (version 2.15.0, MIT, without its own tests). Claude Code picks it up in this folder. The site follows its rules for contrast, touch areas, type, spacing, movement and forms. The colours, fonts and styles it suggests are not used, because the clinic has its own. Nothing from it ends up on the website.
+
 ## What keeps it fast
 
 - Pages are built ahead of time as HTML. Only what reacts to the visitor is sent as JavaScript, and nearly all of that is Next.js and React themselves.
 - Links are plain HTML. One small component (`layout/navigation.tsx`) changes the page without a reload and fetches the next one when someone points at a link.
-- All three animals and their numbers are already in the page and are only shown or hidden (`ui/choices.tsx`), so a choice made while the page is still loading counts too.
+- Where a visitor picks one of several answers, all of them are already in the page and are only shown or hidden (`ui/choices.tsx`), so a choice made while the page is still loading counts too.
 - The booking form's code arrives when someone comes near the form, the gallery viewer's when someone reaches for a photo.
-- The bird's pictures, about 20 KB, are fetched after everything else on the page has loaded. With reduced motion the flight is not fetched at all.
 - `sizes` on every picture says how wide it is in the layout. When you change a layout, change it too: too small looks soft, too large costs weight.
 
 ## Credits
 
 - Vazirmatn and El Messiri: SIL Open Font License, texts in `src/fonts`. The large words طهران and خدمات are drawn from El Messiri.
-- The blue cat in front of the services (`scene-cat`) is a generated picture, not a photograph of a real animal.
-- The flying budgie (`bird-flight`): photograph by Klaus Sure, [Flugbild Sure 4](https://commons.wikimedia.org/wiki/File:Flugbild_Sure_4.JPG) on Wikimedia Commons, free for any use. Cut out, with the wings set in motion.
+- The blue cat that opens the homepage (`scene-cat`) is a generated picture, not a photograph of a real animal.
 - Photographs from [Pexels](https://www.pexels.com/license/), cropped, cut out or adjusted in colour:
-  [portrait-dog and `faces/dog`](https://www.pexels.com/photo/7524671/),
-  [portrait-cat and `faces/cat`](https://www.pexels.com/photo/20016476/),
-  [portrait-bird and `faces/bird`](https://www.pexels.com/photo/28914189/),
-  [bird-sitting](https://www.pexels.com/photo/236576/),
-  [first-visit](https://www.pexels.com/photo/6234633/),
+  [scene-dog and `faces/dog`](https://www.pexels.com/photo/7524671/),
+  [`faces/cat`](https://www.pexels.com/photo/20016476/),
+  [`faces/bird`](https://www.pexels.com/photo/28914189/),
   [about-calm](https://www.pexels.com/photo/7468980/),
   [about-visit](https://www.pexels.com/photo/6235107/),
   [service-checkup](https://www.pexels.com/photo/6816858/),

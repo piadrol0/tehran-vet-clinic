@@ -29,7 +29,7 @@ export const DoctorProfile = ({ doctor, within }: Props) => {
         />
       </div>
       <div>
-        <p className="flex flex-wrap items-center gap-x-2.5 text-xl font-extrabold text-ink">
+        <p className="flex flex-wrap items-center gap-x-2.5 subtitle text-ink">
           {doctor.name ?? 'اسم دکتر'}
           <SampleTag show={!doctor.name || !doctor.licence} />
         </p>
@@ -38,12 +38,12 @@ export const DoctorProfile = ({ doctor, within }: Props) => {
         <p className={cx('mt-2', !doctor.bio && 'text-ink-3')}>{doctor.bio ?? 'اینجا خودش دو سه خط از خودش و کارش می‌گه.'}</p>
         <CheckList items={doctor.focus} className="mt-3 space-y-1 text-ink" small />
         {covers.length > 0 && (
-          <p className="mt-3 text-sm">
+          <p className="mt-2 text-sm leading-[2.75rem]!">
             {within ? 'این‌ها هم با همین بخشه: ' : 'برای این‌ها بیاید پیشش: '}
             {covers.map((slug, index) => (
               <Fragment key={slug}>
                 <span className="whitespace-nowrap">
-                  <Link href={`/services/${slug}`} className="link inline-block py-1 font-semibold text-[#0062ba]">
+                  <Link href={`/services/${slug}`} className="link tap inline-block font-semibold text-(--link)">
                     {serviceName(serviceBySlug(slug)!)}
                   </Link>
                   {index < covers.length - 1 && '،'}

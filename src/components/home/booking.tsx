@@ -36,7 +36,7 @@ export const Booking = ({ form: Form, page }: Props) => {
         )}
       >
         <div className="flex flex-col">
-          <Heading id="booking-title" className="title text-[clamp(2.25rem,1.4rem+3.2vw,4.25rem)]!">
+          <Heading id="booking-title" className="title text-(length:--title-m)!">
             چه روزی میاید؟
           </Heading>
           <p className="mt-3 max-w-[26rem] text-lg text-white">بگید کی رو میارید و چه روزی براتون خوبه. زنگ می‌زنیم و ساعتش رو با هم جور می‌کنیم.</p>

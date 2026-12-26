@@ -5,7 +5,6 @@ import { Care } from '@/components/home/care';
 import { Contact } from '@/components/home/contact';
 import { Facilities } from '@/components/home/facilities';
 import { Faq } from '@/components/home/faq';
-import { Hero } from '@/components/home/hero';
 import { Reasons } from '@/components/home/reasons';
 import { Services } from '@/components/home/services';
 import { Testimonials } from '@/components/home/testimonials';
@@ -21,13 +20,10 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={clinicSchema()} />
-      <Hero />
+      <Services />
       <div className="panel">
         <About />
         <Reasons />
-      </div>
-      <Services />
-      <div className="panel">
         <Care />
         <Facilities />
         <Booking form={DeferredBookingForm} />

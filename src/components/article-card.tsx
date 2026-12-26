@@ -15,7 +15,7 @@ export const ArticleCard = ({ article }: { article: Article }) => (
       />
     </span>
     <span className="flex grow flex-col justify-center px-3 sm:justify-between sm:pt-3 sm:pb-2">
-      <h3 className="subtitle text-pretty max-sm:text-[1.0625rem]!">{article.title}</h3>
+      <h3 className="subtitle text-pretty max-sm:text-(length:--text-lg)!">{article.title}</h3>
       <span className="text-sm text-ink-3 sm:pt-1">{toFa(article.minutes)} دقیقه‌ای می‌خونیدش</span>
     </span>
   </Link>

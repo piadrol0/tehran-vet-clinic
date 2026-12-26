@@ -61,7 +61,7 @@ export const Vitals = ({ children }: { children: ReactNode }) => (
                 </span>
               ))}
             </span>
-            <span aria-hidden="true" className="relative mt-3 block h-2.5 overflow-hidden rounded-full bg-[#e2eff6]">
+            <span aria-hidden="true" className="relative mt-3 block h-2.5 overflow-hidden rounded-full bg-(--tint)">
               <span
                 className="gauge"
                 style={Object.fromEntries(species.map(({ id, vitals }) => [`--${id}`, bar(vitals[key], scale)])) as CSSProperties}
@@ -92,7 +92,7 @@ export const Vitals = ({ children }: { children: ReactNode }) => (
       ))}
     </Fold>
 
-    <p className="mt-2 flex gap-3 rounded-(--card) bg-peach px-5 py-3.5 text-[#5c2a19]">
+    <p className="mt-2 flex gap-3 rounded-(--card) bg-peach px-5 py-3.5 text-(--warn)">
       <Icon shape={icons.alert} className="mt-1 flex-none" />
       {species.map(({ id, advice }) => (
         <span key={id} {...part(id)}>
