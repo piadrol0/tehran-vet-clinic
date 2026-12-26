@@ -21,7 +21,7 @@ export default function CarePage() {
       <PageHead
         title={'تو خونه چی\u00a0کار\u00a0کنیم؟'}
         lead="بین دو تا نوبت، بیشترِ مراقبت با خودتونه. این‌ها رو کوتاه و ساده نوشتیم؛ منبع هر عدد هم پایینش هست."
-        photo={{ src: picture('photos/page-care'), alt: 'زنی کنار سگ شیبایش روی مبل دراز کشیده و او را بغل کرده است', position: '66% 60%' }}
+        photo={{ src: picture('photos/page-care'), alt: 'گربهٔ سه‌رنگ روی قالی قرمز ایرانی لم داده و به بالا نگاه می‌کند', position: '55% 45%' }}
       />
 
       <div className="panel">

@@ -28,18 +28,18 @@
     "tint": "#a6a0a2,#b4b9bd,#a6aeb4"
   },
   "photos/about-calm": {
-    "src": "/img/photos-about-calm-b3559bae",
+    "src": "/img/photos-about-calm-11c31b78",
     "width": 1800,
-    "height": 1422,
+    "height": 1421,
     "widths": [360, 540, 720, 960, 1280, 1600, 1800],
-    "tint": "#a6aab0,#8a878b,#897d78"
+    "tint": "#8b95a2,#797d87,#717b88"
   },
   "photos/about-visit": {
-    "src": "/img/photos-about-visit-9a108a61",
-    "width": 2400,
-    "height": 1702,
-    "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
-    "tint": "#a3b1b9,#929ea4,#6a7d83"
+    "src": "/img/photos-about-visit-d0770b93",
+    "width": 1600,
+    "height": 1135,
+    "widths": [360, 540, 720, 960, 1280, 1600],
+    "tint": "#ccc8c7,#908d8f,#626b71"
   },
   "photos/article-bird-signs": {
     "src": "/img/photos-article-bird-signs-80588da7",
@@ -84,11 +84,11 @@
     "tint": "#9b9ba6,#706d74,#635d61"
   },
   "photos/booking": {
-    "src": "/img/photos-booking-83906878",
+    "src": "/img/photos-booking-e4e5f6b3",
     "width": 1600,
-    "height": 2184,
+    "height": 2183,
     "widths": [360, 540, 720, 960, 1280, 1600],
-    "tint": "#a3b0b5,#a2abaa,#69797e"
+    "tint": "#919185,#979084,#727a78"
   },
   "photos/city": {
     "src": "/img/photos-city-e37c3091",
@@ -98,32 +98,39 @@
     "tint": "#9492a5,#6d7080,#544b4a"
   },
   "photos/doctor-birds": {
-    "src": "/img/photos-doctor-birds-6f3a786a",
+    "src": "/img/photos-doctor-birds-7b80e4b1",
     "width": 1200,
-    "height": 1500,
+    "height": 1498,
     "widths": [360, 540, 720, 960, 1200],
-    "tint": "#dae1e8,#c4d7e6,#9cb8d1"
+    "tint": "#d1b7a4,#a0968e,#7a6f67"
   },
   "photos/doctor-dental": {
-    "src": "/img/photos-doctor-dental-8526af4e",
+    "src": "/img/photos-doctor-dental-51a1e0c1",
     "width": 1200,
     "height": 1501,
     "widths": [360, 540, 720, 960, 1200],
-    "tint": "#cbbcb9,#a9a7af,#797a87"
+    "tint": "#9c9999,#a79196,#d1cdcf"
   },
   "photos/doctor-imaging": {
-    "src": "/img/photos-doctor-imaging-fe66131e",
+    "src": "/img/photos-doctor-imaging-9671f702",
     "width": 1200,
     "height": 1500,
     "widths": [360, 540, 720, 960, 1200],
-    "tint": "#838c93,#8f969c,#617b90"
+    "tint": "#a7b8c3,#a1aab1,#908a84"
   },
   "photos/doctor-internal": {
-    "src": "/img/photos-doctor-internal-b8c4b237",
+    "src": "/img/photos-doctor-internal-be47729b",
     "width": 1200,
     "height": 1501,
     "widths": [360, 540, 720, 960, 1200],
-    "tint": "#818d97,#939ea8,#908274"
+    "tint": "#c0cad0,#777b7d,#989c9c"
+  },
+  "photos/doctor-laboratory": {
+    "src": "/img/photos-doctor-laboratory-cc372323",
+    "width": 1200,
+    "height": 1498,
+    "widths": [360, 540, 720, 960, 1200],
+    "tint": "#abb7c2,#78848f,#75808a"
   },
   "photos/doctor-surgery": {
     "src": "/img/photos-doctor-surgery-5598dc88",
@@ -133,18 +140,18 @@
     "tint": "#4b6a7d,#98b0c2,#adc0d3"
   },
   "photos/gallery-exam-room": {
-    "src": "/img/photos-gallery-exam-room-dbdc7f1f",
+    "src": "/img/photos-gallery-exam-room-2d18dd5c",
     "width": 1800,
     "height": 1200,
     "widths": [360, 540, 720, 960, 1280, 1600, 1800],
-    "tint": "#b5c6cf,#9aabb5,#8a9499"
+    "tint": "#76787d,#aeb0b3,#b1acab"
   },
   "photos/gallery-exam": {
-    "src": "/img/photos-gallery-exam-5975741d",
+    "src": "/img/photos-gallery-exam-327308fc",
     "width": 1300,
-    "height": 1736,
+    "height": 1740,
     "widths": [360, 540, 720, 960, 1300],
-    "tint": "#a6b1b6,#7e8f9d,#706f6b"
+    "tint": "#7c8b96,#5d6162,#969089"
   },
   "photos/gallery-eye": {
     "src": "/img/photos-gallery-eye-40d1d548",
@@ -175,11 +182,11 @@
     "tint": "#bdc3ca,#c9bdc4,#98aaaa"
   },
   "photos/gallery-scan": {
-    "src": "/img/photos-gallery-scan-727f0a8e",
+    "src": "/img/photos-gallery-scan-cf3d5058",
     "width": 1600,
-    "height": 1066,
+    "height": 1067,
     "widths": [360, 540, 720, 960, 1280, 1600],
-    "tint": "#9daab2,#97aab7,#6d777d"
+    "tint": "#b9c5cd,#929fa6,#747e84"
   },
   "photos/gallery-surgery-room": {
     "src": "/img/photos-gallery-surgery-room-5a481161",
@@ -189,11 +196,11 @@
     "tint": "#b9c8d7,#a4b4c0,#677b8e"
   },
   "photos/gallery-ultrasound": {
-    "src": "/img/photos-gallery-ultrasound-ecbeaa05",
+    "src": "/img/photos-gallery-ultrasound-31bb9435",
     "width": 1300,
-    "height": 1950,
+    "height": 1944,
     "widths": [360, 540, 720, 960, 1300],
-    "tint": "#8a9298,#73828c,#6e767d"
+    "tint": "#738189,#73797b,#747473"
   },
   "photos/gallery-waiting": {
     "src": "/img/photos-gallery-waiting-3e454412",
@@ -210,18 +217,18 @@
     "tint": "#94a2aa,#6d7579,#818c91"
   },
   "photos/page-care": {
-    "src": "/img/photos-page-care-fc2b4aa4",
+    "src": "/img/photos-page-care-b1c81eec",
     "width": 2400,
-    "height": 1602,
+    "height": 1801,
     "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
-    "tint": "#a2abb3,#8e8581,#84817e"
+    "tint": "#6a524f,#857270,#765f5c"
   },
   "photos/page-doctors": {
-    "src": "/img/photos-page-doctors-660c0eea",
+    "src": "/img/photos-page-doctors-a6b168a0",
     "width": 2400,
-    "height": 1504,
+    "height": 1600,
     "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
-    "tint": "#8b959a,#7e8991,#79838c"
+    "tint": "#757b7b,#7d878e,#a2acb2"
   },
   "photos/page-facilities": {
     "src": "/img/photos-page-facilities-d2094c9e",
@@ -231,11 +238,11 @@
     "tint": "#d6dfeb,#b9bec7,#cdd5de"
   },
   "photos/page-faq": {
-    "src": "/img/photos-page-faq-5d079c48",
+    "src": "/img/photos-page-faq-3b9ace1b",
     "width": 2400,
-    "height": 1536,
+    "height": 1658,
     "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
-    "tint": "#9d988e,#737a7f,#818486"
+    "tint": "#c3ced2,#b6c2c5,#a2afb5"
   },
   "photos/page-lost": {
     "src": "/img/photos-page-lost-d39459fe",
@@ -245,11 +252,11 @@
     "tint": "#98959d,#939097,#896e66"
   },
   "photos/page-services": {
-    "src": "/img/photos-page-services-b30dfc1c",
+    "src": "/img/photos-page-services-8adeb010",
     "width": 2400,
-    "height": 1504,
+    "height": 1800,
     "widths": [360, 540, 720, 960, 1280, 1600, 2000, 2400],
-    "tint": "#9da8ae,#92a0ab,#748a95"
+    "tint": "#667480,#69606f,#a19697"
   },
   "photos/scene-cat": {
     "src": "/img/photos-scene-cat-cc74bf06",
@@ -279,11 +286,11 @@
     "tint": "#a1a8ac,#798187,#646c6d"
   },
   "photos/service-imaging": {
-    "src": "/img/photos-service-imaging-c11a124b",
+    "src": "/img/photos-service-imaging-71e3b34b",
     "width": 1600,
     "height": 1200,
     "widths": [360, 540, 720, 960, 1280, 1600],
-    "tint": "#97aab8,#8b9cab,#888c8e"
+    "tint": "#8a95a5,#677f92,#4a4a54"
   },
   "photos/service-laboratory": {
     "src": "/img/photos-service-laboratory-f0c82b65",

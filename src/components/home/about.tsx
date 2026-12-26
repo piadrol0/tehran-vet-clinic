@@ -24,11 +24,11 @@ export const About = () => (
 
       <div className="relative pb-[12%]">
         <div className="shot aspect-[1.5] rounded-[2rem]! lg:aspect-[1.27]">
-          <Photo src={picture('photos/about-calm')} alt="دامپزشک با ماسک سگ طلایی را در آغوش گرفته است" sizes="(min-width: 1024px) 50vw, 90vw" />
+          <Photo src={picture('photos/about-calm')} alt="سگ کرم‌رنگ با چشم‌های بسته سرش را میان دست‌های دستکش‌پوش دامپزشک گذاشته است" sizes="(min-width: 1024px) 50vw, 90vw" />
         </div>
         <div className="card-float absolute bottom-0 left-[5%] w-[44%] rotate-[-2.5deg] p-2">
           <div className="shot aspect-[1.35]">
-            <Photo src={picture('photos/about-visit')} alt="صاحب سگ پامرانین در اتاق معاینه با دامپزشک حرف می‌زند" sizes="(min-width: 1024px) 24vw, 42vw" />
+            <Photo src={picture('photos/about-visit')} alt="گربهٔ خاکستری از روی شانهٔ صاحبش نگاه می‌کند و دامپزشک کنارش است" sizes="(min-width: 1024px) 24vw, 42vw" />
           </div>
         </div>
       </div>
