@@ -874,16 +874,23 @@
     height: 0;
     overflow: clip;
     opacity: 0;
-    /* Closing takes less time than opening. */
+  }
+
+  .fold[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+
+  /* It unfolds for whoever presses it, and closes faster than it opens. For a link that leads to it, or a search in the
+     page, it is open at once: while it is still unfolding the browser does not find the place and stays where it is. */
+  .fold:is(:hover, :focus-within)::details-content {
     transition:
       height var(--calm) var(--ease-settle),
       opacity var(--quick) var(--ease-settle),
       content-visibility var(--calm) allow-discrete;
   }
 
-  .fold[open]::details-content {
-    height: auto;
-    opacity: 1;
+  .fold[open]:is(:hover, :focus-within)::details-content {
     transition-duration: var(--move), var(--calm), var(--move);
   }
 
