@@ -19,7 +19,7 @@ export default function CarePage() {
   return (
     <>
       <PageHead
-        title={'تو خونه چی\u00a0کار\u00a0کنیم؟'}
+        title={'تو خونه چی\u00a0کار کنیم؟'}
         lead="بین دو تا نوبت، بیشترِ مراقبت با خودتونه. این‌ها رو کوتاه و ساده نوشتیم؛ منبع هر عدد هم پایینش هست."
         photo={{ src: picture('photos/page-care'), alt: 'گربهٔ سه‌رنگ روی قالی قرمز ایرانی لم داده و به بالا نگاه می‌کند', position: '55% 45%' }}
       />

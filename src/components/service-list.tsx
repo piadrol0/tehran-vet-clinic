@@ -20,7 +20,7 @@ const Row = ({ service }: { service: Service }) => {
         </span>
       }
     >
-      <ul className="dots grid grid-cols-2 gap-x-3 gap-y-1">
+      <ul className="dots grid grid-cols-2 gap-x-3 gap-y-1 max-[15rem]:grid-cols-1">
         {includes.map(({ title }) => (
           <li key={title}>{title}</li>
         ))}

@@ -11,7 +11,7 @@ type RowProps = { icon: string; title: ReactNode; heading: 'h2' | 'h3'; children
 
 const Row = ({ icon, title, heading: Heading, children }: RowProps) => (
   <div className="flex gap-4">
-    <span className="grid size-12 flex-none place-items-center rounded-2xl bg-(--tint) text-(--link)">
+    <span className="grid size-12 flex-none place-items-center rounded-2xl bg-(--tint) text-(--link) max-[15rem]:hidden">
       <Icon shape={icon} size={22} />
     </span>
     <div className="min-w-0 grow">
@@ -33,7 +33,7 @@ export const ContactCard = ({ children, page }: Props) => {
   const { hours, email, instagram } = site;
   const heading = page ? 'h2' : 'h3';
   return (
-    <div className={cx('grid bg-white p-2.5! shadow-(--shadow-card) lg:grid-cols-2', page ? 'page-block' : 'block-card')}>
+    <div className={cx('grid grid-cols-1 bg-white p-2.5! shadow-(--shadow-card) lg:grid-cols-2', page ? 'page-block' : 'block-card')}>
       <div className="px-2.5 py-[clamp(1.25rem,3vw,3rem)] lg:ps-[calc(var(--out)-0.625rem)]">
         {children}
         <div className="space-y-6">
@@ -48,7 +48,7 @@ export const ContactCard = ({ children, page }: Props) => {
                 </>
               }
             >
-              <a href={phone.href} className={cx('inline-flex min-h-11 items-center font-extrabold whitespace-nowrap', page ? 'text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-snug' : 'text-2xl')}>
+              <a href={phone.href} className={cx('inline-flex min-h-11 items-center text-right font-extrabold', page ? 'text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-snug' : 'text-2xl')}>
                 <bdi>{phone.label}</bdi>
               </a>
               <address className="max-w-[34rem] text-pretty not-italic">{address}</address>
@@ -68,7 +68,7 @@ export const ContactCard = ({ children, page }: Props) => {
           </Row>
           {page && (
             <Row icon={icons.mail} title="ایمیل و اینستاگرام" heading={heading}>
-              <p className="flex flex-wrap gap-x-6">
+              <p className="flex flex-wrap gap-x-6 wrap-anywhere">
                 <a href={email.href} className="link inline-flex min-h-11 items-center font-semibold">
                   <bdi>{email.label}</bdi>
                 </a>

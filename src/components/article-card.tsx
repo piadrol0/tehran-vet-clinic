@@ -6,7 +6,7 @@ import { toFa } from '@/lib/fa';
 /** Photograph, title, reading time. On phones the card lies on its side, so that a list of them stays short. */
 export const ArticleCard = ({ article }: { article: Article }) => (
   <Link href={`/care/${article.slug}`} className="card lift flex h-full p-2 sm:flex-col">
-    <span className="shot aspect-square w-20 flex-none sm:aspect-[1.6] sm:w-auto">
+    <span className="shot aspect-square w-20 flex-none max-[15rem]:hidden sm:aspect-[1.6] sm:w-auto">
       <Photo
         src={article.photo}
         alt={article.photoAlt}

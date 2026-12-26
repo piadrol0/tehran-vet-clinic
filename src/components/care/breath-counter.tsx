@@ -50,7 +50,7 @@ export function BreathCounter({ species, range }: Props) {
   const done = phase === 'done';
 
   return (
-    <div className="grid gap-x-10 md:grid-cols-[minmax(0,1fr)_auto] md:pe-6">
+    <div className="grid grid-cols-1 gap-x-10 md:grid-cols-[minmax(0,1fr)_auto] md:pe-6">
       <div className="md:self-end">
         <p className={cx('max-w-[38rem]', done && 'md:hidden')}>
           وقتی خوابه یا آرومه، دایره رو بزنید تا {toFa(SECONDS)} ثانیه شروع بشه. بعد هر بار که سینه‌ش بالا اومد، یه بار بزنید. {species} سالم وقتی آرومه{' '}
@@ -63,7 +63,7 @@ export function BreathCounter({ species, range }: Props) {
         onClick={press}
         disabled={done}
         className={cx(
-          'relative mx-auto mt-7 grid size-[14rem] touch-manipulation place-items-center rounded-full text-center md:row-span-2 md:mt-0 transition-[background-color,color,transform,box-shadow] duration-200 select-none enabled:active:scale-[0.96] sm:size-[16rem]',
+          'relative mx-auto mt-7 grid aspect-square w-[14rem] max-w-full touch-manipulation place-items-center rounded-full text-center md:row-span-2 md:mt-0 transition-[background-color,color,transform,box-shadow] duration-200 select-none enabled:active:scale-[0.96] sm:w-[16rem]',
           done ? 'bg-(--tint) text-ink' : 'bg-azure text-white shadow-(--shadow-blue) enabled:hover:bg-cobalt',
         )}
       >
