@@ -1,11 +1,15 @@
 import type { CSSProperties } from 'react';
+import services from '@/assets/services.svg';
 import tehran from '@/assets/tehran.svg';
 import { cx } from '@/lib/cx';
 
-/**
- * طهران in the hand of the logo, drawn from El Messiri. A mask, so the stylesheet picks its colour.
- * Decoration only: wherever it stands, the name is there as text too.
- */
-const word = { '--word': `url(${tehran.src})`, '--word-ratio': `${tehran.width}/${tehran.height}` } as CSSProperties;
+/** «طهران» and «خدمات» in the hand of the logo, drawn from El Messiri. */
+const words = { tehran, services };
 
-export const Word = ({ className }: { className?: string }) => <span aria-hidden="true" className={cx('word', className)} style={word} />;
+type Props = { name?: keyof typeof words; className?: string };
+
+/** One of these words, very large. A mask, so the stylesheet picks its colour. Decoration only: wherever it stands, the text says it too. */
+export const Word = ({ name = 'tehran', className }: Props) => {
+  const { src, width, height } = words[name];
+  return <span aria-hidden="true" className={cx('word', className)} style={{ '--word': `url(${src})`, '--word-ratio': `${width}/${height}` } as CSSProperties} />;
+};

@@ -109,6 +109,6 @@ export const faq: { title: string; items: Question[] }[] = [
 
 export const allQuestions = faq.flatMap((group) => group.items);
 
-const homeIds = ['online', 'price', 'scared-cat', 'vaccine-age', 'birds', 'emergency'];
+const homeIds = ['online', 'price', 'scared-cat', 'birds', 'emergency'];
 
 export const homeQuestions = homeIds.map((id) => allQuestions.find((item) => item.id === id)!);

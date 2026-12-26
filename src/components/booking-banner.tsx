@@ -18,33 +18,23 @@ export const BookingBanner = ({
   href = '/appointment',
 }: Props) => (
   <section aria-labelledby="banner-title" className="wrap pb-2.5">
-    <div className="block-card on-dark flex flex-wrap items-center justify-between gap-x-12 gap-y-8 bg-azure text-white">
-      <div>
-        <h2 id="banner-title" className="title text-[clamp(2.25rem,1.4rem+3.2vw,4.25rem)]!">
-          {title}
-        </h2>
-        <p className="mt-2 max-w-[30rem] text-lg text-pretty">{text}</p>
-        <div className="mt-6 flex flex-wrap gap-2.5">
-          <ButtonLink href={href} look="white">
-            نوبت بگیرید
-          </ButtonLink>
-          <ButtonLink href="/contact" look="line">
-            شماره و آدرس
-          </ButtonLink>
-        </div>
-      </div>
-      <p aria-hidden="true" className="flex max-sm:order-first">
+    <div className="block-card on-dark flex flex-wrap items-center gap-x-10 gap-y-5 bg-azure py-[clamp(1.375rem,2.6vw,2.25rem)]! text-white">
+      <p aria-hidden="true" className="flex max-sm:hidden">
         {patients.map(({ name, src }) => (
-          <span key={name} className="not-first:-ms-3 lg:not-first:-ms-5">
-            <Picture
-              src={src}
-              alt=""
-              sizes="(min-width: 1024px) 112px, (min-width: 640px) 80px, 64px"
-              className="size-16 rounded-full object-cover ring-4 ring-azure sm:size-20 lg:size-28"
-            />
+          <span key={name} className="not-first:-ms-3">
+            <Picture src={src} alt="" sizes="72px" className="size-16 rounded-full object-cover ring-4 ring-azure lg:size-18" />
           </span>
         ))}
       </p>
+      <div className="sm:min-w-[16rem] sm:flex-1">
+        <h2 id="banner-title" className="title">
+          {title}
+        </h2>
+        <p className="mt-1 max-w-[36rem] text-pretty">{text}</p>
+      </div>
+      <ButtonLink href={href} look="white">
+        نوبت بگیرید
+      </ButtonLink>
     </div>
   </section>
 );

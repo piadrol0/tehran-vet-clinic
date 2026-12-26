@@ -40,7 +40,7 @@ export const ContactCard = ({ children, page }: Props) => {
     <div className={cx('grid bg-white p-2.5! shadow-(--shadow-card) lg:grid-cols-2', page ? 'page-block' : 'block-card')}>
       <div className="px-2.5 py-[clamp(1.25rem,3vw,3rem)] lg:ps-[calc(var(--out)-0.625rem)]">
         {children}
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           <Row icon={icons.pin} title="آدرس" heading={heading} sample={address.sample}>
             <address className="text-lg font-semibold not-italic">
               {address.city}، {address.line}
@@ -70,7 +70,7 @@ export const ContactCard = ({ children, page }: Props) => {
             </Row>
           )}
         </div>
-        <div className="mt-7 flex flex-wrap gap-2.5">
+        <div className="mt-6 flex flex-wrap gap-2.5">
           {mapLinks.map(({ label, href }) => (
             <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-line btn-sm">
               <Icon shape={icons.external} size={18} />
@@ -80,7 +80,7 @@ export const ContactCard = ({ children, page }: Props) => {
           {!address.sample && <CopyButton text={`${address.city}، ${address.line}`} label="کپی آدرس" />}
         </div>
       </div>
-      <div className="shot min-h-[15rem] rounded-[clamp(1rem,1.6vw,1.625rem)]! max-lg:order-first">
+      <div className="shot min-h-[9rem] rounded-[clamp(1rem,1.6vw,1.625rem)]! max-lg:order-first sm:min-h-[15rem]">
         <Photo
           src={picture('photos/city')}
           alt="غروب تهران با کوه‌های البرز در پس‌زمینه"

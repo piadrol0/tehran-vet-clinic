@@ -1,6 +1,7 @@
 import { BookingBanner } from '@/components/booking-banner';
 import { Gallery } from '@/components/gallery/gallery';
 import { PageHead } from '@/components/page-head';
+import { Fold } from '@/components/ui/fold';
 import { Photo } from '@/components/ui/photo';
 import { SampleTag } from '@/components/ui/sample-tag';
 import { comforts, gallery } from '@/content/gallery';
@@ -31,35 +32,32 @@ export default function FacilitiesPage() {
               <h2 id="gallery-title" className="title">
                 اتاق به اتاق
               </h2>
-              <p className="lead mt-1">رو هر عکس بزنید تا بزرگ بشه و بخونید اون‌جا چی کار می‌کنیم.</p>
+              <p className="lead">رو هر عکس بزنید تا بخونید اون‌جا چی کار می‌کنیم.</p>
             </div>
             <SampleTag show={site.photosAreSamples}>عکس‌ها نمونه‌ان</SampleTag>
           </div>
           <Gallery pictures={gallery} />
         </section>
 
-        <section aria-labelledby="comfort-title" className="wrap pb-(--section)">
-          <div className="block-card grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-8 bg-mist md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-            <div className="shot aspect-[1.15] rounded-[1.75rem]! md:aspect-[0.92]">
-              <Photo
-                src={picture('photos/gallery-waiting')}
-                alt="اتاق انتظار با صندلی‌های مشکی و نور آفتاب روی کف"
-                position="50% 55%"
-                sizes="(min-width: 768px) 40vw, 88vw"
-              />
-            </div>
-            <div>
-              <h2 id="comfort-title" className="title">
-                که بهتون سخت نگذره
-              </h2>
-              <dl className="mt-5 space-y-5">
-                {comforts.map(({ title, text }) => (
-                  <div key={title}>
-                    <dt className="subtitle">{title}</dt>
-                    <dd className="text-ink-2">{text}</dd>
-                  </div>
-                ))}
-              </dl>
+        <section aria-labelledby="comfort-title" className="wrap grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-5 pb-(--section) md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="shot aspect-[1.5] rounded-[1.75rem]! max-md:hidden">
+            <Photo
+              src={picture('photos/gallery-waiting')}
+              alt="اتاق انتظار با صندلی‌های مشکی و نور آفتاب روی کف"
+              position="50% 55%"
+              sizes="(min-width: 768px) 38vw, 1px"
+            />
+          </div>
+          <div>
+            <h2 id="comfort-title" className="title mb-5">
+              که بهتون سخت نگذره
+            </h2>
+            <div className="space-y-2">
+              {comforts.map(({ title, text }) => (
+                <Fold key={title} heading="h3" title={title}>
+                  <p>{text}</p>
+                </Fold>
+              ))}
             </div>
           </div>
         </section>

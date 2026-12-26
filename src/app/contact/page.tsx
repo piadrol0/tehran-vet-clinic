@@ -1,7 +1,7 @@
 import { ContactCard } from '@/components/contact-card';
 import { Icon } from '@/components/ui/icon';
 import * as icons from '@/components/ui/icons';
-import { Link } from '@/components/ui/link';
+import { RowLink } from '@/components/ui/row-link';
 import { site, whatsappLink } from '@/content/site';
 import { cx } from '@/lib/cx';
 import type { Href } from '@/lib/links';
@@ -13,36 +13,18 @@ export const metadata = pageMetadata({
   path: '/contact',
 });
 
-const reasons: { title: string; text: string; action: string; href: Href; look: string }[] = [
-  {
-    title: 'حالش بده؟',
-    text: 'همین الان زنگ بزنید و بگید چی شده. می‌گیم تا برسید چی کار کنید.',
-    action: 'زنگ بزنید',
-    href: site.phone.href,
-    look: 'bg-peach text-[#5c2a19]',
-  },
-  {
-    title: 'نوبت می‌خواید؟',
-    text: 'روزش رو انتخاب کنید؛ ما زنگ می‌زنیم و ساعتش رو با هم جور می‌کنیم.',
-    action: 'نوبت بگیرید',
-    href: '/appointment',
-    look: 'on-dark bg-azure text-white',
-  },
+const reasons: { title: string; text: string; href: Href; icon: string; look: string }[] = [
+  { title: 'حالش بده؟', text: 'همین الان زنگ بزنید و بگید چی شده.', href: site.phone.href, icon: icons.phone, look: 'bg-peach text-[#5c2a19]' },
+  { title: 'نوبت می‌خواید؟', text: 'روزش رو انتخاب کنید، زنگ می‌زنیم.', href: '/appointment', icon: icons.calendar, look: 'bg-azure text-white' },
   site.whatsapp
     ? {
         title: 'فقط یه سؤال دارید؟',
-        text: 'تو واتس‌اپ برامون بنویسید. اگه عکس یا فیلمی ازش دارید، اون رو هم بفرستید.',
-        action: 'بنویسید',
+        text: 'تو واتس‌اپ بنویسید. عکس و فیلمش رو هم بفرستید.',
         href: whatsappLink('سلام، یه سؤال دربارهٔ حیوونم داشتم: '),
-        look: 'bg-white',
+        icon: icons.chat,
+        look: 'bg-[#e2eff6] text-[#0062ba]',
       }
-    : {
-        title: 'فقط یه سؤال دارید؟',
-        text: 'شاید جوابش رو قبلاً نوشته باشیم. اگه نبود، زنگ بزنید و بپرسید؛ سؤال بی‌خودی نداریم.',
-        action: 'سؤال‌ها رو ببینید',
-        href: '/faq',
-        look: 'bg-white',
-      },
+    : { title: 'فقط یه سؤال دارید؟', text: 'شاید جوابش رو قبلاً نوشته باشیم.', href: '/faq', icon: icons.chat, look: 'bg-[#e2eff6] text-[#0062ba]' },
 ];
 
 export default function ContactPage() {
@@ -60,21 +42,24 @@ export default function ContactPage() {
       </section>
 
       <div className="panel">
-        <section aria-labelledby="reasons-title" className="wrap pt-(--section) pb-[calc(var(--section)*0.75)]">
-          <h2 id="reasons-title" className="title mb-[clamp(1.5rem,2.8vw,2.75rem)]">
+        <section aria-labelledby="reasons-title" className="wrap py-(--section)">
+          <h2 id="reasons-title" className="title mb-[clamp(1.25rem,2.4vw,2.25rem)]">
             چطوری کمکتون کنیم؟
           </h2>
-          <ul className="grid gap-3 md:grid-cols-3 md:gap-(--gap)">
-            {reasons.map(({ title, text, action, href, look }) => (
+          <ul className="grid gap-2 lg:grid-cols-3 lg:gap-(--gap)">
+            {reasons.map(({ title, text, href, icon, look }) => (
               <li key={title}>
-                <Link href={href} className={cx('lift flex h-full flex-col rounded-(--card) p-6 shadow-(--shadow-card) sm:p-8', look)}>
-                  <span className="subtitle text-2xl!">{title}</span>
-                  <span className="mt-1 mb-6">{text}</span>
-                  <span className="mt-auto inline-flex items-center gap-1.5 font-semibold">
-                    {action}
-                    <Icon shape={icons.chevron} size={18} />
-                  </span>
-                </Link>
+                <RowLink
+                  href={href}
+                  heading="h3"
+                  title={title}
+                  note={text}
+                  mark={
+                    <span className={cx('row-mark grid place-items-center', look)}>
+                      <Icon shape={icon} size={22} />
+                    </span>
+                  }
+                />
               </li>
             ))}
           </ul>

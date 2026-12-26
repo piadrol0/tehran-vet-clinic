@@ -50,10 +50,9 @@ export function BreathCounter({ species, range }: Props) {
   const done = phase === 'done';
 
   return (
-    <div className="card mt-2.5 grid gap-x-12 p-5 sm:mt-(--gap) sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] lg:p-10">
+    <div className="grid gap-x-10 md:grid-cols-[minmax(0,1fr)_auto] md:pe-6">
       <div className="md:self-end">
-        <h3 className="subtitle text-2xl! lg:text-3xl!">بیاید نفسش رو با هم بشماریم</h3>
-        <p className={cx('mt-2 max-w-[38rem] text-ink-2 lg:text-lg', done && 'md:hidden')}>
+        <p className={cx('max-w-[38rem]', done && 'md:hidden')}>
           وقتی خوابه یا آرومه، دایره رو بزنید تا {toFa(SECONDS)} ثانیه شروع بشه. بعد هر بار که سینه‌ش بالا اومد، یه بار بزنید. {species} سالم وقتی آرومه{' '}
           {rangeFa(range)} بار تو دقیقه نفس می‌کشه.
         </p>

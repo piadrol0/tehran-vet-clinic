@@ -127,6 +127,8 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
 
   const go = (target: number) => {
     const found = problemsBefore(target);
+    // On phones the first step starts with one question. Those that were not asked yet do not complain.
+    for (const name of steps[step]!) if (!form.current!.querySelector(`[name="${name}"]`)!.getClientRects().length) delete found[name];
     if (target > step && Object.keys(found).length) return reveal(found);
     focusNext.current = `[data-step="${target}"] [data-step-title]`;
     setErrors({});
@@ -195,7 +197,7 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
       </ol>
 
       <div className="booking-paper p-[clamp(1.25rem,3.2vw,2.75rem)]">
-        <div data-step="0" hidden={step !== 0} className="space-y-8">
+        <div data-step="0" hidden={step !== 0} className="first-step space-y-7 sm:space-y-8">
           <fieldset aria-describedby={errors.pet ? 'booking-pet-error' : undefined}>
             <legend data-step-title tabIndex={-1} className="subtitle mb-3.5 outline-none">
               کی رو میارید؟
@@ -313,7 +315,7 @@ export function BookingForm({ services, faces, heading }: BookingFormProps) {
           </div>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center gap-3">
+        <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
           <Button type="submit" disabled={pending}>
             {step < steps.length - 1 ? (
               'بعدی'

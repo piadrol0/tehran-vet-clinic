@@ -1,11 +1,13 @@
-import type { ComponentType, CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Choices } from '@/components/ui/choices';
+import { Fold } from '@/components/ui/fold';
 import { Icon } from '@/components/ui/icon';
 import * as icons from '@/components/ui/icons';
 import { Picture } from '@/components/ui/picture';
 import { species, type Species } from '@/content/species';
 import { only } from '@/lib/choices';
 import { rangeFa } from '@/lib/fa';
+import { BreathCounter } from './breath-counter';
 
 type Reading = Species['vitals']['pulse'];
 
@@ -25,16 +27,10 @@ const bar = (reading: Reading, [min, max]: [number, number]) => {
   return `inset(0 ${at(from).toFixed(1)}% 0 ${(100 - at(to)).toFixed(1)}% round 99px)`;
 };
 
-type Props = {
-  /** Title and introduction. The choice of animal stands beside them. */
-  children: ReactNode;
-  /** Goes under the numbers, once per animal. Passed in, so that only the page that has it loads it. */
-  counter?: ComponentType<{ species: string; range: readonly [low: number, high: number] }>;
-};
-
-export const Vitals = ({ children, counter: Counter }: Props) => (
+/** Three healthy numbers for the chosen animal, and a way to count one of them. `children` is the title; the choice stands beside it. */
+export const Vitals = ({ children }: { children: ReactNode }) => (
   <Choices className="vitals">
-    <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+    <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
       <div>{children}</div>
       <fieldset className="w-full sm:w-[26rem]">
         <legend className="sr-only">حیوون شما</legend>
@@ -88,14 +84,15 @@ export const Vitals = ({ children, counter: Counter }: Props) => (
       ))}
     </dl>
 
-    {Counter &&
-      species.map(({ id, name, vitals: { breath } }) => (
+    <Fold className="mt-2.5 sm:mt-(--gap)" heading="h3" title="بیاید نفسش رو با هم بشماریم">
+      {species.map(({ id, name, vitals: { breath } }) => (
         <div key={id} {...part(id)}>
-          {typeof breath !== 'number' && <Counter species={name} range={breath} />}
+          {typeof breath !== 'number' && <BreathCounter species={name} range={breath} />}
         </div>
       ))}
+    </Fold>
 
-    <p className="mt-2.5 flex gap-3 rounded-(--card) bg-peach px-5 py-4 text-[#5c2a19] sm:mt-(--gap) sm:px-6">
+    <p className="mt-2 flex gap-3 rounded-(--card) bg-peach px-5 py-3.5 text-[#5c2a19]">
       <Icon shape={icons.alert} className="mt-1 flex-none" />
       {species.map(({ id, advice }) => (
         <span key={id} {...part(id)}>

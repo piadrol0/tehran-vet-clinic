@@ -15,6 +15,6 @@ export const Facilities = () => (
         <MoreLink href="/facilities">بقیهٔ عکس‌ها</MoreLink>
       </div>
     </div>
-    <Gallery pictures={gallery.slice(0, 4)} />
+    <Gallery pictures={gallery.slice(0, 5)} />
   </section>
 );

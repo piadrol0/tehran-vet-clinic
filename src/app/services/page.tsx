@@ -1,6 +1,6 @@
 import { BookingBanner } from '@/components/booking-banner';
 import { PageHead } from '@/components/page-head';
-import { ServiceGrid } from '@/components/service-grid';
+import { ServiceList } from '@/components/service-list';
 import { SampleTag } from '@/components/ui/sample-tag';
 import { site } from '@/content/site';
 import { pageMetadata } from '@/lib/seo';
@@ -24,10 +24,10 @@ export default function ServicesPage() {
 
       <div className="panel">
         <section aria-label="فهرست خدمات" className="wrap py-(--section)">
-          <SampleTag show={site.servicesAreSamples} className="mb-5">
+          <SampleTag show={site.servicesAreSamples} className="mb-4">
             لیست خدمات نمونه‌ست
           </SampleTag>
-          <ServiceGrid />
+          <ServiceList />
         </section>
         <BookingBanner title="نمی‌دونید کدومش؟" text="فقط بگید چی شده. زنگ می‌زنیم، می‌گیم به کدوم بخش می‌خوره و ساعتش رو با هم جور می‌کنیم." />
       </div>

@@ -50,7 +50,7 @@ export function DeferredBookingForm(props: BookingFormProps) {
         // Not Suspense: on the server that would move the form to the end of the page, hidden until a script puts it back.
         <Activity>{form}</Activity>
       ) : (
-        <Suspense fallback={<div className="booking min-h-[45rem]" />}>{form}</Suspense>
+        <Suspense fallback={<div className="booking min-h-[29rem] sm:min-h-[41rem]" />}>{form}</Suspense>
       )}
     </div>
   );

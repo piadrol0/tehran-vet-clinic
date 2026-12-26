@@ -9,7 +9,7 @@ export type GalleryItem = {
   position?: string;
 };
 
-/** The order matters: the page lays the pictures out in one tall and three wide, three upright, two wide. */
+/** The first picture is shown four times as large as the others. The homepage takes the first five, on phones the first three. */
 export const gallery: GalleryItem[] = [
   {
     id: 'exam-room',

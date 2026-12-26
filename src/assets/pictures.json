@@ -62,13 +62,6 @@
     "widths": [360, 540, 720, 960, 1280, 1600, 1800],
     "tint": "#a6aab0,#8a878b,#897d78"
   },
-  "photos/about-talk": {
-    "src": "/img/photos-about-talk-da56eb84",
-    "width": 1600,
-    "height": 1135,
-    "widths": [360, 540, 720, 960, 1280, 1600],
-    "tint": "#949ea2,#8e989f,#7b8286"
-  },
   "photos/about-visit": {
     "src": "/img/photos-about-visit-9a108a61",
     "width": 2400,
@@ -321,6 +314,12 @@
     "src": "/img/photos-portrait-dog-91ad521f",
     "width": 1800,
     "height": 1800,
+    "widths": [360, 540, 720, 960, 1280, 1600, 1800]
+  },
+  "photos/scene-cat": {
+    "src": "/img/photos-scene-cat-cc74bf06",
+    "width": 1800,
+    "height": 1640,
     "widths": [360, 540, 720, 960, 1280, 1600, 1800]
   },
   "photos/service-birds-and-small-pets": {

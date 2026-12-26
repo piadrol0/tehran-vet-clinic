@@ -31,7 +31,7 @@ export const Booking = ({ form: Form, page }: Props) => {
     <section id="booking" aria-labelledby="booking-title" className={page ? 'panel panel-mist flow-root pt-(--header)' : 'wrap'}>
       <div
         className={cx(
-          'on-dark grid gap-x-[clamp(1.5rem,4vw,4rem)] gap-y-8 bg-azure text-white lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]',
+          'on-dark grid gap-x-[clamp(1.5rem,4vw,4rem)] gap-y-6 bg-azure text-white lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]',
           page ? 'page-block px-[max(1.125rem,var(--out))] py-[clamp(1.5rem,3.2vw,3rem)]' : 'block-card',
         )}
       >
@@ -39,7 +39,7 @@ export const Booking = ({ form: Form, page }: Props) => {
           <Heading id="booking-title" className="title text-[clamp(2.25rem,1.4rem+3.2vw,4.25rem)]!">
             چه روزی میاید؟
           </Heading>
-          <p className="mt-3 max-w-[26rem] text-lg text-white">بگید کی رو میارید و چه روزی براتون خوبه. دو دقیقه هم طول نمی‌کشه؛ بعدش زنگ می‌زنیم و ساعتش رو با هم جور می‌کنیم.</p>
+          <p className="mt-3 max-w-[26rem] text-lg text-white">بگید کی رو میارید و چه روزی براتون خوبه. زنگ می‌زنیم و ساعتش رو با هم جور می‌کنیم.</p>
           <a href={site.phone.href} className="btn btn-white btn-sm mt-5 self-start">
             <Icon shape={icons.phone} size={18} />
             عجله دارید؟ زنگ بزنید

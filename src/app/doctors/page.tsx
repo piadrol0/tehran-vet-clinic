@@ -1,6 +1,9 @@
+import { BookingBanner } from '@/components/booking-banner';
 import { DoctorProfile } from '@/components/doctor-profile';
 import { PageHead } from '@/components/page-head';
-import { ButtonLink } from '@/components/ui/button';
+import { Fold } from '@/components/ui/fold';
+import { Photo } from '@/components/ui/photo';
+import { SampleTag } from '@/components/ui/sample-tag';
 import { doctors } from '@/content/doctors';
 import { pageMetadata } from '@/lib/seo';
 import { picture } from '@/lib/pictures';
@@ -11,41 +14,47 @@ export const metadata = pageMetadata({
   path: '/doctors',
 });
 
+const half = Math.ceil(doctors.length / 2);
+
 export default function DoctorsPage() {
   return (
     <>
       <PageHead
         title="کی قراره ببینتش؟"
-        lead="ببینید رفیقتون رو می‌دید دست کی. بخشی که به کارتون می‌خوره رو پیدا کنید و برای همون نوبت بگیرید."
+        lead="ببینید رفیقتون رو می‌دید دست کی. بخشی که به کارتون می‌خوره رو باز کنید و برای همون نوبت بگیرید."
         photo={{ src: picture('photos/page-doctors'), alt: 'دو دامپزشک با لبخند کنار میز معاینه و یک سگ کوچک', position: '54% 0%' }}
-      >
-        {doctors.map(({ id, department }) => (
-          <a key={id} href={`#${id}`} className="chip">
-            {department}
-          </a>
-        ))}
-      </PageHead>
+      />
 
       <div className="panel">
-        <ul className="wrap grid gap-(--gap) pt-(--section) pb-2.5 lg:grid-cols-2">
-          {doctors.map((doctor) => (
-            <li key={doctor.id} id={doctor.id}>
-              <DoctorProfile doctor={doctor} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 38vw, 88vw" />
-            </li>
-          ))}
-          <li className="on-dark flex flex-col justify-center rounded-(--card) bg-azure px-6 py-10 text-white sm:px-10">
-            <h2 className="title">نمی‌دونید کدوم بخش؟</h2>
-            <p className="mt-2 max-w-[26rem] text-lg text-pretty">اصلاً لازم نیست بدونید. فقط بنویسید چی شده؛ پیدا کردن دکترش کار ماست.</p>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <ButtonLink href="/appointment" look="white">
-                نوبت بگیرید
-              </ButtonLink>
-              <ButtonLink href="/contact" look="line">
-                شماره و آدرس
-              </ButtonLink>
-            </div>
-          </li>
-        </ul>
+        <section aria-label="دکترها" className="wrap py-(--section)">
+          <SampleTag show={doctors.some(({ name }) => !name)} className="mb-4">
+            اسم‌ها، عکس‌ها و بخش‌ها نمونه‌ان
+          </SampleTag>
+          <div className="grid items-start gap-x-(--gap) gap-y-2 lg:grid-cols-2">
+            {[doctors.slice(0, half), doctors.slice(half)].map((column) => (
+              <ul key={column[0]!.id} className="space-y-2">
+                {column.map((doctor) => (
+                  <li key={doctor.id}>
+                    <Fold
+                      id={doctor.id}
+                      heading="h2"
+                      title={doctor.department}
+                      note={doctor.name ?? doctor.role}
+                      mark={
+                        <span className="row-mark shot">
+                          <Photo src={doctor.photo} alt="" position={doctor.position} sizes="112px" />
+                        </span>
+                      }
+                    >
+                      <DoctorProfile doctor={doctor} />
+                    </Fold>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </section>
+        <BookingBanner title="نمی‌دونید کدوم بخش؟" text="اصلاً لازم نیست بدونید. فقط بنویسید چی شده؛ پیدا کردن دکترش کار ماست." />
       </div>
     </>
   );

@@ -38,7 +38,7 @@ Nothing about the clinic was invented. What is still missing is a placeholder, a
 | Services | `src/content/services.ts` | What clinics like this usually do. Remove what this one does not offer, then set `servicesAreSamples: false` in `site.ts`; until then the list has the tag and search engines do not get it. |
 | Animals | `src/content/species.ts`, `pets` in `src/lib/booking.ts` | The site welcomes dogs, cats, birds, rabbits and rodents. If that is not so, change it here, in the `description` in `site.ts` and in the service page for birds and small pets. |
 | Doctors | `src/content/doctors.ts` | `name`, `licence` and `bio` are `null` and show as «اسم دکتر» until they are filled in. The departments are samples too. Add portraits as well: the people in the pictures come from a stock library and do not work at the clinic. |
-| Comments from owners | `src/content/testimonials.ts` | Nobody has said anything yet, so each place holds a question instead. Put in real words, with permission, and set `sample: false`. With an empty list the section is not shown. |
+| Comments from owners | `src/content/testimonials.ts` | Nobody has said anything yet, so the list is empty and the homepage leaves the section out. It comes back with the first entry. Real words only, with permission. |
 | FAQ, how a visit goes | `src/content/faq.ts`, `about.ts` | Answers that depend on this clinic (coming without an appointment, prices, which animals) are marked `sample: true`: they have the tag and stay out of the search data. Remove the mark once the clinic agrees. |
 | Photographs | `src/assets/photos` | Stock pictures (see [Pictures](#pictures)). After swapping them for the clinic's own, set `photosAreSamples: false` in `site.ts` and update the captions in `src/content/gallery.ts`. |
 | Pet-care articles and healthy numbers | `src/content/articles.ts`, `species.ts` | Written from the sources linked under each one. Have one of the clinic's vets read them first. |
@@ -83,12 +83,12 @@ src/
   app/          routes, styles, metadata, the server action behind the form
   components/
     layout/     header, footer and page changes
-    ui/         buttons, links, line icons, pictures, breadcrumbs, ticked lists
-    home/       the ten homepage sections, and the bird that flies in
+    ui/         buttons, links, line icons, pictures, breadcrumbs, ticked lists, folds and rows
+    home/       the homepage sections, and the bird that flies in
     booking/    the three-step form and its result
     care/       healthy numbers and the breath counter
     gallery/    the photo grid and its viewer
-    …           what several pages share: page heads, cards, steps, sources
+    …           what several pages share: page heads, cards, questions, sources
   content/      clinic details, services, doctors, articles, comments and FAQ, as typed data
   lib/          booking rules, Persian calendar and digits, SEO helpers
   assets/       original pictures
@@ -115,7 +115,10 @@ The animals that open the homepage (`portrait-dog`, `portrait-cat`, `portrait-bi
 - Pages lie on the pale blue wall in large rounded panels, and things inside them sit on soft white cards. Bright blue marks what can be pressed and the block that leads to an appointment. Peach means "sample" or "careful".
 - All text is set in Vazirmatn, served from the project: 400 to 600 for text and one heavy cut, 800, for headings. Latin letters are in a separate file that loads only where a page shows some.
 - Text meets WCAG AA contrast, including white on the blue blocks.
+- Pages stay short. What somebody needs first is always visible; whatever is long lies folded behind its title (`ui/fold.tsx`). A row whose arrow points down opens in place, one whose arrow points onward (`ui/row-link.tsx`) leads to another page. Folds are the browser's own `<details>`: they need no JavaScript, search engines read them, and a link to the `id` of one opens it. Before adding a section to a page, see whether a fold would do.
+- On phones the booking form starts with one question and unfolds with the first answer.
 - The homepage opens with one scene: the clinic's name in large letters, the chosen animal in front of it, and frosted cards on top. Everything in it does something. The switch changes the animal, the advice, the pulse and where the buttons lead; the heart beats as fast as the number beside it says.
+- The services have a scene of their own further down (`home/services.tsx`): the blue cat in front of the word خدمات. It is the one other place with large lettering, so keep new sections quiet.
 - Movement is CSS only and switches off with the visitor's reduced-motion setting. The bird flies in once per visit and stays seated after that. Every page can be read without JavaScript.
 
 ## How it talks
@@ -141,7 +144,8 @@ Search titles and descriptions are friendly too, but keep the words people searc
 
 ## Credits
 
-- Vazirmatn and El Messiri: SIL Open Font License, texts in `src/fonts`. The word طهران behind the opening scene and at the foot of every page is drawn from El Messiri.
+- Vazirmatn and El Messiri: SIL Open Font License, texts in `src/fonts`. The large words طهران and خدمات are drawn from El Messiri.
+- The blue cat in front of the services (`scene-cat`) is a generated picture, not a photograph of a real animal.
 - The flying budgie (`bird-flight`): photograph by Klaus Sure, [Flugbild Sure 4](https://commons.wikimedia.org/wiki/File:Flugbild_Sure_4.JPG) on Wikimedia Commons, free for any use. Cut out, with the wings set in motion.
 - Photographs from [Pexels](https://www.pexels.com/license/), cropped, cut out or adjusted in colour:
   [portrait-dog and `faces/dog`](https://www.pexels.com/photo/7524671/),
@@ -150,7 +154,6 @@ Search titles and descriptions are friendly too, but keep the words people searc
   [bird-sitting](https://www.pexels.com/photo/236576/),
   [first-visit](https://www.pexels.com/photo/6234633/),
   [about-calm](https://www.pexels.com/photo/7468980/),
-  [about-talk](https://www.pexels.com/photo/6235124/),
   [about-visit](https://www.pexels.com/photo/6235107/),
   [service-checkup](https://www.pexels.com/photo/6816858/),
   [service-vaccination](https://www.pexels.com/photo/6816869/),

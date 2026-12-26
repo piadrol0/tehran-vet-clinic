@@ -19,18 +19,12 @@ export default function FaqPage() {
         title="سؤالی دارید؟"
         lead="این‌ها رو زیاد می‌پرسن، ما هم جوابشون رو کوتاه نوشتیم. سؤال شما اینجا نبود؟ زنگ بزنید؛ احتمالاً نفر بعدی هم همون رو می‌پرسه."
         photo={{ src: picture('photos/page-faq'), alt: 'دامپزشک به حرف‌های همراه یک سگ کوچک گوش می‌دهد', position: '67% 0%' }}
-      >
-        {faq.map(({ title }, index) => (
-          <a key={title} href={`#faq-${index}`} className="chip">
-            {title}
-          </a>
-        ))}
-      </PageHead>
+      />
       <div className="panel">
-        <div className="wrap space-y-[clamp(2.75rem,5vw,5rem)] py-(--section)">
+        <div className="wrap space-y-[clamp(1.75rem,3.2vw,3rem)] py-(--section)">
           {faq.map((group, index) => (
-            <section key={group.title} id={`faq-${index}`} aria-labelledby={`faq-title-${index}`} className="grid gap-x-(--gap) gap-y-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-              <h2 id={`faq-title-${index}`} className="title lg:sticky lg:top-28 lg:self-start">
+            <section key={group.title} id={`faq-${index}`} aria-labelledby={`faq-title-${index}`} className="grid gap-x-(--gap) gap-y-3 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+              <h2 id={`faq-title-${index}`} className="title max-lg:text-2xl!">
                 {group.title}
               </h2>
               <FaqList items={group.items} />

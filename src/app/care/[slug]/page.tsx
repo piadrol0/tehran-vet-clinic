@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ArticleCard } from '@/components/article-card';
 import { BookingBanner } from '@/components/booking-banner';
 import { PageHead } from '@/components/page-head';
 import { SourceList } from '@/components/source-list';
 import { CheckList } from '@/components/ui/check-list';
+import { Fold } from '@/components/ui/fold';
 import { MoreLink } from '@/components/ui/more-link';
+import { Photo } from '@/components/ui/photo';
+import { RowLink } from '@/components/ui/row-link';
 import { articleBySlug, articles } from '@/content/articles';
 import { dateLabel } from '@/lib/calendar';
-import { cx } from '@/lib/cx';
 import { toFa } from '@/lib/fa';
 import { articleSchema, breadcrumbSchema, JsonLd, pageMetadata } from '@/lib/seo';
 
@@ -37,8 +38,8 @@ export default async function ArticlePage({ params }: PageProps<'/care/[slug]'>)
   const article = articleBySlug((await params).slug);
   if (!article) notFound();
 
-  const position = articles.indexOf(article);
-  const more = [1, 2, 3].map((step) => articles[(position + step) % articles.length]!);
+  const at = articles.indexOf(article);
+  const more = [1, 2].map((step) => articles[(at + step) % articles.length]!);
   const trail = [{ label: 'مراقبت', href: '/care' as const }];
 
   return (
@@ -50,7 +51,7 @@ export default async function ArticlePage({ params }: PageProps<'/care/[slug]'>)
         <PageHead title={article.title} long lead={article.excerpt} trail={trail} photo={{ src: article.photo, alt: article.photoAlt, position: article.position }} />
 
         <div className="panel">
-          <div className="wrap grid items-start gap-x-[clamp(2rem,6vw,6.5rem)] gap-y-10 py-(--section) lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+          <div className="wrap grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-5 py-(--section) lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
             <aside aria-labelledby="summary-title" className="card-float p-5 sm:p-7 lg:sticky lg:top-28">
               <h2 id="summary-title" className="subtitle text-2xl!">
                 خلاصه‌ش اینه
@@ -61,16 +62,15 @@ export default async function ArticlePage({ params }: PageProps<'/care/[slug]'>)
               </p>
             </aside>
 
-            <div className="max-w-[42rem]">
-              <div className="reading">
-                {article.sections.map(({ title, blocks }) => (
-                  <section key={title}>
-                    <h2>{title}</h2>
-                    {blocks.map((block, index) =>
+            <div className="space-y-2">
+              {article.sections.map(({ title, blocks }) => (
+                <Fold key={title} heading="h2" title={title}>
+                  <div className="reading">
+                    {blocks.map((block, order) =>
                       'p' in block ? (
-                        <p key={index}>{block.p}</p>
+                        <p key={order}>{block.p}</p>
                       ) : (
-                        <ul key={index} className="dots">
+                        <ul key={order} className="dots">
                           {block.list.map((item) => (
                             <li key={item}>
                               <Point text={item} />
@@ -79,16 +79,13 @@ export default async function ArticlePage({ params }: PageProps<'/care/[slug]'>)
                         </ul>
                       ),
                     )}
-                  </section>
-                ))}
-              </div>
-              <div className="mt-12 rounded-(--card) bg-[#e2eff6] px-5 py-5 sm:px-7">
-                <h2 className="subtitle">این‌ها رو از کجا می‌گیم؟</h2>
-                <div className="mt-1">
-                  <SourceList sources={article.sources} />
-                </div>
-                <p className="mt-3 text-sm text-ink-2">خوندن این‌ها جای معاینه رو نمی‌گیره. اگه حالش نگرانتون کرده، زنگ بزنید.</p>
-              </div>
+                  </div>
+                </Fold>
+              ))}
+              <Fold heading="h2" title="این‌ها رو از کجا می‌گیم؟">
+                <SourceList sources={article.sources} />
+                <p className="mt-3 text-sm">خوندن این‌ها جای معاینه رو نمی‌گیره. اگه حالش نگرانتون کرده، زنگ بزنید.</p>
+              </Fold>
             </div>
           </div>
 
@@ -99,10 +96,20 @@ export default async function ArticlePage({ params }: PageProps<'/care/[slug]'>)
               </h2>
               <MoreLink href="/care">همهٔ خوندنی‌ها</MoreLink>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2 sm:gap-(--gap) lg:grid-cols-3">
-              {more.map((item, index) => (
-                <li key={item.slug} className={cx('rise', index === 2 && 'sm:max-lg:hidden')}>
-                  <ArticleCard row="sm" article={item} sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 168px" />
+            <ul className="grid gap-2 sm:grid-cols-2 sm:gap-(--gap)">
+              {more.map(({ slug, title, minutes, photo, position }) => (
+                <li key={slug}>
+                  <RowLink
+                    href={`/care/${slug}`}
+                    heading="h3"
+                    title={title}
+                    note={`${toFa(minutes)} دقیقه‌ای می‌خونیدش`}
+                    mark={
+                      <span className="row-mark shot">
+                        <Photo src={photo} alt="" position={position} sizes="112px" />
+                      </span>
+                    }
+                  />
                 </li>
               ))}
             </ul>
